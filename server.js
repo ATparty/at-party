@@ -3,7 +3,9 @@ const http=require('http');
 const {Server}=require('socket.io');
 const path=require('path');
 const app=express(),server=http.createServer(app),io=new Server(server);
-app.use(express.static(path.join(__dirname,'public')));
+app.use(express.static(path.join(__dirname,'public')));app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, 'index.html'));
+});
 const state={teams:[],players:[],round:1,answer:'',revealed:false,guesses:[],musicName:''};
 function pub(){io.emit('state', {teams:state.teams,players:state.players,round:state.round,revealed:state.revealed,answer:state.revealed?state.answer:'',guesses:state.guesses,musicName:state.musicName});}
 io.on('connection',s=>{
