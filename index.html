@@ -13,7 +13,12 @@
 <hr>><h3>Ta réponse</h3><input id="guess" placeholder="Titre ou artiste"><button onclick="sendGuess()">Envoyer ma réponse</button><p id="guessstatus"></p><p class="muted">La bonne réponse reste cachée jusqu'à ce que l'animateur la révèle.</p></section>
 </main><script src="/socket.io/socket.io.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script><script>
 const socket=io();let st={teams:[],players:[],guesses:[],round:1,revealed:false,answer:''},joined=false;
-function mode(m){document.getElementById('host').classList.toggle('hidden',m!=='host');document.getElementById('player').classList.toggle('hidden',m!=='player')}
+function mode(m)const params = new URLSearchParams(location.search);
+
+if(params.get('mode') === 'player'){
+  document.getElementById('entry').classList.add('hidden');
+  mode('player');
+}{document.getElementById('host').classList.toggle('hidden',m!=='host');document.getElementById('player').classList.toggle('hidden',m!=='player')}
 function addTeam(){let n=document.getElementById('teamname').value.trim();if(n)socket.emit('host:addTeam',n);document.getElementById('teamname').value=''}
 function join(){let name=document.getElementById('pname').value.trim(),team=document.getElementById('pteam').value;socket.emit('player:join',{name,team});joined=true}
 function sendGuess(){socket.emit('player:guess',document.getElementById('guess').value);document.getElementById('guess').value=''}
@@ -25,6 +30,6 @@ socket.on('state',s=>{st=s;document.getElementById('pteam').innerHTML='<option v
 document.getElementById('secret').textContent=s.revealed?'Bonne réponse : '+s.answer:'Réponse cachée';
 document.getElementById('teams').innerHTML=s.teams.map(t=>`<div class="team"><b>${esc(t.name)}</b><br>🏆 ${t.score} pts<br>${s.players.filter(p=>p.team===t.name).map(p=>`<span class="player">${esc(p.name)}</span>`).join('')||'Pas encore de joueurs'}<hr><b>Réponses manche ${s.round}</b><br>${s.guesses.filter(g=>g.round===s.round&&g.team===t.name).map(g=>`${esc(g.name)} : ${esc(g.guess)} <button onclick="socket.emit('host:score','${esc(t.name)}')">+1 point</button>`).join('<br>')||'Aucune réponse'}</div>`).join('')});
 document.getElementById('url').textContent='Lien de la partie : '+location.href;
-try{document.getElementById('qr').innerHTML='';new QRCode(document.getElementById('qr'),{text:location.href,width:150,height:150})}catch(e){}
+try{document.getElementById('qr').innerHTML='';new QRCode(document.getElementById('qr'),{text:location.origin+'/?mode=player',width:150,height:150})}catch(e){}
 document.getElementById('music').onchange=e=>{let f=e.target.files[0];if(f){document.getElementById('audio').src=URL.createObjectURL(f);document.getElementById('musicstatus').textContent='Musique locale : '+f.name+' (écoutée par l’ordinateur animateur)'}};
 </script></body></html>
