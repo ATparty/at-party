@@ -1,3 +1,4 @@
+
 {
   "name": "at-party-blindtest",
   "version": "1.0.0",
@@ -7,6 +8,7 @@
   },
   "dependencies": {
     "express": "^4.21.2",
-    "socket.io": "^4.8.1"
+    "socket.io": "^4.8.1",
+    "@supabase/supabase-js": "^2"
   }
 }
