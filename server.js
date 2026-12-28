@@ -300,31 +300,45 @@ io.on('connection', socket => {
 });
 
 // DEMARRAGE DU SERVEUR
+
 async function start() {
   try {
-    // REMISE À ZÉRO AU DÉMARRAGE
-    const { error: guessError } = await supabase
+    console.log('REMISE A ZERO DU JEU...');
+
+    // SUPPRIMER LES REPONSES
+    const { data: deletedGuesses, error: guessError } = await supabase
       .from('guesses')
       .delete()
-      .not('id', 'is', null);
+      .neq('id', '00000000-0000-0000-0000-000000000000')
+      .select('id');
 
     if (guessError) throw guessError;
+    console.log('Reponses supprimees :', deletedGuesses.length);
 
-    const { error: playerError } = await supabase
+    // SUPPRIMER LES JOUEURS
+    const { data: deletedPlayers, error: playerError } = await supabase
       .from('players')
       .delete()
-      .not('id', 'is', null);
+      .neq('id', '00000000-0000-0000-0000-000000000000')
+      .select('id');
 
     if (playerError) throw playerError;
+    console.log('Joueurs supprimes :', deletedPlayers.length);
 
-    const { error: teamError } = await supabase
+    // SUPPRIMER LES EQUIPES ET LEURS SCORES
+    const { data: deletedTeams, error: teamError } = await supabase
       .from('teams')
       .delete()
-      .not('id', 'is', null);
+      .neq('id', '00000000-0000-0000-0000-000000000000')
+      .select('id');
 
     if (teamError) throw teamError;
+    console.log('Equipes supprimees :', deletedTeams.length);
 
+    // RECHARGER LES DONNEES
     await loadData();
+
+    console.log('REMISE A ZERO TERMINEE');
 
     const port = process.env.PORT || 3000;
 
@@ -340,3 +354,4 @@ async function start() {
 }
 
 start();
+
