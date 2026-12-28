@@ -23,6 +23,9 @@
 <button onclick="join()">Rejoindre</button>
 <p id="joinstatus"></p>
 <p id="playerscore" class="muted">Ton équipe : 0 point</p>
+  <hr>
+<h3>🏆 Classement en direct</h3>
+<div id="player-ranking"></div>
 <hr><h3>Ta réponse</h3><input id="guess" placeholder="Titre ou artiste"><button onclick="sendGuess()">Envoyer ma réponse</button><p id="guessstatus"></p><p class="muted">La bonne réponse reste cachée jusqu'à ce que l'animateur la révèle.</p></section>
 </main><script src="/socket.io/socket.io.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script><script>
 const socket=io();let st={teams:[],players:[],guesses:[],round:1,revealed:false,answer:''},joined=false;
@@ -46,7 +49,15 @@ function reveal(){socket.emit('host:reveal')}function hideAnswer(){socket.emit('
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 socket.on('notice',m=>{document.getElementById('joinstatus').textContent=m;document.getElementById('guessstatus').textContent=m});
 socket.on('state',s=>{st=s;document.getElementById('pteam').innerHTML='<option value="">Choisir une équipe</option>'+s.teams.map(t=>`<option>${esc(t.name)}</option>`).join('');
-document.getElementById('secret').textContent=s.revealed?'Bonne réponse : '+s.answer:'Réponse cachée';
+document.getElementById('secret').textContent=s.revealed?'Bonne réponse : '+s.answer:'Réponse cachée';document.getElementById('player-ranking').innerHTML =
+  [...s.teams]
+    .sort((a,b)=>b.score-a.score)
+    .map((t,i)=>`
+      <div class="team">
+        ${i+1}. <b>${esc(t.name)}</b><br>
+        🏆 ${t.score} points
+      </div>
+    `).join('');
 document.getElementById('teams').innerHTML=s.teams.map(t=>`<div class="team"><b>${esc(t.name)}</b><br>🏆 ${t.score} pts<br>${s.players.filter(p=>p.team===t.name).map(p=>`<span class="player">${esc(p.name)}</span>`).join('')||'Pas encore de joueurs'}<hr><b>Réponses manche ${s.round}</b><br>${s.guesses.filter(g=>g.round===s.round&&g.team===t.name).map(g=>`${esc(g.name)} : ${esc(g.guess)} <button onclick="socket.emit('host:score','${esc(t.name)}')">+1 point</button>`).join('<br>')||'Aucune réponse'}</div>`).join('')});
 document.getElementById('url').textContent='Lien de la partie : '+location.href;
 try{document.getElementById('qr').innerHTML='';new QRCode(document.getElementById('qr'),{text:location.origin+'/?mode=player',width:150,height:150})}catch(e){}
