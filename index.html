@@ -17,7 +17,10 @@
 <h3>Musique (jouée sur l'ordinateur)</h3><input type="file" id="music" accept="audio/*"><audio id="audio" controls></audio><p id="musicstatus"></p>
 <h3>Réponse correcte — secrète</h3><input id="answer" placeholder="Titre / artiste"><button onclick="setAnswer()">Enregistrer (cachée)</button><button onclick="reveal()">Afficher sur l'écran animateur</button><button onclick="hideAnswer()">Cacher</button><p id="secret">Réponse cachée</p>
 <h3>Équipes, joueurs et réponses reçues</h3><div id="teams"></div><button onclick="next()">Nouvelle manche</button></section>
-<section id="player" class="card hidden"><h2>📱 Rejoindre la partie</h2><input id="pname" placeholder="Ton prénom"><select id="pteam"><option value="">Choisir une équipe</option></select><<button onclick="join()">Rejoindre</button>
+<section id="player" class="card hidden"><h2>📱 Rejoindre la partie</h2><input id="pname" placeholder="Ton prénom"><select id="pteam">
+<option value="">Choisir une équipe</option>
+</select>
+<button onclick="join()">Rejoindre</button>
 <p id="joinstatus"></p>
 <p id="playerscore" class="muted">Ton équipe : 0 point</p>
 <hr><h3>Ta réponse</h3><input id="guess" placeholder="Titre ou artiste"><button onclick="sendGuess()">Envoyer ma réponse</button><p id="guessstatus"></p><p class="muted">La bonne réponse reste cachée jusqu'à ce que l'animateur la révèle.</p></section>
