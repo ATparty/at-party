@@ -292,6 +292,63 @@ io.on('connection', socket => {
     pub();
   });
 
+  // NOUVELLE PARTIE : TOUT REMETTRE A ZERO
+  socket.on('host:newGame', async () => {
+    try {
+      console.log('NOUVELLE PARTIE : remise à zéro');
+
+      // SUPPRIMER LES REPONSES
+      const { error: guessError } = await supabase
+        .from('guesses')
+        .delete()
+        .neq('id', '00000000-0000-0000-0000-000000000000');
+
+      if (guessError) throw guessError;
+
+      // SUPPRIMER LES JOUEURS
+      const { error: playerError } = await supabase
+        .from('players')
+        .delete()
+        .neq('id', '00000000-0000-0000-0000-000000000000');
+
+      if (playerError) throw playerError;
+
+      // SUPPRIMER LES EQUIPES ET LEURS SCORES
+      const { error: teamError } = await supabase
+        .from('teams')
+        .delete()
+        .neq('id', '00000000-0000-0000-0000-000000000000');
+
+      if (teamError) throw teamError;
+
+      // REMETTRE LE JEU A ZERO
+      state.teams = [];
+      state.players = [];
+      state.guesses = [];
+      state.round = 1;
+      state.answer = '';
+      state.revealed = false;
+      state.musicName = '';
+
+      // DECONNECTER LES IDENTITES DES JOUEURS
+      io.sockets.sockets.forEach(s => {
+        delete s.data.player;
+      });
+
+      // INFORMER TOUS LES ECRANS
+      pub();
+
+      socket.emit('notice', 'Nouvelle partie prête !');
+
+      console.log('NOUVELLE PARTIE TERMINEE');
+
+    } catch (error) {
+      console.error('ERREUR NOUVELLE PARTIE:', error);
+      socket.emit('notice',
+        'Erreur lors de la remise à zéro.');
+    }
+  });
+
   // MUSIQUE
   socket.on('host:music', name => {
     state.musicName = String(name || '').slice(0, 100);
@@ -300,51 +357,18 @@ io.on('connection', socket => {
 });
 
 // DEMARRAGE DU SERVEUR
+// IMPORTANT : ON NE SUPPRIME PLUS RIEN AU DEMARRAGE
 
 async function start() {
   try {
-    console.log('REMISE A ZERO DU JEU...');
-
-    // SUPPRIMER LES REPONSES
-    const { data: deletedGuesses, error: guessError } = await supabase
-      .from('guesses')
-      .delete()
-      .neq('id', '00000000-0000-0000-0000-000000000000')
-      .select('id');
-
-    if (guessError) throw guessError;
-    console.log('Reponses supprimees :', deletedGuesses.length);
-
-    // SUPPRIMER LES JOUEURS
-    const { data: deletedPlayers, error: playerError } = await supabase
-      .from('players')
-      .delete()
-      .neq('id', '00000000-0000-0000-0000-000000000000')
-      .select('id');
-
-    if (playerError) throw playerError;
-    console.log('Joueurs supprimes :', deletedPlayers.length);
-
-    // SUPPRIMER LES EQUIPES ET LEURS SCORES
-    const { data: deletedTeams, error: teamError } = await supabase
-      .from('teams')
-      .delete()
-      .neq('id', '00000000-0000-0000-0000-000000000000')
-      .select('id');
-
-    if (teamError) throw teamError;
-    console.log('Equipes supprimees :', deletedTeams.length);
-
-    // RECHARGER LES DONNEES
     await loadData();
-
-    console.log('REMISE A ZERO TERMINEE');
 
     const port = process.env.PORT || 3000;
 
     server.listen(port, '0.0.0.0', () => {
       console.log('AT PARTY en ligne sur port ' + port);
       console.log('Connexion Supabase OK');
+      console.log('Les données sont conservées au redémarrage.');
     });
 
   } catch (error) {
