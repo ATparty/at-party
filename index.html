@@ -1,65 +1,240 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AT PARTY Blind Test</title>
+
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AT PARTY Blind Test</title>
 <style>
-*{box-sizing:border-box}body{font-family:Arial;background:#15152a;color:white;margin:0;padding:14px;text-align:center}main{max-width:900px;margin:auto}h1{color:#ffd43b}.card{background:#282844;border-radius:15px;padding:17px;margin:13px 0}input,select{padding:12px;border-radius:8px;border:0;margin:6px;max-width:95%;font-size:1rem}button{padding:11px 15px;border:0;border-radius:9px;background:#ffd43b;color:#17172a;font-weight:bold;margin:5px;cursor:pointer}.team{display:inline-block;background:#39395d;padding:12px;border-radius:10px;margin:7px;min-width:220px}.player{display:inline-block;background:#22223b;padding:5px;margin:3px;border-radius:7px}.hidden{display:none}.muted{color:#c7c7da}audio{width:100%;margin:12px 0}#qr{background:white;padding:10px;display:inline-block;border-radius:8px;margin:10px}
-</style></head><body><main><h1>🎉 AT PARTY — BLIND TEST</h1>
+*{box-sizing:border-box}
+body{font-family:Arial;background:#15152a;color:white;margin:0;padding:14px;text-align:center}
+main{max-width:900px;margin:auto}
+h1{color:#ffd43b}
+.card{background:#282844;border-radius:15px;padding:17px;margin:13px 0}
+input,select{padding:12px;border-radius:8px;border:0;margin:6px;max-width:95%;font-size:1rem}
+button{padding:11px 15px;border:0;border-radius:9px;background:#ffd43b;color:#17172a;font-weight:bold;margin:5px;cursor:pointer}
+.team{display:inline-block;background:#39395d;padding:12px;border-radius:10px;margin:7px;min-width:220px}
+.player{display:inline-block;background:#22223b;padding:5px;margin:3px;border-radius:7px}
+.hidden{display:none}
+.muted{color:#c7c7da}
+audio{width:100%;margin:12px 0}
+#qr{background:white;padding:10px;display:inline-block;border-radius:8px;margin:10px}
+.newgame{background:#ff6b6b;color:white;padding:14px 22px;font-size:1rem}
+</style>
+</head>
+<body>
+<main>
+<h1>🎉 AT PARTY — BLIND TEST</h1>
+
 <div id="entry" class="card">
-  <button onclick="mode('host')">🎛️ Animateur</button>
-  <button onclick="mode('player')">📱 Joueur</button>
-  <p class="muted">Jeu en ligne : chacun peut être sur un Wi-Fi ou réseau mobile différent.</p>
+<button onclick="mode('host')">🎛️ Animateur</button>
+<button onclick="mode('player')">📱 Joueur</button>
+<p class="muted">Jeu en ligne : chacun peut être sur un Wi-Fi ou réseau mobile différent.</p>
 </div>
 
 <div id="qrcard" class="card">
-  <h3>📱 QR code pour rejoindre la partie</h3>
-  <div id="qr"></div>
-  <p id="url"></p>
-</div>🎛️ 
-<section id="host" class="card"><h2>Espace animateur</h2><input id="teamname" placeholder="Nom de l'équipe"><button onclick="addTeam()">Créer équipe</button>
-<h3>Musique (jouée sur l'ordinateur)</h3><input type="file" id="music" accept="audio/*"><audio id="audio" controls></audio><p id="musicstatus"></p>
-<h3>Réponse correcte — secrète</h3><input id="answer" placeholder="Titre / artiste"><button onclick="setAnswer()">Enregistrer (cachée)</button><button onclick="reveal()">Afficher sur l'écran animateur</button><button onclick="hideAnswer()">Cacher</button><p id="secret">Réponse cachée</p>
-<h3>Équipes, joueurs et réponses reçues</h3><div id="teams"></div><button onclick="next()">Nouvelle manche</button></section>
-<section id="player" class="card hidden"><h2>📱 Rejoindre la partie</h2><input id="pname" placeholder="Ton prénom"><select id="pteam">
+<h3>📱 QR code pour rejoindre la partie</h3>
+<div id="qr"></div>
+<p id="url"></p>
+</div>
+
+<section id="host" class="card">
+<h2>Espace animateur</h2>
+
+<input id="teamname" placeholder="Nom de l'équipe">
+<button onclick="addTeam()">Créer équipe</button>
+
+<h3>Musique (jouée sur l'ordinateur)</h3>
+<input type="file" id="music" accept="audio/*">
+<audio id="audio" controls></audio>
+<p id="musicstatus"></p>
+
+<h3>Réponse correcte — secrète</h3>
+<input id="answer" placeholder="Titre / artiste">
+<button onclick="setAnswer()">Enregistrer (cachée)</button>
+<button onclick="reveal()">Afficher sur l'écran animateur</button>
+<button onclick="hideAnswer()">Cacher</button>
+<p id="secret">Réponse cachée</p>
+
+<hr>
+<h3>Équipes, joueurs et réponses reçues</h3>
+
+<button class="newgame" onclick="newGame()">
+🆕 NOUVELLE PARTIE
+</button>
+
+<div id="teams"></div>
+
+<button onclick="next()">Nouvelle manche</button>
+</section>
+
+<section id="player" class="card hidden">
+<h2>📱 Rejoindre la partie</h2>
+<input id="pname" placeholder="Ton prénom">
+
+<select id="pteam">
 <option value="">Choisir une équipe</option>
 </select>
+
 <button onclick="join()">Rejoindre</button>
 <p id="joinstatus"></p>
 <p id="playerscore" class="muted">Ton équipe : 0 point</p>
-  <hr>
+
+<hr>
 <h3>🏆 Classement en direct</h3>
 <div id="player-ranking"></div>
-<hr><h3>Ta réponse</h3><input id="guess" placeholder="Titre ou artiste"><button onclick="sendGuess()">Envoyer ma réponse</button><p id="guessstatus"></p><p class="muted">La bonne réponse reste cachée jusqu'à ce que l'animateur la révèle.</p></section>
-</main><script src="/socket.io/socket.io.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script><script>
-const socket=io();let st={teams:[],players:[],guesses:[],round:1,revealed:false,answer:''},joined=false;
+
+<hr>
+<h3>Ta réponse</h3>
+<input id="guess" placeholder="Titre ou artiste">
+<button onclick="sendGuess()">Envoyer ma réponse</button>
+<p id="guessstatus"></p>
+<p class="muted">La bonne réponse reste cachée jusqu'à ce que l'animateur la révèle.</p>
+</section>
+</main>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<script>
+const socket=io();
+
+let st={
+  teams:[],
+  players:[],
+  guesses:[],
+  round:1,
+  revealed:false,
+  answer:''
+},joined=false;
+
 function mode(m){
   document.getElementById('host').classList.toggle('hidden',m!=='host');
   document.getElementById('player').classList.toggle('hidden',m!=='player');
 }
 
-const params = new URLSearchParams(location.search);
+const params=new URLSearchParams(location.search);
 
-if(params.get('mode') === 'player'){
+if(params.get('mode')==='player'){
   document.getElementById('entry').classList.add('hidden');
   document.getElementById('qrcard').classList.add('hidden');
   mode('player');
 }
-function addTeam(){let n=document.getElementById('teamname').value.trim();if(n)socket.emit('host:addTeam',n);document.getElementById('teamname').value=''}
-function join(){let name=document.getElementById('pname').value.trim(),team=document.getElementById('pteam').value;socket.emit('player:join',{name,team});joined=true}
-function sendGuess(){socket.emit('player:guess',document.getElementById('guess').value);document.getElementById('guess').value=''}
-function setAnswer(){socket.emit('host:setAnswer',document.getElementById('answer').value);document.getElementById('secret').textContent='Réponse enregistrée et cachée'}
-function reveal(){socket.emit('host:reveal')}function hideAnswer(){socket.emit('host:hide')}function next(){socket.emit('host:next');document.getElementById('answer').value=''}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-socket.on('notice',m=>{document.getElementById('joinstatus').textContent=m;document.getElementById('guessstatus').textContent=m});
-socket.on('state',s=>{st=s;document.getElementById('pteam').innerHTML='<option value="">Choisir une équipe</option>'+s.teams.map(t=>`<option>${esc(t.name)}</option>`).join('');
-document.getElementById('secret').textContent=s.revealed?'Bonne réponse : '+s.answer:'Réponse cachée';document.getElementById('player-ranking').innerHTML =
-  [...s.teams]
-    .sort((a,b)=>b.score-a.score)
-    .map((t,i)=>`
+
+function addTeam(){
+  let n=document.getElementById('teamname').value.trim();
+  if(n)socket.emit('host:addTeam',n);
+  document.getElementById('teamname').value='';
+}
+
+function newGame(){
+  if(confirm('⚠️ ATTENTION ! Toutes les équipes, tous les joueurs, les scores et les réponses seront supprimés. Commencer une nouvelle partie ?')){
+    socket.emit('host:newGame');
+    document.getElementById('answer').value='';
+    document.getElementById('guess').value='';
+    document.getElementById('teamname').value='';
+    document.getElementById('secret').textContent='Réponse cachée';
+  }
+}
+
+function join(){
+  let name=document.getElementById('pname').value.trim();
+  let team=document.getElementById('pteam').value;
+  socket.emit('player:join',{name,team});
+  joined=true;
+}
+
+function sendGuess(){
+  socket.emit('player:guess',document.getElementById('guess').value);
+  document.getElementById('guess').value='';
+}
+
+function setAnswer(){
+  socket.emit('host:setAnswer',document.getElementById('answer').value);
+  document.getElementById('secret').textContent='Réponse enregistrée et cachée';
+}
+
+function reveal(){socket.emit('host:reveal')}
+function hideAnswer(){socket.emit('host:hide')}
+
+function next(){
+  socket.emit('host:next');
+  document.getElementById('answer').value='';
+}
+
+function esc(s){
+  return String(s).replace(/[&<>"']/g,c=>({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  }[c]));
+}
+
+socket.on('notice',m=>{
+  document.getElementById('joinstatus').textContent=m;
+  document.getElementById('guessstatus').textContent=m;
+});
+
+socket.on('state',s=>{
+  st=s;
+
+  document.getElementById('pteam').innerHTML=
+    '<option value="">Choisir une équipe</option>'+
+    s.teams.map(t=>`<option>${esc(t.name)}</option>`).join('');
+
+  document.getElementById('secret').textContent=
+    s.revealed?'Bonne réponse : '+s.answer:'Réponse cachée';
+
+  document.getElementById('player-ranking').innerHTML=
+    [...s.teams]
+      .sort((a,b)=>b.score-a.score)
+      .map((t,i)=>`
+        <div class="team">
+          ${i+1}. <b>${esc(t.name)}</b><br>
+          🏆 ${t.score} points
+        </div>
+      `).join('');
+
+  document.getElementById('teams').innerHTML=
+    s.teams.map(t=>`
       <div class="team">
-        ${i+1}. <b>${esc(t.name)}</b><br>
-        🏆 ${t.score} points
+        <b>${esc(t.name)}</b><br>
+        🏆 ${t.score} pts<br>
+        ${s.players.filter(p=>p.team===t.name)
+          .map(p=>`<span class="player">${esc(p.name)}</span>`)
+          .join('')||'Pas encore de joueurs'}
+        <hr>
+        <b>Réponses manche ${s.round}</b><br>
+        ${s.guesses.filter(g=>g.round===s.round&&g.team===t.name)
+          .map(g=>`${esc(g.name)} : ${esc(g.guess)}
+          <button onclick="socket.emit('host:score','${esc(t.name)}')">+1 point</button>`)
+          .join('<br>')||'Aucune réponse'}
       </div>
     `).join('');
-document.getElementById('teams').innerHTML=s.teams.map(t=>`<div class="team"><b>${esc(t.name)}</b><br>🏆 ${t.score} pts<br>${s.players.filter(p=>p.team===t.name).map(p=>`<span class="player">${esc(p.name)}</span>`).join('')||'Pas encore de joueurs'}<hr><b>Réponses manche ${s.round}</b><br>${s.guesses.filter(g=>g.round===s.round&&g.team===t.name).map(g=>`${esc(g.name)} : ${esc(g.guess)} <button onclick="socket.emit('host:score','${esc(t.name)}')">+1 point</button>`).join('<br>')||'Aucune réponse'}</div>`).join('')});
-document.getElementById('url').textContent='Lien de la partie : '+location.href;
-try{document.getElementById('qr').innerHTML='';new QRCode(document.getElementById('qr'),{text:location.origin+'/?mode=player',width:150,height:150})}catch(e){}
-document.getElementById('music').onchange=e=>{let f=e.target.files[0];if(f){document.getElementById('audio').src=URL.createObjectURL(f);document.getElementById('musicstatus').textContent='Musique locale : '+f.name+' (écoutée par l’ordinateur animateur)'}};
-</script></body></html>
+});
+
+document.getElementById('url').textContent=
+  'Lien de la partie : '+location.href;
+
+try{
+  document.getElementById('qr').innerHTML='';
+  new QRCode(document.getElementById('qr'),{
+    text:location.origin+'/?mode=player',
+    width:150,
+    height:150
+  });
+}catch(e){}
+
+document.getElementById('music').onchange=e=>{
+  let f=e.target.files[0];
+  if(f){
+    document.getElementById('audio').src=URL.createObjectURL(f);
+    document.getElementById('musicstatus').textContent=
+      'Musique locale : '+f.name+' (écoutée par l’ordinateur animateur)';
+  }
+};
+</script>
+</body>
+</html>
