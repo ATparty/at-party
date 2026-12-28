@@ -1,4 +1,5 @@
 
+
 <!doctype html>
 <html lang="fr">
 <head>
@@ -10,137 +11,65 @@
 
 <style>
 :root{
-  --bg:#090714;
-  --panel:#171129;
-  --panel2:#241a3c;
-  --pink:#ff38cb;
-  --blue:#28dfff;
-  --purple:#a56bff;
-  --gold:#ffe16b;
-  --green:#42f5ae;
-  --red:#ff5555;
-  --text:#fff;
-  --muted:#bcb3d3;
-  --border:#49356d;
+  --bg:#090714;--panel:#171129;--panel2:#241a3c;
+  --pink:#ff38cb;--blue:#28dfff;--purple:#a56bff;
+  --gold:#ffe16b;--green:#42f5ae;--red:#ff5555;
+  --text:#fff;--muted:#bcb3d3;--border:#49356d;
   --radius:20px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
-  margin:0;
-  min-height:100vh;
-  padding:18px;
-  color:var(--text);
-  background:
-    radial-gradient(ellipse at 10% 0%,#50116a55,transparent 40%),
-    radial-gradient(ellipse at 100% 80%,#064e8c44,transparent 40%),
-    var(--bg);
-  font-family:Inter,Arial,sans-serif;
-  text-align:center;
-  overflow-x:hidden;
+  margin:0;min-height:100vh;padding:18px;color:var(--text);
+  background:radial-gradient(ellipse at 10% 0%,#50116a55,transparent 40%),
+  radial-gradient(ellipse at 100% 80%,#064e8c44,transparent 40%),var(--bg);
+  font-family:Inter,Arial,sans-serif;text-align:center;overflow-x:hidden;
 }
 button,input,select{font:inherit}
 button{cursor:pointer}
 button:focus-visible,input:focus-visible,select:focus-visible{
-  outline:2px solid var(--blue);
-  outline-offset:3px;
+  outline:2px solid var(--blue);outline-offset:3px;
 }
-main{
-  position:relative;
-  z-index:2;
-  width:100%;
-  max-width:1100px;
-  margin:auto;
-}
+main{position:relative;z-index:2;width:100%;max-width:1100px;margin:auto}
 .hidden{display:none!important}
 .muted{color:var(--muted)}
 .logo{
-  display:block;
-  width:min(78%,340px);
-  max-height:190px;
-  object-fit:contain;
-  margin:8px auto 16px;
+  display:block;width:min(78%,340px);max-height:190px;
+  object-fit:contain;margin:8px auto 16px;
   filter:drop-shadow(0 0 18px #d52cff77);
   animation:logoGlow 3s ease-in-out infinite alternate;
 }
-@keyframes logoGlow{
-  to{filter:drop-shadow(0 0 28px #28dfff99)}
-}
-h1{
-  font-size:clamp(23px,5vw,38px);
-  margin:8px 0;
-  letter-spacing:2px;
-  text-shadow:0 0 18px #ff38cb99;
-}
+@keyframes logoGlow{to{filter:drop-shadow(0 0 28px #28dfff99)}}
+h1{font-size:clamp(23px,5vw,38px);margin:8px 0;letter-spacing:2px;text-shadow:0 0 18px #ff38cb99}
 h2{font-size:clamp(20px,4vw,27px);margin:8px 0 18px}
 h3{font-size:17px;color:#f4caff;margin:8px 0 14px}
 p{line-height:1.55}
 .header-subtitle{color:var(--muted);margin:5px 0 22px}
-.top-line{
-  width:90px;height:4px;border-radius:20px;
-  margin:16px auto;
-  background:linear-gradient(90deg,var(--pink),var(--blue));
-  box-shadow:0 0 15px var(--pink);
-}
+.top-line{width:90px;height:4px;border-radius:20px;margin:16px auto;background:linear-gradient(90deg,var(--pink),var(--blue));box-shadow:0 0 15px var(--pink)}
 .card{
-  position:relative;
-  padding:clamp(16px,3vw,26px);
-  margin:17px 0;
-  border:1px solid #7952a566;
-  border-radius:var(--radius);
+  position:relative;padding:clamp(16px,3vw,26px);margin:17px 0;
+  border:1px solid #7952a566;border-radius:var(--radius);
   background:linear-gradient(145deg,#1d1734f2,#100d20f5);
   box-shadow:0 12px 40px #0005,0 0 22px #9c3dff12;
-  backdrop-filter:blur(12px);
-  scroll-margin-top:15px;
+  backdrop-filter:blur(12px);scroll-margin-top:15px;
 }
-.card-heading{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:10px;
-  flex-wrap:wrap;
-  margin-bottom:15px;
-}
-.section-label{
-  color:var(--blue);
-  font-size:12px;
-  font-weight:800;
-  letter-spacing:2px;
-  text-transform:uppercase;
-}
-hr{
-  border:0;
-  border-top:1px solid #59447777;
-  margin:24px 0;
-}
+.card-heading{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:15px}
+.section-label{color:var(--blue);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+hr{border:0;border-top:1px solid #59447777;margin:24px 0}
 input,select{
-  width:min(100%,420px);
-  padding:14px 15px;
-  margin:5px;
-  color:white;
-  background:#0e0b1c;
-  border:1px solid #654d8b;
-  border-radius:12px;
+  width:min(100%,420px);padding:14px 15px;margin:5px;color:white;
+  background:#0e0b1c;border:1px solid #654d8b;border-radius:12px;
 }
 input::placeholder{color:#9488a9}
 input[type=file]{font-size:13px}
 button{
-  min-height:43px;
-  padding:12px 17px;
-  margin:5px;
-  color:white;
-  font-weight:800;
-  border:1px solid #ffffff20;
-  border-radius:12px;
+  min-height:43px;padding:12px 17px;margin:5px;color:white;font-weight:800;
+  border:1px solid #ffffff20;border-radius:12px;
   background:linear-gradient(110deg,#ed35bb,#8950ed 55%,#198fce);
   box-shadow:0 5px 18px #a32dca33;
   transition:transform .18s,filter .18s,box-shadow .18s;
 }
-button:hover{
-  transform:translateY(-2px);
-  filter:brightness(1.13);
-  box-shadow:0 7px 22px #a32dca66;
-}
+button:hover{transform:translateY(-2px);filter:brightness(1.13);box-shadow:0 7px 22px #a32dca66}
 button:active{transform:scale(.97)}
 button:disabled{opacity:.45;cursor:not-allowed;transform:none}
 button.secondary{background:#29213f;border:1px solid #705994;box-shadow:none}
@@ -148,317 +77,122 @@ button.danger{background:linear-gradient(110deg,#a72c52,#6e245d)}
 button.success{background:linear-gradient(110deg,#087d70,#1b9c9b)}
 button.gold{color:#261900;background:linear-gradient(110deg,#ffe17b,#ffad35)}
 button.small{min-height:34px;padding:7px 10px;margin:3px;font-size:12px}
-.action-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
-  gap:8px;
-  max-width:720px;
-  margin:15px auto;
-}
+.action-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;max-width:720px;margin:15px auto}
 .action-grid button{width:100%;margin:0}
-.entry-actions{
-  display:flex;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:12px;
-  margin:20px auto;
-}
+.entry-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:20px auto}
 .entry-actions button{min-width:min(100%,210px);min-height:58px;font-size:17px}
-#notice{
-  min-height:25px;
-  margin:15px auto;
-  color:var(--gold);
-  font-weight:800;
-}
+#notice{min-height:25px;margin:15px auto;color:var(--gold);font-weight:800}
 .status{min-height:22px;color:var(--gold);font-weight:700}
-.pill{
-  display:inline-flex;
-  align-items:center;
-  gap:6px;
-  padding:7px 12px;
-  margin:4px;
-  border-radius:30px;
-  color:#e7d9ff;
-  background:#31234d;
-  border:1px solid #7656a2;
-  font-size:12px;
-  font-weight:800;
-}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;margin:4px;border-radius:30px;color:#e7d9ff;background:#31234d;border:1px solid #7656a2;font-size:12px;font-weight:800}
 .pill.online{color:#8dffce;border-color:#2c9b77}
 .pill.live{color:#ffb1e8;border-color:#bd4a9c}
-#qr{
-  display:inline-block;
-  padding:12px;
-  border-radius:15px;
-  background:white;
-  min-width:174px;
-  min-height:174px;
-}
+#qr{display:inline-block;padding:12px;border-radius:15px;background:white;min-width:174px;min-height:174px}
 #qr img{display:block;margin:auto}
-#url{
-  max-width:600px;
-  margin:12px auto;
-  overflow-wrap:anywhere;
-  color:var(--blue);
-  font-size:13px;
-}
+#url{max-width:600px;margin:12px auto;overflow-wrap:anywhere;color:var(--blue);font-size:13px}
 #timer,#playerTimer{
-  font-size:clamp(52px,12vw,88px);
-  line-height:1.1;
-  font-weight:1000;
-  letter-spacing:3px;
-  color:var(--gold);
-  text-shadow:0 0 25px #ff38cb88;
-  font-variant-numeric:tabular-nums;
-  margin:12px 0;
+  font-size:clamp(52px,12vw,88px);line-height:1.1;font-weight:1000;
+  letter-spacing:3px;color:var(--gold);text-shadow:0 0 25px #ff38cb88;
+  font-variant-numeric:tabular-nums;margin:12px 0;
 }
-.timer-danger{
-  color:#ff5555!important;
-  animation:timerPulse .45s infinite alternate;
-}
-@keyframes timerPulse{
-  to{transform:scale(1.06);text-shadow:0 0 32px red}
-}
-.timer-track{
-  width:min(100%,480px);
-  height:8px;
-  overflow:hidden;
-  margin:12px auto;
-  background:#39304d;
-  border-radius:20px;
-}
-#timerbar{
-  width:100%;
-  height:100%;
-  background:linear-gradient(90deg,var(--blue),var(--pink));
-  transition:width .25s linear;
-}
-#podium,#player-podium{
-  display:flex;
-  align-items:end;
-  justify-content:center;
-  gap:10px;
-  flex-wrap:wrap;
-  margin:15px auto;
-}
-.podium-place{
-  min-width:115px;
-  padding:14px 10px;
-  border:1px solid #8764b3;
-  border-radius:15px 15px 8px 8px;
-  background:linear-gradient(155deg,#49316c,#211932);
-  box-shadow:0 5px 20px #0004;
-  overflow-wrap:anywhere;
-}
+.timer-danger{color:#ff5555!important;animation:timerPulse .45s infinite alternate}
+@keyframes timerPulse{to{transform:scale(1.06);text-shadow:0 0 32px red}}
+.timer-track{width:min(100%,480px);height:8px;overflow:hidden;margin:12px auto;background:#39304d;border-radius:20px}
+#timerbar{width:100%;height:100%;background:linear-gradient(90deg,var(--blue),var(--pink));transition:width .25s linear}
+#podium,#player-podium{display:flex;align-items:end;justify-content:center;gap:10px;flex-wrap:wrap;margin:15px auto}
+.podium-place{min-width:115px;padding:14px 10px;border:1px solid #8764b3;border-radius:15px 15px 8px 8px;background:linear-gradient(155deg,#49316c,#211932);box-shadow:0 5px 20px #0004;overflow-wrap:anywhere}
 .podium-place.first{min-height:130px;border-color:var(--gold);box-shadow:0 0 22px #ffdb4a22}
 .podium-place.second{min-height:105px}
 .podium-place.third{min-height:85px}
 .medal{font-size:29px}
-.team-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
-  gap:12px;
-  margin-top:15px;
-}
-.team{
-  min-width:0;
-  padding:17px;
-  text-align:left;
-  background:linear-gradient(145deg,#2b2145,#171328);
-  border:1px solid #76569d;
-  border-radius:16px;
-}
+.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:15px}
+.team{min-width:0;padding:17px;text-align:left;background:linear-gradient(145deg,#2b2145,#171328);border:1px solid #76569d;border-radius:16px}
 .team-name{color:#fff;font-size:18px;font-weight:900;overflow-wrap:anywhere}
 .team-score{color:var(--gold);font-size:24px;font-weight:900;margin:7px 0}
-.player-chip{
-  display:inline-block;
-  padding:6px 9px;
-  margin:3px;
-  color:#e5d8ff;
-  background:#44335e;
-  border-radius:8px;
-  font-size:12px;
-}
-.answer-row{
-  padding:10px;
-  margin:8px 0;
-  background:#100d20;
-  border:1px solid #49345f;
-  border-radius:10px;
-  overflow-wrap:anywhere;
-}
+.player-chip{display:inline-block;padding:6px 9px;margin:3px;color:#e5d8ff;background:#44335e;border-radius:8px;font-size:12px}
+.answer-row{padding:10px;margin:8px 0;background:#100d20;border:1px solid #49345f;border-radius:10px;overflow-wrap:anywhere}
 .answer-name{font-weight:800;color:#f3c4ff}
 .answer-text{color:#ddd3ed;margin:5px 0}
-.ranking-row{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  max-width:560px;
-  margin:7px auto;
-  padding:12px 15px;
-  border:1px solid #594477;
-  border-radius:12px;
-  background:#201832;
-  text-align:left;
-}
+.ranking-row{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:560px;margin:7px auto;padding:12px 15px;border:1px solid #594477;border-radius:12px;background:#201832;text-align:left}
 .ranking-row strong{color:var(--gold)}
-#secret{
-  min-height:30px;
-  padding:12px;
-  color:var(--gold);
-  font-weight:900;
-  overflow-wrap:anywhere;
-}
+#secret{min-height:30px;padding:12px;color:var(--gold);font-weight:900;overflow-wrap:anywhere}
 audio{width:min(100%,440px);margin:12px auto}
 #musicstatus{font-size:13px}
-
-/* CONNEXION ANIMATEUR */
-.pin-panel{
-  max-width:520px;
-  margin:25px auto;
-  padding:25px;
-  border:1px solid #9a5bdc;
-  border-radius:18px;
-  background:linear-gradient(145deg,#28183f,#120d22);
-  box-shadow:0 0 25px #b33dff22;
-}
+.pin-panel{max-width:520px;margin:25px auto;padding:25px;border:1px solid #9a5bdc;border-radius:18px;background:linear-gradient(145deg,#28183f,#120d22);box-shadow:0 0 25px #b33dff22}
 .pin-panel input{text-align:center;letter-spacing:5px;font-size:22px}
 #hostLoginStatus{min-height:24px;color:var(--gold);font-weight:800}
-.host-lock{
-  display:inline-block;
-  font-size:45px;
-  margin-bottom:8px;
-}
+.host-lock{display:inline-block;font-size:45px;margin-bottom:8px}
 
 /* VICTOIRE */
-#win-show{
-  display:none;
-  position:fixed;
-  inset:0;
-  z-index:10000;
-  align-items:center;
-  justify-content:center;
-  overflow:hidden;
-  background:#0b0615f2;
-  pointer-events:none;
-}
+#win-show{display:none;position:fixed;inset:0;z-index:10000;align-items:center;justify-content:center;overflow:hidden;background:#0b0615f2;pointer-events:none}
 #win-show.active{display:flex}
-.win-content{
-  position:relative;
-  z-index:2;
-  padding:25px;
-  animation:winPop .55s cubic-bezier(.2,1.5,.4,1);
-}
-.win-title{
-  font-size:clamp(50px,12vw,95px);
-  font-weight:1000;
-  color:white;
-  text-shadow:0 0 25px var(--pink),0 0 55px var(--purple);
-}
+.win-content{position:relative;z-index:2;padding:25px;animation:winPop .55s cubic-bezier(.2,1.5,.4,1)}
+.win-title{font-size:clamp(50px,12vw,95px);font-weight:1000;color:white;text-shadow:0 0 25px var(--pink),0 0 55px var(--purple)}
 #win-name{font-size:clamp(23px,5vw,38px);font-weight:900}
-@keyframes winPop{
-  from{transform:scale(.2) rotate(-8deg);opacity:0}
-  to{transform:scale(1) rotate(0);opacity:1}
-}
-.confetti{
-  position:absolute;
-  top:-20px;
-  width:9px;
-  height:16px;
-  animation:fall 3s linear forwards;
-}
-@keyframes fall{
-  to{transform:translateY(110vh) rotate(800deg);opacity:0}
-}
+@keyframes winPop{from{transform:scale(.2) rotate(-8deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+.confetti{position:absolute;top:-20px;width:9px;height:16px;animation:fall 3s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(800deg);opacity:0}}
 
-/* AMBIANCE LUMIERE */
-#lights{
-  position:fixed;
-  inset:0;
-  z-index:0;
-  overflow:hidden;
-  pointer-events:none;
-  opacity:.75;
-}
-.beam{
-  position:absolute;
-  top:-30%;
-  width:19%;
-  height:145%;
-  filter:blur(5px);
-  mix-blend-mode:screen;
-  clip-path:polygon(45% 0,55% 0,100% 100%,0 100%);
-  transform-origin:top center;
-  animation:beamMove 5s ease-in-out infinite alternate;
-}
+/* LUMIERES DJ */
+#lights{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;opacity:.75}
+.beam{position:absolute;top:-30%;width:19%;height:145%;filter:blur(5px);mix-blend-mode:screen;clip-path:polygon(45% 0,55% 0,100% 100%,0 100%);transform-origin:top center;animation:beamMove 5s ease-in-out infinite alternate}
 .beam:nth-child(1){left:0;background:linear-gradient(#ff22c8,transparent)}
 .beam:nth-child(2){left:20%;background:linear-gradient(#28dfff,transparent);animation-delay:-2s}
 .beam:nth-child(3){left:40%;background:linear-gradient(#a56bff,transparent);animation-delay:-3s}
 .beam:nth-child(4){left:60%;background:linear-gradient(#ff487e,transparent);animation-delay:-1s}
 .beam:nth-child(5){left:80%;background:linear-gradient(#28ffc7,transparent);animation-delay:-4s}
-@keyframes beamMove{
-  from{transform:rotate(-30deg)}
-  to{transform:rotate(30deg)}
-}
-.glow{
-  position:absolute;
-  width:36vw;
-  height:36vw;
-  border-radius:50%;
-  filter:blur(85px);
-  opacity:.24;
-  animation:glowMove 9s ease-in-out infinite alternate;
-}
+@keyframes beamMove{from{transform:rotate(-30deg)}to{transform:rotate(30deg)}}
+.glow{position:absolute;width:36vw;height:36vw;border-radius:50%;filter:blur(85px);opacity:.24;animation:glowMove 9s ease-in-out infinite alternate}
 .glow.one{background:#ff00cc;left:-12%;top:5%}
 .glow.two{background:#064dff;right:-12%;bottom:0}
-@keyframes glowMove{
-  to{transform:translate(100px,80px) scale(1.25)}
-}
+@keyframes glowMove{to{transform:translate(100px,80px) scale(1.25)}}
 .lights-off .beam,.lights-off .glow{display:none}
+body.party-flash::after{content:"";position:fixed;inset:0;z-index:9000;pointer-events:none;background:white;animation:partyFlash .45s ease-out forwards}
+@keyframes partyFlash{0%{opacity:.8}100%{opacity:0}}
 
-/* FLASH DE SCENE */
-body.party-flash::after{
-  content:"";
-  position:fixed;
-  inset:0;
-  z-index:9000;
-  pointer-events:none;
-  background:white;
-  animation:partyFlash .45s ease-out forwards;
-}
-@keyframes partyFlash{
-  0%{opacity:.8}
-  100%{opacity:0}
-}
-footer{padding:25px 10px 12px;color:#897e9e;font-size:12px}
-@media(max-width:600px){
+/* GRAND ECRAN */
+#screen{width:100%;max-width:1600px;margin:0 auto;padding:20px}
+.screen-header{margin:10px auto 30px}
+.screen-logo{width:min(45%,280px);max-height:130px;object-fit:contain;filter:drop-shadow(0 0 25px #ff38cb)}
+.screen-title{font-size:clamp(35px,7vw,80px);font-weight:1000;letter-spacing:5px;text-shadow:0 0 25px var(--pink),0 0 45px var(--purple)}
+.screen-subtitle{color:var(--blue);font-size:clamp(14px,2vw,24px);letter-spacing:4px;font-weight:900}
+.screen-info{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:25px auto}
+.screen-stat{padding:20px 10px;border:1px solid #7952a5;border-radius:20px;background:linear-gradient(145deg,#241638,#100d20);box-shadow:0 0 25px #a52dca33}
+.screen-stat-label{color:var(--blue);font-weight:900;font-size:clamp(12px,2vw,20px)}
+.screen-stat-value{color:var(--gold);font-size:clamp(25px,5vw,55px);font-weight:1000;overflow-wrap:anywhere}
+#screenTimer{font-size:clamp(75px,18vw,180px);color:var(--gold);font-weight:1000;line-height:1.1;text-shadow:0 0 35px #ff38cb99;font-variant-numeric:tabular-nums}
+#screenMusic{font-size:clamp(20px,4vw,48px);color:white;font-weight:900;overflow-wrap:anywhere}
+.screen-ranking{max-width:1000px;margin:25px auto}
+.screen-rank-row{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:12px auto;padding:18px 25px;border:1px solid #76569d;border-radius:16px;background:linear-gradient(100deg,#302047,#171128);font-size:clamp(18px,3vw,34px);font-weight:900}
+.screen-rank-row:first-child{border-color:var(--gold);box-shadow:0 0 25px #ffe16b44}
+.screen-rank-row strong{color:var(--gold);white-space:nowrap}
+#screenAnswer{margin:25px auto;padding:20px;color:var(--green);font-size:clamp(22px,4vw,45px);font-weight:1000;overflow-wrap:anywhere}
+.screen-buttons{margin:25px auto}
+body.screen-mode{padding:10px;overflow-x:hidden}
+body.screen-mode main{max-width:100%}
+body.screen-mode header,body.screen-mode footer,body.screen-mode #entry,body.screen-mode #host,body.screen-mode #player,body.screen-mode #qrcard,body.screen-mode #notice{display:none!important}
+body.screen-mode #screen{display:block!important}
+body.screen-mode .card{margin:15px auto}
+@media(max-width:650px){
   body{padding:8px}
   .card{border-radius:16px}
   .team-grid{grid-template-columns:1fr}
   .podium-place{min-width:95px}
   button{max-width:100%}
+  .screen-info{grid-template-columns:1fr}
+  .screen-rank-row{padding:13px;font-size:18px}
 }
 @media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{
-    animation-duration:.01ms!important;
-    animation-iteration-count:1!important;
-    scroll-behavior:auto!important;
-  }
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
 }
+footer{padding:25px 10px 12px;color:#897e9e;font-size:12px}
 </style>
 </head>
 
 <body>
-
 <div id="lights">
-  <div class="beam"></div>
-  <div class="beam"></div>
-  <div class="beam"></div>
-  <div class="beam"></div>
-  <div class="beam"></div>
-  <div class="glow one"></div>
-  <div class="glow two"></div>
+  <div class="beam"></div><div class="beam"></div><div class="beam"></div>
+  <div class="beam"></div><div class="beam"></div>
+  <div class="glow one"></div><div class="glow two"></div>
 </div>
 
 <div id="win-show" aria-live="polite">
@@ -473,10 +207,7 @@ footer{padding:25px 10px 12px;color:#897e9e;font-size:12px}
 
 <main>
 <header>
-  <img class="logo"
-    src="https://raw.githubusercontent.com/ATparty/at-party/main/image0.png"
-    alt="Logo AT PARTY"
-    onerror="this.style.display='none'">
+  <img class="logo" src="https://raw.githubusercontent.com/ATparty/at-party/main/image0.png" alt="Logo AT PARTY" onerror="this.style.display='none'">
   <div class="section-label">La soirée commence ici</div>
   <h1>AT PARTY</h1>
   <div class="top-line"></div>
@@ -484,9 +215,7 @@ footer{padding:25px 10px 12px;color:#897e9e;font-size:12px}
 </header>
 
 <section id="entry" class="card">
-  <div class="card-heading">
-    <span class="pill online">● APPLICATION EN LIGNE</span>
-  </div>
+  <div class="card-heading"><span class="pill online">● APPLICATION EN LIGNE</span></div>
   <h2>Bienvenue chez AT PARTY !</h2>
   <p class="muted">Prépare-toi à jouer, chanter et gagner avec ton équipe.</p>
   <div class="entry-actions">
@@ -507,16 +236,13 @@ footer{padding:25px 10px 12px;color:#897e9e;font-size:12px}
 
 <!-- ESPACE ANIMATEUR -->
 <section id="host" class="hidden">
-
   <div id="host-login" class="card">
     <div class="pin-panel">
       <div class="host-lock">🔐</div>
       <div class="section-label">Accès sécurisé</div>
       <h2>Espace animateur</h2>
       <p class="muted">Entre ton code personnel pour accéder à la console DJ.</p>
-      <input id="hostPin" type="password" inputmode="numeric"
-        maxlength="20" placeholder="CODE ANIMATEUR"
-        autocomplete="current-password">
+      <input id="hostPin" type="password" inputmode="numeric" maxlength="20" placeholder="CODE ANIMATEUR" autocomplete="current-password">
       <br>
       <button onclick="loginHost()">🔓 Déverrouiller la console</button>
       <p id="hostLoginStatus" role="status"></p>
@@ -525,7 +251,6 @@ footer{padding:25px 10px 12px;color:#897e9e;font-size:12px}
   </div>
 
   <div id="host-controls" class="hidden">
-
     <div class="card">
       <div class="card-heading">
         <span class="pill live">● MODE ANIMATEUR</span>
@@ -627,16 +352,11 @@ footer{padding:25px 10px 12px;color:#897e9e;font-size:12px}
 
 <!-- ESPACE JOUEUR -->
 <section id="player" class="hidden">
-
   <div class="card">
     <span class="pill live">● ESPACE JOUEUR</span>
     <h2>📱 Rejoindre la partie</h2>
-    <input id="pname" maxlength="40" placeholder="Ton prénom">
-    <br>
-    <select id="pteam">
-      <option value="">Choisir une équipe</option>
-    </select>
-    <br>
+    <input id="pname" maxlength="40" placeholder="Ton prénom"><br>
+    <select id="pteam"><option value="">Choisir une équipe</option></select><br>
     <button id="joinButton" onclick="join()">🚀 Rejoindre la partie</button>
     <p id="joinstatus" class="status"></p>
     <p id="playerscore" class="muted">Ton équipe : 0 point</p>
@@ -659,16 +379,61 @@ footer{padding:25px 10px 12px;color:#897e9e;font-size:12px}
   <div class="card">
     <div class="section-label">À toi de jouer</div>
     <h2>🎤 Ta réponse</h2>
-    <input id="guess" maxlength="120" placeholder="Écris ta réponse ici">
-    <br>
+    <input id="guess" maxlength="120" placeholder="Écris ta réponse ici"><br>
     <button id="sendGuessButton" onclick="sendGuess()">📨 Envoyer ma réponse</button>
     <p id="guessstatus" class="status"></p>
     <p class="muted">Une seule réponse par joueur et par manche.</p>
   </div>
 </section>
 
-<p id="notice" role="status" aria-live="polite"></p>
+<!-- GRAND ECRAN DJ -->
+<section id="screen" class="hidden">
+  <div class="screen-header">
+    <img class="screen-logo" src="https://raw.githubusercontent.com/ATparty/at-party/main/image0.png" alt="AT PARTY" onerror="this.style.display='none'">
+    <div class="screen-title">AT PARTY</div>
+    <div class="screen-subtitle">BLIND TEST · QUIZ · AMBIANCE DJ</div>
+  </div>
 
+  <div class="screen-info">
+    <div class="screen-stat">
+      <div class="screen-stat-label">MANCHE</div>
+      <div class="screen-stat-value" id="screenRound">1</div>
+    </div>
+    <div class="screen-stat">
+      <div class="screen-stat-label">TEMPS RESTANT</div>
+      <div id="screenTimer">01:00</div>
+    </div>
+    <div class="screen-stat">
+      <div class="screen-stat-label">ÉQUIPES</div>
+      <div class="screen-stat-value" id="screenTeamsCount">0</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-label">MUSIQUE EN COURS</div>
+    <div id="screenMusic">🎵 En attente du prochain morceau</div>
+  </div>
+
+  <div class="card">
+    <div class="section-label">CLASSEMENT EN DIRECT</div>
+    <h2>🏆 LES ÉQUIPES</h2>
+    <div id="screenRanking" class="screen-ranking">
+      <p class="muted">En attente des équipes...</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-label">RÉPONSE OFFICIELLE</div>
+    <div id="screenAnswer">🔒 Réponse cachée</div>
+  </div>
+
+  <div class="screen-buttons">
+    <button onclick="toggleScreenFullscreen()">⛶ PLEIN ÉCRAN</button>
+  </div>
+  <p class="screen-subtitle">🎧 ALEX & TEDDY · AT PARTY 🎧</p>
+</section>
+
+<p id="notice" role="status" aria-live="polite"></p>
 <footer>
   <div>🎧 AT PARTY – BLIND TEST & JEUX</div>
   <p>Alex & Teddy · La musique, les jeux et l'ambiance !</p>
@@ -681,35 +446,30 @@ footer{padding:25px 10px 12px;color:#897e9e;font-size:12px}
 <script>
 'use strict';
 
-const socket = io();
+const socket=io();
 
-let st = {
-  teams: [],
-  players: [],
-  guesses: [],
-  round: 1,
-  revealed: false,
-  answer: '',
-  lights: true,
-  gameMode: 'blindtest',
-  timer: {running:false,duration:60,endsAt:null}
+let st={
+  teams:[],players:[],guesses:[],round:1,
+  revealed:false,answer:'',lights:true,
+  gameMode:'blindtest',
+  musicName:'',
+  timer:{running:false,duration:60,endsAt:null}
 };
 
-let playerName = '';
-let playerTeam = '';
-let joined = false;
-let hostAuthenticated = false;
-let timerInterval = null;
-let winTimer = null;
-let noticeTimer = null;
-let audioContext = null;
-let lightsEnabled = true;
-let lastTimerSignature = '';
-let guessSentForRound = null;
-let audioObjectUrl = null;
-let lastTimerFinishedSignature = '';
+let playerName='';
+let playerTeam='';
+let joined=false;
+let hostAuthenticated=false;
+let timerInterval=null;
+let winTimer=null;
+let noticeTimer=null;
+let audioContext=null;
+let lightsEnabled=true;
+let lastTimerSignature='';
+let guessSentForRound=null;
+let audioObjectUrl=null;
 
-const descriptions = {
+const descriptions={
   blindtest:'Retrouve le titre ou l’artiste de la musique.',
   quiz:'Réponds le plus vite possible à la question.',
   artist:'Écoute la musique et retrouve son interprète.',
@@ -717,20 +477,25 @@ const descriptions = {
   challenge:'Relève le défi proposé par l’animateur.'
 };
 
-const $ = id => document.getElementById(id);
+const $=id=>document.getElementById(id);
 
 /* NAVIGATION */
 function mode(selected){
+  document.body.classList.toggle('screen-mode',selected==='screen');
   $('entry').classList.toggle('hidden',selected!=='entry');
   $('host').classList.toggle('hidden',selected!=='host');
   $('player').classList.toggle('hidden',selected!=='player');
+  $('screen').classList.toggle('hidden',selected!=='screen');
   $('qrcard').classList.toggle('hidden',selected!=='host');
 
   if(selected==='host'){
     $('host-login').classList.toggle('hidden',hostAuthenticated);
     $('host-controls').classList.toggle('hidden',!hostAuthenticated);
   }
-
+  if(selected==='screen'){
+    renderScreen();
+    updateTimer();
+  }
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
@@ -738,8 +503,10 @@ function scrollToSection(id){
   $(id).scrollIntoView({behavior:'smooth',block:'start'});
 }
 
-const params = new URLSearchParams(location.search);
+const params=new URLSearchParams(location.search);
 if(params.get('mode')==='player') mode('player');
+else if(params.get('mode')==='host') mode('host');
+else if(params.get('mode')==='screen') mode('screen');
 
 /* MESSAGES */
 function notice(message){
@@ -758,12 +525,10 @@ function escapeHTML(value){
 /* ACCES ANIMATEUR */
 function loginHost(){
   const pin=$('hostPin').value.trim();
-
   if(!pin){
     $('hostLoginStatus').textContent='Entre ton code animateur.';
     return;
   }
-
   $('hostLoginStatus').textContent='Vérification du code...';
   socket.emit('host:login',pin);
 }
@@ -779,7 +544,7 @@ function logoutHost(){
 }
 
 socket.on('host:auth',result=>{
-  if(result && result.ok){
+  if(result&&result.ok){
     hostAuthenticated=true;
     $('host-login').classList.add('hidden');
     $('host-controls').classList.remove('hidden');
@@ -788,8 +553,7 @@ socket.on('host:auth',result=>{
     notice('Espace animateur déverrouillé.');
   }else{
     hostAuthenticated=false;
-    $('hostLoginStatus').textContent=
-      result?.message || 'Code animateur incorrect.';
+    $('hostLoginStatus').textContent=result?.message||'Code animateur incorrect.';
   }
 });
 
@@ -800,47 +564,36 @@ $('hostPin').addEventListener('keydown',event=>{
 /* EQUIPES */
 function addTeam(){
   if(!hostAuthenticated) return notice('Connecte-toi comme animateur.');
-
   const name=$('teamname').value.trim();
   if(!name) return notice('Entre un nom pour cette équipe.');
-
   socket.emit('host:addTeam',name);
   $('teamname').value='';
 }
 
 function newGame(){
   if(!hostAuthenticated) return notice('Connecte-toi comme animateur.');
-
-  const confirmed=confirm(
-    'Attention ! Cette action supprime toutes les équipes, les joueurs, les réponses et les scores. Continuer ?'
-  );
-  if(!confirmed) return;
+  if(!confirm('Attention ! Cette action supprime toutes les équipes, les joueurs, les réponses et les scores. Continuer ?')) return;
 
   socket.emit('host:stopTimer');
   socket.emit('host:newGame');
-
   $('audio').pause();
   $('audio').currentTime=0;
   $('answer').value='';
   $('guess').value='';
   $('teamname').value='';
   $('secret').textContent='🔒 Réponse cachée';
-
   guessSentForRound=null;
   joined=false;
   playerName='';
   playerTeam='';
-
   $('pname').value='';
   $('pname').disabled=false;
   $('pteam').disabled=false;
   $('joinButton').disabled=false;
   $('sendGuessButton').disabled=false;
-
   $('joinstatus').textContent='';
   $('guessstatus').textContent='';
   $('playerscore').textContent='Ton équipe : 0 point';
-
   stopLocalTimer();
 }
 
@@ -848,12 +601,10 @@ function newGame(){
 function join(){
   const name=$('pname').value.trim();
   const team=$('pteam').value;
-
   if(!name||!team){
     $('joinstatus').textContent='Entre ton prénom et choisis une équipe.';
     return;
   }
-
   unlockSound();
   playerName=name;
   playerTeam=team;
@@ -866,15 +617,12 @@ function sendGuess(){
     $('guessstatus').textContent='Rejoins une équipe avant de répondre.';
     return;
   }
-
   const answer=$('guess').value.trim();
   if(!answer) return $('guessstatus').textContent='Écris une réponse.';
-
   if(guessSentForRound===st.round){
     $('guessstatus').textContent='Tu as déjà envoyé ta réponse pour cette manche.';
     return;
   }
-
   socket.emit('player:guess',answer);
   $('guess').value='';
   $('sendGuessButton').disabled=true;
@@ -884,31 +632,23 @@ function sendGuess(){
 /* REPONSE OFFICIELLE */
 function setAnswer(){
   if(!hostAuthenticated) return notice('Connecte-toi comme animateur.');
-
   const answer=$('answer').value.trim();
   if(!answer) return notice('Entre la bonne réponse avant de l’enregistrer.');
-
   socket.emit('host:setAnswer',answer);
   $('secret').textContent='🔒 Réponse enregistrée et cachée';
   notice('Réponse envoyée au serveur.');
 }
+function reveal(){if(hostAuthenticated) socket.emit('host:reveal')}
+function hideAnswer(){if(hostAuthenticated) socket.emit('host:hide')}
 
-function reveal(){
-  if(hostAuthenticated) socket.emit('host:reveal');
-}
-function hideAnswer(){
-  if(hostAuthenticated) socket.emit('host:hide');
-}
 function next(){
   if(!hostAuthenticated) return notice('Connecte-toi comme animateur.');
-
   socket.emit('host:stopTimer');
   socket.emit('host:next');
   $('audio').pause();
   $('audio').currentTime=0;
   $('answer').value='';
   $('secret').textContent='🔒 Réponse cachée';
-
   guessSentForRound=null;
   $('sendGuessButton').disabled=false;
   $('guessstatus').textContent='';
@@ -939,28 +679,22 @@ function unlockSound(){
     if(!AudioCtx) return;
     audioContext=audioContext||new AudioCtx();
     if(audioContext.state==='suspended') audioContext.resume();
-  }catch(error){
-    console.warn('Audio non disponible',error);
-  }
+  }catch(error){console.warn('Audio non disponible',error)}
 }
 
 function playSound(){
   unlockSound();
   if(!audioContext) return;
-
   const notes=[523.25,659.25,783.99,1046.5];
-
   notes.forEach((frequency,index)=>{
     const oscillator=audioContext.createOscillator();
     const gain=audioContext.createGain();
     const start=audioContext.currentTime+index*.12;
-
     oscillator.type='sine';
     oscillator.frequency.value=frequency;
     gain.gain.setValueAtTime(.0001,start);
     gain.gain.exponentialRampToValueAtTime(.16,start+.03);
     gain.gain.exponentialRampToValueAtTime(.0001,start+.24);
-
     oscillator.connect(gain);
     gain.connect(audioContext.destination);
     oscillator.start(start);
@@ -977,7 +711,6 @@ function partyEffect(){
 function launchConfetti(){
   const show=$('win-show');
   const colors=['#ff35d3','#20eaff','#ffe45e','#55ffae','#b65cff','#ff7a28'];
-
   for(let i=0;i<45;i++){
     const piece=document.createElement('span');
     piece.className='confetti';
@@ -1002,35 +735,26 @@ function launchVictory(data){
   $('win-show').classList.remove('active');
   void $('win-show').offsetWidth;
   $('win-show').classList.add('active');
-
   if(winTimer) clearTimeout(winTimer);
   launchConfetti();
   playSound();
-
   winTimer=setTimeout(()=>$('win-show').classList.remove('active'),7000);
-
   if(navigator.vibrate) navigator.vibrate([100,60,100]);
 }
 
 /* CHRONOMETRE */
 function startTimer(){
   if(!hostAuthenticated) return notice('Connecte-toi comme animateur.');
-
   const requested=Number($('duration').value);
   if(!Number.isFinite(requested)||requested<5||requested>600){
     return notice('Choisis une durée entre 5 et 600 secondes.');
   }
-
   unlockSound();
-
   const audio=$('audio');
   if(audio.src){
     audio.currentTime=0;
-    audio.play().catch(()=>{
-      notice('Le navigateur demande une autorisation de lecture.');
-    });
+    audio.play().catch(()=>notice('Le navigateur demande une autorisation de lecture.'));
   }
-
   socket.emit('host:startTimer',requested);
 }
 
@@ -1049,13 +773,10 @@ function stopLocalTimer(){
 
 function renderTimer(){
   const timer=st.timer||{};
-  let remaining=timer.running&&timer.endsAt
+  const remaining=timer.running&&timer.endsAt
     ?Math.max(0,Math.ceil((timer.endsAt-Date.now())/1000))
     :Number(timer.duration)||60;
-
-  const minutes=String(Math.floor(remaining/60)).padStart(2,'0');
-  const seconds=String(remaining%60).padStart(2,'0');
-  const display=minutes+':'+seconds;
+  const display=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0');
 
   ['timer','playerTimer'].forEach(id=>{
     const element=$(id);
@@ -1066,12 +787,12 @@ function renderTimer(){
   const duration=Math.max(1,Number(timer.duration)||60);
   const percent=timer.running?Math.max(0,Math.min(100,remaining/duration*100)):100;
   $('timerbar').style.width=percent+'%';
+  renderScreenTimer();
 }
 
 function updateTimer(){
   const timer=st.timer||{};
   const signature=[Boolean(timer.running),timer.endsAt||'',timer.duration||60].join('-');
-
   renderTimer();
   if(signature===lastTimerSignature) return;
 
@@ -1082,7 +803,6 @@ function updateTimer(){
   if(timer.running){
     timerInterval=setInterval(()=>{
       renderTimer();
-
       if(st.timer&&st.timer.endsAt&&Date.now()>=st.timer.endsAt){
         clearInterval(timerInterval);
         timerInterval=null;
@@ -1102,7 +822,6 @@ function renderPodium(teams){
   const sorted=[...teams].sort((a,b)=>Number(b.score||0)-Number(a.score||0));
   const medals=['🥇','🥈','🥉'];
   const classes=['first','second','third'];
-
   return sorted.slice(0,3).map((team,index)=>`
     <div class="podium-place ${classes[index]}">
       <div class="medal">${medals[index]}</div>
@@ -1114,7 +833,6 @@ function renderPodium(teams){
 
 function renderRanking(teams){
   const sorted=[...teams].sort((a,b)=>Number(b.score||0)-Number(a.score||0));
-
   return sorted.map((team,index)=>`
     <div class="ranking-row">
       <span>${index+1}. ${escapeHTML(team.name)}</span>
@@ -1131,14 +849,12 @@ function renderTeams(){
 
   $('teams').innerHTML=teams.map(team=>{
     const teamPlayers=players.filter(player=>
-      player.team===team.name || player.team_id===team.id
+      player.team===team.name||player.team_id===team.id
     );
-
     const teamGuesses=guesses.filter(guess=>
-      (guess.team===team.name || guess.team_id===team.id) &&
+      (guess.team===team.name||guess.team_id===team.id)&&
       Number(guess.round)===Number(st.round)
     );
-
     const answersHTML=teamGuesses.map(guess=>`
       <div class="answer-row">
         <div class="answer-name">${escapeHTML(guess.name)}</div>
@@ -1155,9 +871,7 @@ function renderTeams(){
         <div class="team-name">👥 ${escapeHTML(team.name)}</div>
         <div class="team-score">${Number(team.score)||0} pts</div>
         <div>
-          ${teamPlayers.map(player=>
-            `<span class="player-chip">${escapeHTML(player.name)}</span>`
-          ).join('')||'<span class="muted">Pas encore de joueurs</span>'}
+          ${teamPlayers.map(player=>`<span class="player-chip">${escapeHTML(player.name)}</span>`).join('')||'<span class="muted">Pas encore de joueurs</span>'}
         </div>
         <hr>
         <b>Réponses de la manche ${Number(st.round)}</b>
@@ -1173,6 +887,51 @@ $('teams').addEventListener('click',event=>{
   addPoint(button.dataset.team,button.dataset.player);
 });
 
+/* GRAND ECRAN */
+function renderScreen(){
+  const teams=[...(st.teams||[])].sort((a,b)=>Number(b.score||0)-Number(a.score||0));
+  $('screenRound').textContent=st.round||1;
+  $('screenTeamsCount').textContent=teams.length;
+
+  $('screenRanking').innerHTML=teams.map((team,index)=>`
+    <div class="screen-rank-row">
+      <span>${index===0?'🥇':index===1?'🥈':index===2?'🥉':(index+1)+'.'} ${escapeHTML(team.name)}</span>
+      <strong>${Number(team.score)||0} PTS</strong>
+    </div>
+  `).join('')||'<p class="muted">En attente des équipes...</p>';
+
+  $('screenMusic').textContent=st.musicName
+    ?'🎵 '+st.musicName
+    :'🎵 En attente du prochain morceau';
+
+  $('screenAnswer').textContent=st.revealed
+    ?'✅ '+(st.answer||'Réponse révélée')
+    :'🔒 Réponse cachée';
+
+  renderScreenTimer();
+}
+
+function renderScreenTimer(){
+  const element=$('screenTimer');
+  if(!element) return;
+  const timer=st.timer||{};
+  const remaining=timer.running&&timer.endsAt
+    ?Math.max(0,Math.ceil((timer.endsAt-Date.now())/1000))
+    :Number(timer.duration)||60;
+  element.textContent=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0');
+  element.classList.toggle('timer-danger',Boolean(timer.running&&remaining<=10));
+}
+
+function toggleScreenFullscreen(){
+  if(!document.fullscreenElement){
+    document.documentElement.requestFullscreen?.().catch(()=>{
+      notice('Plein écran non disponible sur ce navigateur.');
+    });
+  }else{
+    document.exitFullscreen?.();
+  }
+}
+
 /* QR CODE */
 const joinUrl=location.origin+'/?mode=player';
 $('url').textContent='Lien joueur : '+joinUrl;
@@ -1180,31 +939,21 @@ $('url').textContent='Lien joueur : '+joinUrl;
 try{
   if(window.QRCode){
     new QRCode($('qr'),{
-      text:joinUrl,
-      width:150,
-      height:150,
+      text:joinUrl,width:150,height:150,
       correctLevel:QRCode.CorrectLevel.M
     });
-  }else{
-    $('qr').textContent='QR code indisponible';
-  }
-}catch(error){
-  $('qr').textContent='QR code indisponible';
-}
+  }else{$('qr').textContent='QR code indisponible'}
+}catch(error){$('qr').textContent='QR code indisponible'}
 
 async function copyJoinLink(){
   try{
     await navigator.clipboard.writeText(joinUrl);
     notice('Lien joueur copié !');
-  }catch(error){
-    notice('Impossible de copier le lien automatiquement.');
-  }
+  }catch(error){notice('Impossible de copier le lien automatiquement.')}
 }
 
 /* SOCKET.IO */
-socket.on('connect',()=>{
-  notice('Connexion au serveur établie.');
-});
+socket.on('connect',()=>notice('Connexion au serveur établie.'));
 
 socket.on('disconnect',()=>{
   hostAuthenticated=false;
@@ -1213,9 +962,7 @@ socket.on('disconnect',()=>{
   notice('Connexion interrompue. Reconnexion en cours...');
 });
 
-socket.on('connect_error',()=>{
-  notice('Connexion au serveur impossible.');
-});
+socket.on('connect_error',()=>notice('Connexion au serveur impossible.'));
 
 socket.on('notice',message=>{
   $('joinstatus').textContent=message;
@@ -1242,10 +989,8 @@ socket.on('notice',message=>{
     $('guessstatus').textContent=message;
   }
 
-  if(
-    String(message).toLowerCase().includes('introuvable')||
-    String(message).toLowerCase().includes('erreur')
-  ){
+  if(String(message).toLowerCase().includes('introuvable')||
+     String(message).toLowerCase().includes('erreur')){
     $('joinButton').disabled=false;
   }
 });
@@ -1263,12 +1008,8 @@ socket.on('state',data=>{
   };
 
   const currentSelection=playerTeam||$('pteam').value;
-
-  $('pteam').innerHTML=
-    '<option value="">Choisir une équipe</option>'+
-    st.teams.map(team=>
-      `<option value="${escapeHTML(team.name)}">${escapeHTML(team.name)}</option>`
-    ).join('');
+  $('pteam').innerHTML='<option value="">Choisir une équipe</option>'+
+    st.teams.map(team=>`<option value="${escapeHTML(team.name)}">${escapeHTML(team.name)}</option>`).join('');
 
   if(currentSelection) $('pteam').value=currentSelection;
 
@@ -1287,7 +1028,6 @@ socket.on('state',data=>{
 
   $('roundNumber').textContent=st.round;
   $('playerRound').textContent=st.round;
-
   $('secret').textContent=st.revealed
     ?'✅ Bonne réponse : '+(st.answer||'')
     :'🔒 Réponse cachée';
@@ -1303,12 +1043,12 @@ socket.on('state',data=>{
   $('player-ranking').innerHTML=renderRanking(st.teams);
 
   const myTeam=st.teams.find(team=>team.name===playerTeam);
-
   $('playerscore').textContent=myTeam
     ?'Ton équipe : '+(Number(myTeam.score)||0)+' point(s)'
     :'Ton équipe : 0 point';
 
   renderTeams();
+  renderScreen();
 });
 
 socket.on('player:win',data=>launchVictory(data));
@@ -1339,7 +1079,6 @@ socket.on('timer:finished',()=>{
   notice('⏰ TEMPS ÉCOULÉ !');
   playSound();
   $('audio').pause();
-
   if(st.timer){
     st.timer.running=false;
     st.timer.endsAt=null;
@@ -1360,7 +1099,6 @@ $('music').addEventListener('change',event=>{
   }
 
   $('audio').pause();
-
   if(audioObjectUrl){
     URL.revokeObjectURL(audioObjectUrl);
     audioObjectUrl=null;
@@ -1370,10 +1108,7 @@ $('music').addEventListener('change',event=>{
   $('audio').src=audioObjectUrl;
   $('audio').load();
 
-  $('musicstatus').textContent=
-    '🎵 Morceau sélectionné : '+file.name+
-    ' — lecture sur l’appareil animateur uniquement.';
-
+  $('musicstatus').textContent='🎵 Morceau sélectionné : '+file.name+' — lecture sur l’appareil animateur uniquement.';
   socket.emit('host:music',file.name);
 });
 
