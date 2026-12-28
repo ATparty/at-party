@@ -4,72 +4,234 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AT PARTY Blind Test</title>
+<title>AT PARTY – Blind Test & Jeux</title>
+
 <style>
 *{box-sizing:border-box}
+
 body{
-  font-family:Arial;
-  background:
-    linear-gradient(rgba(10,5,25,0.72),rgba(10,5,25,0.82)),
-    url('https://raw.githubusercontent.com/ATparty/at-party/main/image0.png')
-    center center / cover fixed;
+  font-family:Arial,sans-serif;
   color:white;
   margin:0;
   padding:14px;
   text-align:center;
-}background:#15152a;color:white;margin:0;padding:14px;text-align:center}
-main{max-width:900px;margin:auto}
-h1{color:#ffd43b}
-.card{background:#282844;border-radius:15px;padding:17px;margin:13px 0}
-input,select{padding:12px;border-radius:8px;border:0;margin:6px;max-width:95%;font-size:1rem}
-button{padding:11px 15px;border:0;border-radius:9px;background:#ffd43b;color:#17172a;font-weight:bold;margin:5px;cursor:pointer}
-.team{display:inline-block;background:#39395d;padding:12px;border-radius:10px;margin:7px;min-width:220px}
-.player{display:inline-block;background:#22223b;padding:5px;margin:3px;border-radius:7px}
+  min-height:100vh;
+  background:#080512;
+  position:relative;
+  isolation:isolate;
+}
+
+/* LOGO AT PARTY EN ARRIERE-PLAN */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  background:
+    linear-gradient(rgba(5,0,15,.22),rgba(5,0,15,.32)),
+    url("https://raw.githubusercontent.com/ATparty/at-party/main/image0.png")
+    center center / min(100vw,100vh) min(100vw,100vh) no-repeat;
+  background-color:#080512;
+}
+
+/* CONTENU */
+main{
+  max-width:950px;
+  margin:auto;
+}
+
+.logo{
+  width:100%;
+  max-width:390px;
+  height:auto;
+  display:block;
+  margin:5px auto 15px;
+  filter:drop-shadow(0 0 15px #e600ff);
+}
+
+h1,h2,h3{
+  text-shadow:0 0 12px rgba(220,0,255,.5);
+}
+
+h1{color:#ff65df}
+h2{color:#65dfff}
+h3{color:#ffb1ed}
+
+/* CARTES TRANSPARENTES */
+.card{
+  background:rgba(24,20,48,.79);
+  border:1px solid rgba(160,100,255,.35);
+  border-radius:17px;
+  padding:20px;
+  margin:15px 0;
+  box-shadow:
+    0 0 18px rgba(180,0,255,.15),
+    inset 0 0 15px rgba(70,80,255,.08);
+  backdrop-filter:blur(7px);
+}
+
+/* CHAMPS */
+input,select{
+  padding:13px;
+  border-radius:9px;
+  border:1px solid #8e55d9;
+  margin:6px;
+  max-width:95%;
+  font-size:1rem;
+  background:#17132b;
+  color:white;
+}
+
+input::placeholder{color:#bcb2d5}
+
+input:focus,select:focus{
+  outline:2px solid #e34dff;
+}
+
+/* BOUTONS */
+button{
+  padding:12px 17px;
+  border:0;
+  border-radius:10px;
+  background:linear-gradient(100deg,#ff42c8,#8e55ff,#28bfff);
+  color:white;
+  font-weight:bold;
+  margin:5px;
+  cursor:pointer;
+  transition:.2s;
+  box-shadow:0 0 12px rgba(180,50,255,.35);
+}
+
+button:hover{
+  transform:scale(1.04);
+  box-shadow:0 0 20px #cf44ff;
+}
+
+.team{
+  display:inline-block;
+  background:rgba(38,42,85,.88);
+  border:1px solid #7958dc;
+  padding:14px;
+  border-radius:12px;
+  margin:7px;
+  min-width:220px;
+}
+
+.player{
+  display:inline-block;
+  background:#28234c;
+  padding:7px;
+  margin:3px;
+  border-radius:7px;
+}
+
 .hidden{display:none}
-.muted{color:#c7c7da}
-audio{width:100%;margin:12px 0}
-#qr{background:white;padding:10px;display:inline-block;border-radius:8px;margin:10px}
-.newgame{background:#ff6b6b;color:white;padding:14px 22px;font-size:1rem}
+.muted{color:#d2c9e8}
+
+audio{
+  width:100%;
+  margin:12px 0;
+}
+
+#qr{
+  background:white;
+  padding:12px;
+  display:inline-block;
+  border-radius:10px;
+  margin:10px;
+}
+
+#url{
+  overflow-wrap:anywhere;
+}
+
+.newgame{
+  background:linear-gradient(90deg,#ff3b75,#ff8a32);
+  color:white;
+  padding:15px 24px;
+  font-size:1rem;
+}
+
+hr{
+  border:0;
+  border-top:1px solid rgba(180,120,255,.4);
+  margin:20px 0;
+}
+
+#secret{
+  color:#ffb6f0;
+  font-weight:bold;
+  font-size:1.1rem;
+}
+
+@media(max-width:600px){
+  body{padding:8px}
+  .card{padding:13px}
+  .logo{max-width:290px}
+  .team{min-width:90%;max-width:100%}
+  button{padding:12px}
+}
 </style>
 </head>
+
 <body>
 <main>
-<img src=https://raw.githubusercontent.com/ATparty/at-party/main/image0.png
-     alt="Logo AT PARTY"
-     style="width:100%;max-width:520px;height:auto;display:block;margin:10px auto 20px;">
 
+<!-- LOGO -->
+<img
+class="logo"
+src="https://raw.githubusercontent.com/ATparty/at-party/main/image0.png"
+alt="Logo AT PARTY"
+>
+
+<h1>🎧 AT PARTY – BLIND TEST</h1>
+<p class="muted">Alex & Teddy – La musique, les jeux et l'ambiance !</p>
+
+<!-- ACCUEIL -->
 <div id="entry" class="card">
+<h2>Bienvenue chez AT PARTY !</h2>
 <button onclick="mode('host')">🎛️ Animateur</button>
 <button onclick="mode('player')">📱 Joueur</button>
-<p class="muted">Jeu en ligne : chacun peut être sur un Wi-Fi ou réseau mobile différent.</p>
+<p class="muted">
+Jeu en ligne : chacun peut être sur un Wi-Fi ou réseau mobile différent.
+</p>
 </div>
 
+<!-- QR CODE -->
 <div id="qrcard" class="card">
-<h3>📱 QR code pour rejoindre la partie</h3>
+<h3>📱 QR CODE POUR REJOINDRE LA PARTIE</h3>
 <div id="qr"></div>
 <p id="url"></p>
 </div>
 
+<!-- ANIMATEUR -->
 <section id="host" class="card">
-<h2>Espace animateur</h2>
+<h2>🎛️ Espace animateur</h2>
 
+<h3>Créer une équipe</h3>
 <input id="teamname" placeholder="Nom de l'équipe">
-<button onclick="addTeam()">Créer équipe</button>
+<button onclick="addTeam()">➕ Créer équipe</button>
 
-<h3>Musique (jouée sur l'ordinateur)</h3>
+<hr>
+
+<h3>🎵 Musique</h3>
 <input type="file" id="music" accept="audio/*">
 <audio id="audio" controls></audio>
-<p id="musicstatus"></p>
+<p id="musicstatus" class="muted"></p>
 
-<h3>Réponse correcte — secrète</h3>
+<hr>
+
+<h3>🔐 Réponse correcte – secrète</h3>
 <input id="answer" placeholder="Titre / artiste">
-<button onclick="setAnswer()">Enregistrer (cachée)</button>
-<button onclick="reveal()">Afficher sur l'écran animateur</button>
-<button onclick="hideAnswer()">Cacher</button>
+<br>
+<button onclick="setAnswer()">💾 Enregistrer</button>
+<button onclick="reveal()">👁️ Afficher réponse</button>
+<button onclick="hideAnswer()">🙈 Cacher réponse</button>
 <p id="secret">Réponse cachée</p>
 
 <hr>
-<h3>Équipes, joueurs et réponses reçues</h3>
+
+<h3>🏆 Équipes, joueurs et réponses</h3>
 
 <button class="newgame" onclick="newGame()">
 🆕 NOUVELLE PARTIE
@@ -77,32 +239,48 @@ audio{width:100%;margin:12px 0}
 
 <div id="teams"></div>
 
-<button onclick="next()">Nouvelle manche</button>
+<button onclick="next()">⏭️ Nouvelle manche</button>
 </section>
 
+<!-- JOUEUR -->
 <section id="player" class="card hidden">
+
 <h2>📱 Rejoindre la partie</h2>
+
 <input id="pname" placeholder="Ton prénom">
+
+<br>
 
 <select id="pteam">
 <option value="">Choisir une équipe</option>
 </select>
 
-<button onclick="join()">Rejoindre</button>
+<br>
+
+<button onclick="join()">🚀 Rejoindre</button>
+
 <p id="joinstatus"></p>
 <p id="playerscore" class="muted">Ton équipe : 0 point</p>
 
 <hr>
+
 <h3>🏆 Classement en direct</h3>
 <div id="player-ranking"></div>
 
 <hr>
-<h3>Ta réponse</h3>
+
+<h3>🎤 Ta réponse</h3>
 <input id="guess" placeholder="Titre ou artiste">
-<button onclick="sendGuess()">Envoyer ma réponse</button>
+<button onclick="sendGuess()">📨 Envoyer ma réponse</button>
+
 <p id="guessstatus"></p>
-<p class="muted">La bonne réponse reste cachée jusqu'à ce que l'animateur la révèle.</p>
+
+<p class="muted">
+La bonne réponse reste cachée jusqu'à ce que l'animateur la révèle.
+</p>
+
 </section>
+
 </main>
 
 <script src="/socket.io/socket.io.js"></script>
@@ -140,7 +318,7 @@ function addTeam(){
 }
 
 function newGame(){
-  if(confirm('⚠️ ATTENTION ! Toutes les équipes, tous les joueurs, les scores et les réponses seront supprimés. Commencer une nouvelle partie ?')){
+  if(confirm('⚠️ Toutes les équipes, les joueurs, les scores et les réponses seront supprimés. Commencer une nouvelle partie ?')){
     socket.emit('host:newGame');
     document.getElementById('answer').value='';
     document.getElementById('guess').value='';
@@ -152,12 +330,21 @@ function newGame(){
 function join(){
   let name=document.getElementById('pname').value.trim();
   let team=document.getElementById('pteam').value;
+
+  if(!name||!team){
+    document.getElementById('joinstatus').textContent='Entre ton prénom et choisis une équipe.';
+    return;
+  }
+
   socket.emit('player:join',{name,team});
   joined=true;
 }
 
 function sendGuess(){
-  socket.emit('player:guess',document.getElementById('guess').value);
+  let answer=document.getElementById('guess').value.trim();
+  if(!answer)return;
+
+  socket.emit('player:guess',answer);
   document.getElementById('guess').value='';
 }
 
@@ -166,8 +353,13 @@ function setAnswer(){
   document.getElementById('secret').textContent='Réponse enregistrée et cachée';
 }
 
-function reveal(){socket.emit('host:reveal')}
-function hideAnswer(){socket.emit('host:hide')}
+function reveal(){
+  socket.emit('host:reveal');
+}
+
+function hideAnswer(){
+  socket.emit('host:hide');
+}
 
 function next(){
   socket.emit('host:next');
@@ -194,7 +386,9 @@ socket.on('state',s=>{
 
   document.getElementById('pteam').innerHTML=
     '<option value="">Choisir une équipe</option>'+
-    s.teams.map(t=>`<option>${esc(t.name)}</option>`).join('');
+    s.teams.map(t=>
+      `<option value="${esc(t.name)}">${esc(t.name)}</option>`
+    ).join('');
 
   document.getElementById('secret').textContent=
     s.revealed?'Bonne réponse : '+s.answer:'Réponse cachée';
@@ -214,15 +408,22 @@ socket.on('state',s=>{
       <div class="team">
         <b>${esc(t.name)}</b><br>
         🏆 ${t.score} pts<br>
+
         ${s.players.filter(p=>p.team===t.name)
           .map(p=>`<span class="player">${esc(p.name)}</span>`)
           .join('')||'Pas encore de joueurs'}
+
         <hr>
+
         <b>Réponses manche ${s.round}</b><br>
+
         ${s.guesses.filter(g=>g.round===s.round&&g.team===t.name)
-          .map(g=>`${esc(g.name)} : ${esc(g.guess)}
-          <button onclick="socket.emit('host:score','${esc(t.name)}')">+1 point</button>`)
-          .join('<br>')||'Aucune réponse'}
+          .map(g=>`
+            ${esc(g.name)} : ${esc(g.guess)}
+            <button onclick="socket.emit('host:score',${JSON.stringify(t.name)})">
+              +1 point
+            </button>
+          `).join('<br>')||'Aucune réponse'}
       </div>
     `).join('');
 });
@@ -237,16 +438,22 @@ try{
     width:150,
     height:150
   });
-}catch(e){}
+}catch(e){
+  document.getElementById('qr').textContent='QR code indisponible';
+}
 
 document.getElementById('music').onchange=e=>{
   let f=e.target.files[0];
+
   if(f){
     document.getElementById('audio').src=URL.createObjectURL(f);
+
     document.getElementById('musicstatus').textContent=
-      'Musique locale : '+f.name+' (écoutée par l’ordinateur animateur)';
+      'Musique locale : '+f.name+
+      ' (écoutée par l’ordinateur animateur)';
   }
 };
 </script>
+
 </body>
 </html>
