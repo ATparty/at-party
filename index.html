@@ -6,362 +6,94 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080512">
 <title>AT PARTY – Blind Test & Jeux</title>
-
 <style>
 *{box-sizing:border-box}
 html{min-height:100%;background:#080512}
-
-body{
-  font-family:Arial,sans-serif;
-  color:white;
-  margin:0;
-  padding:14px;
-  text-align:center;
-  min-height:100vh;
-  background:#080512;
-  position:relative;
-  isolation:isolate;
-  overflow-x:hidden;
-}
-
-/* LOGO EN ARRIERE-PLAN */
-body::before{
-  content:"";
-  position:fixed;
-  inset:0;
-  z-index:-3;
-  background:
-    linear-gradient(rgba(5,0,15,.34),rgba(5,0,15,.48)),
-    url("https://raw.githubusercontent.com/ATparty/at-party/main/image0.png")
-    center center / min(100vw,100vh) min(100vw,100vh) no-repeat;
-  background-color:#080512;
-}
-
-/* LUMIERES DJ */
-.lights-layer{
-  position:fixed;
-  inset:0;
-  overflow:hidden;
-  pointer-events:none;
-  z-index:-2;
-  opacity:.9;
-}
-
-.dj-beam{
-  position:absolute;
-  top:-18%;
-  height:125%;
-  width:clamp(100px,16vw,230px);
-  transform-origin:50% 0;
-  clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);
-  filter:blur(5px);
-  mix-blend-mode:screen;
-  opacity:.48;
-  animation:lyreSweep 6s ease-in-out infinite alternate;
-}
-
-.beam1{
-  left:2%;
-  background:linear-gradient(180deg,#ff21d5,transparent);
-  animation-duration:5.7s;
-}
-.beam2{
-  left:24%;
-  background:linear-gradient(180deg,#18dfff,transparent);
-  animation-duration:7s;
-  animation-delay:-2.2s;
-}
-.beam3{
-  left:47%;
-  background:linear-gradient(180deg,#a34cff,transparent);
-  animation-duration:6.3s;
-  animation-delay:-3.4s;
-}
-.beam4{
-  left:70%;
-  background:linear-gradient(180deg,#ff397e,transparent);
-  animation-duration:7.4s;
-  animation-delay:-1.1s;
-}
-.beam5{
-  left:88%;
-  background:linear-gradient(180deg,#36ffcf,transparent);
-  animation-duration:6.8s;
-  animation-delay:-4s;
-}
-
-@keyframes lyreSweep{
-  0%{transform:rotate(-38deg) scaleX(.72)}
-  45%{transform:rotate(5deg) scaleX(1.12)}
-  100%{transform:rotate(38deg) scaleX(.8)}
-}
-
-/* HALOS LUMINEUX */
-.dj-glow{
-  position:absolute;
-  width:min(38vw,380px);
-  height:min(38vw,380px);
-  border-radius:50%;
-  filter:blur(85px);
-  opacity:.28;
-  animation:glowDrift 11s ease-in-out infinite alternate;
-}
-
+body{font-family:Arial,sans-serif;color:white;margin:0;padding:14px;text-align:center;min-height:100vh;background:#080512;position:relative;isolation:isolate;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-3;background:linear-gradient(rgba(5,0,15,.34),rgba(5,0,15,.48)),url("https://raw.githubusercontent.com/ATparty/at-party/main/image0.png") center center / min(100vw,100vh) min(100vw,100vh) no-repeat;background-color:#080512}
+.lights-layer{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-2;opacity:.9}
+.dj-beam{position:absolute;top:-18%;height:125%;width:clamp(100px,16vw,230px);transform-origin:50% 0;clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);filter:blur(5px);mix-blend-mode:screen;opacity:.48;animation:lyreSweep 6s ease-in-out infinite alternate}
+.beam1{left:2%;background:linear-gradient(180deg,#ff21d5,transparent);animation-duration:5.7s}
+.beam2{left:24%;background:linear-gradient(180deg,#18dfff,transparent);animation-duration:7s;animation-delay:-2.2s}
+.beam3{left:47%;background:linear-gradient(180deg,#a34cff,transparent);animation-duration:6.3s;animation-delay:-3.4s}
+.beam4{left:70%;background:linear-gradient(180deg,#ff397e,transparent);animation-duration:7.4s;animation-delay:-1.1s}
+.beam5{left:88%;background:linear-gradient(180deg,#36ffcf,transparent);animation-duration:6.8s;animation-delay:-4s}
+@keyframes lyreSweep{0%{transform:rotate(-38deg) scaleX(.72)}45%{transform:rotate(5deg) scaleX(1.12)}100%{transform:rotate(38deg) scaleX(.8)}}
+.dj-glow{position:absolute;width:min(38vw,380px);height:min(38vw,380px);border-radius:50%;filter:blur(85px);opacity:.28;animation:glowDrift 11s ease-in-out infinite alternate}
 .glow1{background:#ff00cc;top:3%;left:-13%}
-.glow2{
-  background:#064dff;
-  right:-13%;
-  bottom:3%;
-  animation-delay:-4s;
-}
-.glow3{
-  background:#8c28ff;
-  top:38%;
-  left:40%;
-  animation-delay:-7s;
-}
-
-@keyframes glowDrift{
-  from{transform:translate3d(-15px,0,0) scale(.8)}
-  to{transform:translate3d(100px,75px,0) scale(1.2)}
-}
-
-/* POINTS LUMINEUX */
-.light-dots{
-  position:absolute;
-  inset:0;
-  opacity:.35;
-  background-image:radial-gradient(circle,rgba(255,255,255,.8) 1px,transparent 2px);
-  background-size:85px 85px;
-  animation:dotsMove 18s linear infinite;
-}
-
-@keyframes dotsMove{
-  from{transform:translateY(0)}
-  to{transform:translateY(85px)}
-}
-
-/* CONTENU */
-main{
-  max-width:950px;
-  margin:auto;
-  position:relative;
-  z-index:1;
-}
-
-.logo{
-  width:100%;
-  max-width:390px;
-  height:auto;
-  display:block;
-  margin:5px auto 15px;
-  filter:drop-shadow(0 0 15px #e600ff);
-  animation:logoPulse 3s ease-in-out infinite alternate;
-}
-
-@keyframes logoPulse{
-  from{filter:drop-shadow(0 0 10px #e600ff)}
-  to{filter:drop-shadow(0 0 25px #28bfff)}
-}
-
+.glow2{background:#064dff;right:-13%;bottom:3%;animation-delay:-4s}
+.glow3{background:#8c28ff;top:38%;left:40%;animation-delay:-7s}
+@keyframes glowDrift{from{transform:translate3d(-15px,0,0) scale(.8)}to{transform:translate3d(100px,75px,0) scale(1.2)}}
+.light-dots{position:absolute;inset:0;opacity:.35;background-image:radial-gradient(circle,rgba(255,255,255,.8) 1px,transparent 2px);background-size:85px 85px;animation:dotsMove 18s linear infinite}
+@keyframes dotsMove{from{transform:translateY(0)}to{transform:translateY(85px)}}
+main{max-width:950px;margin:auto;position:relative;z-index:1}
+.logo{width:100%;max-width:390px;height:auto;display:block;margin:5px auto 15px;filter:drop-shadow(0 0 15px #e600ff);animation:logoPulse 3s ease-in-out infinite alternate}
+@keyframes logoPulse{from{filter:drop-shadow(0 0 10px #e600ff)}to{filter:drop-shadow(0 0 25px #28bfff)}}
 h1,h2,h3{text-shadow:0 0 12px rgba(220,0,255,.5)}
-h1{color:#ff65df}
-h2{color:#65dfff}
-h3{color:#ffb1ed}
-
-/* CARTES */
-.card{
-  background:rgba(24,20,48,.82);
-  border:1px solid rgba(160,100,255,.4);
-  border-radius:17px;
-  padding:20px;
-  margin:15px 0;
-  box-shadow:
-    0 0 18px rgba(180,0,255,.2),
-    inset 0 0 15px rgba(70,80,255,.1);
-  backdrop-filter:blur(9px);
-  -webkit-backdrop-filter:blur(9px);
-}
-
-/* CHAMPS */
-input,select{
-  padding:13px;
-  border-radius:9px;
-  border:1px solid #8e55d9;
-  margin:6px;
-  max-width:95%;
-  font-size:1rem;
-  background:#17132b;
-  color:white;
-}
-
+h1{color:#ff65df}h2{color:#65dfff}h3{color:#ffb1ed}
+.card{background:rgba(24,20,48,.82);border:1px solid rgba(160,100,255,.4);border-radius:17px;padding:20px;margin:15px 0;box-shadow:0 0 18px rgba(180,0,255,.2),inset 0 0 15px rgba(70,80,255,.1);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
+input,select{padding:13px;border-radius:9px;border:1px solid #8e55d9;margin:6px;max-width:95%;font-size:1rem;background:#17132b;color:white}
 input::placeholder{color:#bcb2d5}
-input:focus,select:focus{
-  outline:2px solid #e34dff;
-  outline-offset:2px;
-}
-
-/* BOUTONS */
-button{
-  padding:12px 17px;
-  border:0;
-  border-radius:10px;
-  background:linear-gradient(100deg,#ff42c8,#8e55ff,#28bfff);
-  color:white;
-  font-weight:bold;
-  margin:5px;
-  cursor:pointer;
-  transition:transform .2s,box-shadow .2s;
-  box-shadow:0 0 12px rgba(180,50,255,.4);
-}
-
-button:hover{
-  transform:translateY(-2px) scale(1.04);
-  box-shadow:0 0 22px #cf44ff;
-}
-
+input:focus,select:focus{outline:2px solid #e34dff;outline-offset:2px}
+button{padding:12px 17px;border:0;border-radius:10px;background:linear-gradient(100deg,#ff42c8,#8e55ff,#28bfff);color:white;font-weight:bold;margin:5px;cursor:pointer;transition:transform .2s,box-shadow .2s;box-shadow:0 0 12px rgba(180,50,255,.4)}
+button:hover{transform:translateY(-2px) scale(1.04);box-shadow:0 0 22px #cf44ff}
 button:active{transform:scale(.97)}
-
-.team{
-  display:inline-block;
-  background:rgba(38,42,85,.92);
-  border:1px solid #7958dc;
-  padding:14px;
-  border-radius:12px;
-  margin:7px;
-  min-width:220px;
-  box-shadow:0 0 12px rgba(100,70,255,.18);
-}
-
-.player{
-  display:inline-block;
-  background:#28234c;
-  padding:7px;
-  margin:3px;
-  border-radius:7px;
-}
-
-.hidden{display:none!important}
-.muted{color:#d2c9e8}
-
-audio{
-  width:100%;
-  margin:12px 0;
-}
-
-#qr{
-  background:white;
-  padding:12px;
-  display:inline-block;
-  border-radius:10px;
-  margin:10px;
-}
-
+.team{display:inline-block;background:rgba(38,42,85,.92);border:1px solid #7958dc;padding:14px;border-radius:12px;margin:7px;min-width:220px;box-shadow:0 0 12px rgba(100,70,255,.18)}
+.player{display:inline-block;background:#28234c;padding:7px;margin:3px;border-radius:7px}
+.hidden{display:none!important}.muted{color:#d2c9e8}
+audio{width:100%;margin:12px 0}
+#qr{background:white;padding:12px;display:inline-block;border-radius:10px;margin:10px}
 #url{overflow-wrap:anywhere}
-
-.newgame{
-  background:linear-gradient(90deg,#ff3b75,#ff8a32);
-  color:white;
-  padding:15px 24px;
-  font-size:1rem;
-}
-
-hr{
-  border:0;
-  border-top:1px solid rgba(180,120,255,.4);
-  margin:20px 0;
-}
-
-#secret{
-  color:#ffb6f0;
-  font-weight:bold;
-  font-size:1.1rem;
-}
-
-#musicstatus,#joinstatus,#guessstatus{
-  overflow-wrap:anywhere;
-}
-
-@media(max-width:600px){
-  body{padding:8px}
-  .card{padding:13px}
-  .logo{max-width:290px}
-  .team{min-width:90%;max-width:100%}
-  button{padding:12px}
-  .dj-beam{opacity:.36;filter:blur(8px)}
-}
-
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{
-    animation-duration:.01ms!important;
-    animation-iteration-count:1!important;
-    scroll-behavior:auto!important;
-  }
-}
+.newgame{background:linear-gradient(90deg,#ff3b75,#ff8a32);color:white;padding:15px 24px;font-size:1rem}
+hr{border:0;border-top:1px solid rgba(180,120,255,.4);margin:20px 0}
+#secret{color:#ffb6f0;font-weight:bold;font-size:1.1rem}
+#musicstatus,#joinstatus,#guessstatus{overflow-wrap:anywhere}
+@media(max-width:600px){body{padding:8px}.card{padding:13px}.logo{max-width:290px}.team{min-width:90%;max-width:100%}button{padding:12px}.dj-beam{opacity:.36;filter:blur(8px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
 </style>
 </head>
-
 <body>
-
-<!-- LUMIERES DJ EN PERMANENCE -->
 <div class="lights-layer" aria-hidden="true">
-  <div class="light-dots"></div>
-  <div class="dj-beam beam1"></div>
-  <div class="dj-beam beam2"></div>
-  <div class="dj-beam beam3"></div>
-  <div class="dj-beam beam4"></div>
-  <div class="dj-beam beam5"></div>
-  <div class="dj-glow glow1"></div>
-  <div class="dj-glow glow2"></div>
-  <div class="dj-glow glow3"></div>
+<div class="light-dots"></div>
+<div class="dj-beam beam1"></div>
+<div class="dj-beam beam2"></div>
+<div class="dj-beam beam3"></div>
+<div class="dj-beam beam4"></div>
+<div class="dj-beam beam5"></div>
+<div class="dj-glow glow1"></div>
+<div class="dj-glow glow2"></div>
+<div class="dj-glow glow3"></div>
 </div>
 
 <main>
-
-<!-- LOGO -->
-<img
-class="logo"
-src="https://raw.githubusercontent.com/ATparty/at-party/main/image0.png"
-alt="Logo AT PARTY"
->
-
+<img class="logo" src="https://raw.githubusercontent.com/ATparty/at-party/main/image0.png" alt="Logo AT PARTY">
 <h1>🎧 AT PARTY – BLIND TEST</h1>
 <p class="muted">Alex & Teddy – La musique, les jeux et l'ambiance !</p>
 
-<!-- ACCUEIL -->
 <div id="entry" class="card">
 <h2>Bienvenue chez AT PARTY !</h2>
 <button onclick="mode('host')">🎛️ Animateur</button>
 <button onclick="mode('player')">📱 Joueur</button>
-<p class="muted">
-Jeu en ligne : chacun peut être sur un Wi-Fi ou réseau mobile différent.
-</p>
+<p class="muted">Jeu en ligne : chacun peut être sur un Wi-Fi ou réseau mobile différent.</p>
 </div>
 
-<!-- QR CODE -->
 <div id="qrcard" class="card">
 <h3>📱 QR CODE POUR REJOINDRE LA PARTIE</h3>
 <div id="qr"></div>
 <p id="url"></p>
 </div>
 
-<!-- ANIMATEUR -->
 <section id="host" class="card hidden">
 <h2>🎛️ Espace animateur</h2>
-
 <h3>Créer une équipe</h3>
 <input id="teamname" placeholder="Nom de l'équipe">
 <button onclick="addTeam()">➕ Créer équipe</button>
-
 <hr>
-
 <h3>🎵 Musique</h3>
 <input type="file" id="music" accept="audio/*">
 <audio id="audio" controls></audio>
 <p id="musicstatus" class="muted"></p>
-
 <hr>
-
 <h3>🔐 Réponse correcte – secrète</h3>
 <input id="answer" placeholder="Titre / artiste">
 <br>
@@ -369,249 +101,177 @@ Jeu en ligne : chacun peut être sur un Wi-Fi ou réseau mobile différent.
 <button onclick="reveal()">👁️ Afficher réponse</button>
 <button onclick="hideAnswer()">🙈 Cacher réponse</button>
 <p id="secret">Réponse cachée</p>
-
 <hr>
-
 <h3>🏆 Équipes, joueurs et réponses</h3>
-
-<button class="newgame" onclick="newGame()">
-🆕 NOUVELLE PARTIE
-</button>
-
+<button class="newgame" onclick="newGame()">🆕 NOUVELLE PARTIE</button>
 <div id="teams"></div>
-
 <button onclick="next()">⏭️ Nouvelle manche</button>
 </section>
 
-<!-- JOUEUR -->
 <section id="player" class="card hidden">
-
 <h2>📱 Rejoindre la partie</h2>
-
 <input id="pname" placeholder="Ton prénom">
-
 <br>
-
-<select id="pteam">
-<option value="">Choisir une équipe</option>
-</select>
-
+<select id="pteam"><option value="">Choisir une équipe</option></select>
 <br>
-
 <button onclick="join()">🚀 Rejoindre</button>
-
 <p id="joinstatus"></p>
 <p id="playerscore" class="muted">Ton équipe : 0 point</p>
-
 <hr>
-
 <h3>🏆 Classement en direct</h3>
 <div id="player-ranking"></div>
-
 <hr>
-
 <h3>🎤 Ta réponse</h3>
 <input id="guess" placeholder="Titre ou artiste">
 <button onclick="sendGuess()">📨 Envoyer ma réponse</button>
-
 <p id="guessstatus"></p>
-
-<p class="muted">
-La bonne réponse reste cachée jusqu'à ce que l'animateur la révèle.
-</p>
-
+<p class="muted">La bonne réponse reste cachée jusqu'à ce que l'animateur la révèle.</p>
 </section>
 </main>
 
 <script src="/socket.io/socket.io.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-
 <script>
 const socket=io();
-
-let st={
-  teams:[],
-  players:[],
-  guesses:[],
-  round:1,
-  revealed:false,
-  answer:''
-},joined=false;
+let st={teams:[],players:[],guesses:[],round:1,revealed:false,answer:''},joined=false;
 
 function mode(m){
-  document.getElementById('host').classList.toggle('hidden',m!=='host');
-  document.getElementById('player').classList.toggle('hidden',m!=='player');
-  document.getElementById('entry').classList.add('hidden');
-
-  if(m==='host'){
-    document.getElementById('qrcard').classList.remove('hidden');
-  }else{
-    document.getElementById('qrcard').classList.add('hidden');
-  }
+document.getElementById('host').classList.toggle('hidden',m!=='host');
+document.getElementById('player').classList.toggle('hidden',m!=='player');
+document.getElementById('entry').classList.add('hidden');
+if(m==='host'){document.getElementById('qrcard').classList.remove('hidden')}
+else{document.getElementById('qrcard').classList.add('hidden')}
 }
 
 const params=new URLSearchParams(location.search);
-
 if(params.get('mode')==='player'){
-  document.getElementById('entry').classList.add('hidden');
-  document.getElementById('qrcard').classList.add('hidden');
-  mode('player');
+document.getElementById('entry').classList.add('hidden');
+document.getElementById('qrcard').classList.add('hidden');
+mode('player');
 }else{
-  document.getElementById('host').classList.add('hidden');
-  document.getElementById('player').classList.add('hidden');
+document.getElementById('host').classList.add('hidden');
+document.getElementById('player').classList.add('hidden');
 }
 
 function addTeam(){
-  const n=document.getElementById('teamname').value.trim();
-  if(n)socket.emit('host:addTeam',n);
-  document.getElementById('teamname').value='';
+const n=document.getElementById('teamname').value.trim();
+if(n)socket.emit('host:addTeam',n);
+document.getElementById('teamname').value='';
 }
 
 function newGame(){
-  if(confirm('⚠️ Toutes les équipes, les joueurs, les scores et les réponses seront supprimés. Commencer une nouvelle partie ?')){
-    socket.emit('host:newGame');
-    document.getElementById('answer').value='';
-    document.getElementById('guess').value='';
-    document.getElementById('teamname').value='';
-    document.getElementById('secret').textContent='Réponse cachée';
-  }
+if(confirm('⚠️ Toutes les équipes, les joueurs, les scores et les réponses seront supprimés. Commencer une nouvelle partie ?')){
+socket.emit('host:newGame');
+document.getElementById('answer').value='';
+document.getElementById('guess').value='';
+document.getElementById('teamname').value='';
+document.getElementById('secret').textContent='Réponse cachée';
+}
 }
 
 function join(){
-  const name=document.getElementById('pname').value.trim();
-  const team=document.getElementById('pteam').value;
-
-  if(!name||!team){
-    document.getElementById('joinstatus').textContent='Entre ton prénom et choisis une équipe.';
-    return;
-  }
-
-  socket.emit('player:join',{name,team});
-  joined=true;
+const name=document.getElementById('pname').value.trim();
+const team=document.getElementById('pteam').value;
+if(!name||!team){
+document.getElementById('joinstatus').textContent='Entre ton prénom et choisis une équipe.';
+return;
+}
+socket.emit('player:join',{name,team});
+joined=true;
 }
 
 function sendGuess(){
-  const answer=document.getElementById('guess').value.trim();
-  if(!answer)return;
-
-  socket.emit('player:guess',answer);
-  document.getElementById('guess').value='';
+const answer=document.getElementById('guess').value.trim();
+if(!answer)return;
+socket.emit('player:guess',answer);
+document.getElementById('guess').value='';
 }
 
 function setAnswer(){
-  socket.emit('host:setAnswer',document.getElementById('answer').value);
-  document.getElementById('secret').textContent='Réponse enregistrée et cachée';
+socket.emit('host:setAnswer',document.getElementById('answer').value);
+document.getElementById('secret').textContent='Réponse enregistrée et cachée';
 }
-
-function reveal(){
-  socket.emit('host:reveal');
-}
-
-function hideAnswer(){
-  socket.emit('host:hide');
-}
-
+function reveal(){socket.emit('host:reveal')}
+function hideAnswer(){socket.emit('host:hide')}
 function next(){
-  socket.emit('host:next');
-  document.getElementById('answer').value='';
+socket.emit('host:next');
+document.getElementById('answer').value='';
 }
 
 function esc(s){
-  return String(s).replace(/[&<>"']/g,c=>({
-    '&':'&amp;',
-    '<':'&lt;',
-    '>':'&gt;',
-    '"':'&quot;',
-    "'":'&#39;'
-  }[c]));
+return String(s).replace(/[&<>"']/g,c=>({
+'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+}[c]));
+}
+
+/* CORRECTION DU BOUTON +1 POINT */
+function addPoint(button){
+const teamName=button.dataset.team;
+if(teamName){
+socket.emit('host:score',teamName);
+}
 }
 
 socket.on('notice',m=>{
-  document.getElementById('joinstatus').textContent=m;
-  document.getElementById('guessstatus').textContent=m;
+document.getElementById('joinstatus').textContent=m;
+document.getElementById('guessstatus').textContent=m;
 });
 
 socket.on('state',s=>{
-  st=s;
+st=s;
 
-  document.getElementById('pteam').innerHTML=
-    '<option value="">Choisir une équipe</option>'+
-    s.teams.map(t=>
-      `<option value="${esc(t.name)}">${esc(t.name)}</option>`
-    ).join('');
+document.getElementById('pteam').innerHTML=
+'<option value="">Choisir une équipe</option>'+
+s.teams.map(t=>`<option value="${esc(t.name)}">${esc(t.name)}</option>`).join('');
 
-  document.getElementById('secret').textContent=
-    s.revealed?'Bonne réponse : '+s.answer:'Réponse cachée';
+document.getElementById('secret').textContent=
+s.revealed?'Bonne réponse : '+s.answer:'Réponse cachée';
 
-  document.getElementById('player-ranking').innerHTML=
-    [...s.teams]
-      .sort((a,b)=>b.score-a.score)
-      .map((t,i)=>`
-        <div class="team">
-          ${i+1}. <b>${esc(t.name)}</b><br>
-          🏆 ${t.score} points
-        </div>
-      `).join('');
+document.getElementById('player-ranking').innerHTML=
+[...s.teams].sort((a,b)=>b.score-a.score).map((t,i)=>`
+<div class="team">
+${i+1}. <b>${esc(t.name)}</b><br>
+🏆 ${t.score} points
+</div>
+`).join('');
 
-  document.getElementById('teams').innerHTML=
-    s.teams.map(t=>`
-      <div class="team">
-        <b>${esc(t.name)}</b><br>
-        🏆 ${t.score} pts<br>
-
-        ${s.players.filter(p=>p.team===t.name)
-          .map(p=>`<span class="player">${esc(p.name)}</span>`)
-          .join('')||'Pas encore de joueurs'}
-
-        <hr>
-
-        <b>Réponses manche ${s.round}</b><br>
-
-        ${s.guesses.filter(g=>g.round===s.round&&g.team===t.name)
-          .map(g=>`
-            ${esc(g.name)} : ${esc(g.guess)}
-            <button onclick="socket.emit('host:score',${JSON.stringify(t.name)})">
-              +1 point
-            </button>
-          `).join('<br>')||'Aucune réponse'}
-      </div>
-    `).join('');
+document.getElementById('teams').innerHTML=
+s.teams.map(t=>`
+<div class="team">
+<b>${esc(t.name)}</b><br>
+🏆 ${t.score} pts<br>
+${s.players.filter(p=>p.team===t.name).map(p=>`<span class="player">${esc(p.name)}</span>`).join('')||'Pas encore de joueurs'}
+<hr>
+<b>Réponses manche ${s.round}</b><br>
+${s.guesses.filter(g=>g.round===s.round&&g.team===t.name).map(g=>`
+${esc(g.name)} : ${esc(g.guess)}
+<button onclick="addPoint(this)" data-team="${esc(t.name)}">+1 point</button>
+`).join('<br>')||'Aucune réponse'}
+</div>
+`).join('');
 });
 
-document.getElementById('url').textContent=
-  'Lien de la partie : '+location.href;
+document.getElementById('url').textContent='Lien de la partie : '+location.href;
 
 try{
-  document.getElementById('qr').innerHTML='';
-  new QRCode(document.getElementById('qr'),{
-    text:location.origin+'/?mode=player',
-    width:150,
-    height:150
-  });
+document.getElementById('qr').innerHTML='';
+new QRCode(document.getElementById('qr'),{text:location.origin+'/?mode=player',width:150,height:150});
 }catch(e){
-  document.getElementById('qr').textContent='QR code indisponible';
+document.getElementById('qr').textContent='QR code indisponible';
 }
 
 document.getElementById('music').onchange=e=>{
-  const f=e.target.files[0];
-
-  if(f){
-    const audio=document.getElementById('audio');
-
-    if(audio.dataset.objectUrl){
-      URL.revokeObjectURL(audio.dataset.objectUrl);
-    }
-
-    const objectUrl=URL.createObjectURL(f);
-    audio.src=objectUrl;
-    audio.dataset.objectUrl=objectUrl;
-
-    document.getElementById('musicstatus').textContent=
-      'Musique locale : '+f.name+
-      ' (écoutée par l’ordinateur animateur)';
-  }
+const f=e.target.files[0];
+if(f){
+const audio=document.getElementById('audio');
+if(audio.dataset.objectUrl){URL.revokeObjectURL(audio.dataset.objectUrl)}
+const objectUrl=URL.createObjectURL(f);
+audio.src=objectUrl;
+audio.dataset.objectUrl=objectUrl;
+document.getElementById('musicstatus').textContent='Musique locale : '+f.name+' (écoutée par l’ordinateur animateur)';
+}
 };
 </script>
-
 </body>
 </html>
+
