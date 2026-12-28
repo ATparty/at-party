@@ -46,7 +46,6 @@ function pub() {
   });
 }
 
-// CHARGEMENT DES DONNEES SUPABASE
 async function loadData() {
   const { data: teams, error: teamError } =
     await supabase.from('teams').select('*');
@@ -88,6 +87,7 @@ async function loadData() {
     const team = state.teams.find(t => t.id === g.team_id);
 
     return {
+      playerId: g.player_id,
       name: player ? player.name : 'Joueur',
       team: team ? team.name : '',
       guess: g.guess,
@@ -98,7 +98,6 @@ async function loadData() {
   console.log('SUPABASE : données chargées');
 }
 
-// CONNEXION DES JOUEURS ET ANIMATEURS
 io.on('connection', socket => {
   socket.emit('state', {
     teams: state.teams,
@@ -222,6 +221,7 @@ io.on('connection', socket => {
       if (error) throw error;
 
       state.guesses.push({
+        playerId: player.id,
         name: player.name,
         team: player.team,
         guess,
@@ -259,13 +259,36 @@ io.on('connection', socket => {
     pub();
   });
 
-  // AJOUTER UN POINT
-  socket.on('host:score', async teamName => {
+  // AJOUTER UN POINT ET DECLENCHER LE SPECTACLE
+  socket.on('host:score', async data => {
     try {
+      const teamName = typeof data === 'string'
+        ? data
+        : String(data?.teamName || '');
+
+      const playerId = typeof data === 'object'
+        ? String(data?.playerId || '')
+        : '';
+
       const team = state.teams.find(t => t.name === teamName);
       if (!team) return;
 
-      const newScore = team.score + 1;
+      // Vérifier que le joueur a bien répondu dans cette équipe
+      const winningGuess = playerId
+        ? state.guesses.find(g =>
+            g.playerId === playerId &&
+            g.team === teamName &&
+            Number(g.round) === Number(state.round)
+          )
+        : null;
+
+      if (!winningGuess) {
+        socket.emit('notice',
+          'Impossible de trouver le joueur à récompenser.');
+        return;
+      }
+
+      const newScore = Number(team.score || 0) + 1;
 
       const { error } = await supabase
         .from('teams')
@@ -275,6 +298,28 @@ io.on('connection', socket => {
       if (error) throw error;
 
       team.score = newScore;
+
+      // Informer uniquement le téléphone du joueur récompensé
+      for (const [socketId, connectedSocket] of io.sockets.sockets) {
+        if (
+          connectedSocket.data.player &&
+          connectedSocket.data.player.id === playerId
+        ) {
+          connectedSocket.emit('player:win', {
+            name: winningGuess.name,
+            points: newScore,
+            duration: 10000
+          });
+        }
+      }
+
+      console.log(
+        'POINT ATTRIBUE :',
+        winningGuess.name,
+        '+1 point pour',
+        teamName
+      );
+
       pub();
 
     } catch (error) {
@@ -292,12 +337,11 @@ io.on('connection', socket => {
     pub();
   });
 
-  // NOUVELLE PARTIE : TOUT REMETTRE A ZERO
+  // NOUVELLE PARTIE
   socket.on('host:newGame', async () => {
     try {
       console.log('NOUVELLE PARTIE : remise à zéro');
 
-      // SUPPRIMER LES REPONSES
       const { error: guessError } = await supabase
         .from('guesses')
         .delete()
@@ -305,7 +349,6 @@ io.on('connection', socket => {
 
       if (guessError) throw guessError;
 
-      // SUPPRIMER LES JOUEURS
       const { error: playerError } = await supabase
         .from('players')
         .delete()
@@ -313,7 +356,6 @@ io.on('connection', socket => {
 
       if (playerError) throw playerError;
 
-      // SUPPRIMER LES EQUIPES ET LEURS SCORES
       const { error: teamError } = await supabase
         .from('teams')
         .delete()
@@ -321,7 +363,6 @@ io.on('connection', socket => {
 
       if (teamError) throw teamError;
 
-      // REMETTRE LE JEU A ZERO
       state.teams = [];
       state.players = [];
       state.guesses = [];
@@ -330,12 +371,10 @@ io.on('connection', socket => {
       state.revealed = false;
       state.musicName = '';
 
-      // DECONNECTER LES IDENTITES DES JOUEURS
       io.sockets.sockets.forEach(s => {
         delete s.data.player;
       });
 
-      // INFORMER TOUS LES ECRANS
       pub();
 
       socket.emit('notice', 'Nouvelle partie prête !');
@@ -356,9 +395,7 @@ io.on('connection', socket => {
   });
 });
 
-// DEMARRAGE DU SERVEUR
-// IMPORTANT : ON NE SUPPRIME PLUS RIEN AU DEMARRAGE
-
+// DEMARRAGE
 async function start() {
   try {
     await loadData();
@@ -378,4 +415,5 @@ async function start() {
 }
 
 start();
+
 
