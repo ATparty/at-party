@@ -31,8 +31,18 @@ const state = {
   answer: '',
   revealed: false,
   guesses: [],
-  musicName: ''
+  musicName: '',
+  gameMode: 'blindtest',
+  lights: true,
+  timer: {
+    running: false,
+    duration: 60,
+    endsAt: null
+  }
 };
+
+let timerTimeout = null;
+const scoredGuesses = new Set();
 
 function pub() {
   io.emit('state', {
@@ -42,8 +52,41 @@ function pub() {
     revealed: state.revealed,
     answer: state.revealed ? state.answer : '',
     guesses: state.guesses,
-    musicName: state.musicName
+    musicName: state.musicName,
+    gameMode: state.gameMode,
+    lights: state.lights,
+    timer: state.timer
   });
+}
+
+function stopTimer() {
+  if (timerTimeout) clearTimeout(timerTimeout);
+  timerTimeout = null;
+  state.timer.running = false;
+  state.timer.endsAt = null;
+}
+
+function startTimer(seconds) {
+  stopTimer();
+
+  const duration = Math.max(5, Math.min(600, Number(seconds) || 60));
+
+  state.timer = {
+    running: true,
+    duration,
+    endsAt: Date.now() + duration * 1000
+  };
+
+  timerTimeout = setTimeout(() => {
+    state.timer.running = false;
+    state.timer.endsAt = null;
+    timerTimeout = null;
+    io.emit('timer:finished');
+    pub();
+  }, duration * 1000);
+
+  io.emit('timer:started', state.timer);
+  pub();
 }
 
 async function loadData() {
@@ -87,11 +130,12 @@ async function loadData() {
     const team = state.teams.find(t => t.id === g.team_id);
 
     return {
+      id: g.id,
       playerId: g.player_id,
       name: player ? player.name : 'Joueur',
       team: team ? team.name : '',
       guess: g.guess,
-      round: g.round
+      round: Number(g.round)
     };
   });
 
@@ -106,7 +150,10 @@ io.on('connection', socket => {
     revealed: state.revealed,
     answer: state.revealed ? state.answer : '',
     guesses: state.guesses,
-    musicName: state.musicName
+    musicName: state.musicName,
+    gameMode: state.gameMode,
+    lights: state.lights,
+    timer: state.timer
   });
 
   // CREER UNE EQUIPE
@@ -117,7 +164,10 @@ io.on('connection', socket => {
 
       if (state.teams.some(t =>
         t.name.toLowerCase() === name.toLowerCase()
-      )) return;
+      )) {
+        socket.emit('notice', 'Cette équipe existe déjà.');
+        return;
+      }
 
       const { data, error } = await supabase
         .from('teams')
@@ -145,7 +195,6 @@ io.on('connection', socket => {
     try {
       const name = String(data?.name || '').trim().slice(0, 40);
       const teamName = String(data?.team || '').trim();
-
       const team = state.teams.find(t => t.name === teamName);
 
       if (!name || !team) {
@@ -156,8 +205,7 @@ io.on('connection', socket => {
       if (state.players.some(p =>
         p.name.toLowerCase() === name.toLowerCase()
       )) {
-        return socket.emit('notice',
-          'Ce prénom est déjà utilisé.');
+        return socket.emit('notice', 'Ce prénom est déjà utilisé.');
       }
 
       const { data: player, error } = await supabase
@@ -191,8 +239,7 @@ io.on('connection', socket => {
 
     } catch (error) {
       console.error('ERREUR JOUEUR:', error.message);
-      socket.emit('notice',
-        'Erreur lors de l’inscription du joueur.');
+      socket.emit('notice', 'Erreur lors de l’inscription du joueur.');
     }
   });
 
@@ -204,23 +251,30 @@ io.on('connection', socket => {
           'Rejoins une équipe avant de répondre.');
       }
 
+      if (state.timer.running && Date.now() > state.timer.endsAt) {
+        return socket.emit('notice', 'Le temps est écoulé !');
+      }
+
       guess = String(guess || '').trim().slice(0, 120);
       if (!guess) return;
 
       const player = socket.data.player;
 
-      const { error } = await supabase
+      const { data, error } = await supabase
         .from('guesses')
         .insert({
           player_id: player.id,
           team_id: player.team_id,
-          guess: guess,
+          guess,
           round: state.round
-        });
+        })
+        .select()
+        .single();
 
       if (error) throw error;
 
       state.guesses.push({
+        id: data.id,
         playerId: player.id,
         name: player.name,
         team: player.team,
@@ -228,11 +282,7 @@ io.on('connection', socket => {
         round: state.round
       });
 
-      console.log('REPONSE ENREGISTREE :', player.name, guess);
-
-      socket.emit('notice',
-        'Réponse envoyée à l’animateur !');
-
+      socket.emit('notice', 'Réponse envoyée à l’animateur !');
       pub();
 
     } catch (error) {
@@ -259,32 +309,33 @@ io.on('connection', socket => {
     pub();
   });
 
-  // AJOUTER UN POINT ET DECLENCHER LE SPECTACLE
+  // AJOUTER UN POINT
   socket.on('host:score', async data => {
     try {
-      const teamName = typeof data === 'string'
-        ? data
-        : String(data?.teamName || '');
-
-      const playerId = typeof data === 'object'
-        ? String(data?.playerId || '')
-        : '';
+      const teamName = String(data?.teamName || '');
+      const playerId = String(data?.playerId || '');
 
       const team = state.teams.find(t => t.name === teamName);
-      if (!team) return;
+      if (!team || !playerId) return;
 
-      // Vérifier que le joueur a bien répondu dans cette équipe
-      const winningGuess = playerId
-        ? state.guesses.find(g =>
-            g.playerId === playerId &&
-            g.team === teamName &&
-            Number(g.round) === Number(state.round)
-          )
-        : null;
+      const winningGuess = state.guesses.find(g =>
+        g.playerId === playerId &&
+        g.team === teamName &&
+        Number(g.round) === Number(state.round)
+      );
 
       if (!winningGuess) {
         socket.emit('notice',
           'Impossible de trouver le joueur à récompenser.');
+        return;
+      }
+
+      const guessKey = String(winningGuess.id || (
+        winningGuess.playerId + '-' + winningGuess.round
+      ));
+
+      if (scoredGuesses.has(guessKey)) {
+        socket.emit('notice', 'Cette réponse a déjà été récompensée.');
         return;
       }
 
@@ -297,10 +348,10 @@ io.on('connection', socket => {
 
       if (error) throw error;
 
+      scoredGuesses.add(guessKey);
       team.score = newScore;
 
-      // Informer uniquement le téléphone du joueur récompensé
-      for (const [socketId, connectedSocket] of io.sockets.sockets) {
+      for (const connectedSocket of io.sockets.sockets.values()) {
         if (
           connectedSocket.data.player &&
           connectedSocket.data.player.id === playerId
@@ -313,13 +364,6 @@ io.on('connection', socket => {
         }
       }
 
-      console.log(
-        'POINT ATTRIBUE :',
-        winningGuess.name,
-        '+1 point pour',
-        teamName
-      );
-
       pub();
 
     } catch (error) {
@@ -328,19 +372,60 @@ io.on('connection', socket => {
     }
   });
 
+  // CHRONOMETRE
+  socket.on('host:startTimer', seconds => {
+    startTimer(seconds);
+  });
+
+  socket.on('host:stopTimer', () => {
+    stopTimer();
+    io.emit('timer:stopped');
+    pub();
+  });
+
+  // MODE DE JEU
+  socket.on('host:setMode', mode => {
+    const allowed = [
+      'blindtest',
+      'quiz',
+      'artist',
+      'decade',
+      'challenge'
+    ];
+
+    if (!allowed.includes(mode)) return;
+
+    state.gameMode = mode;
+    pub();
+  });
+
+  // LUMIERES DJ
+  socket.on('host:lights', enabled => {
+    state.lights = Boolean(enabled);
+    io.emit('lights:change', state.lights);
+    pub();
+  });
+
+  // EFFET DE FETE POUR TOUS
+  socket.on('host:party', () => {
+    io.emit('party:effect');
+  });
+
   // NOUVELLE MANCHE
   socket.on('host:next', () => {
+    stopTimer();
     state.round++;
     state.answer = '';
     state.revealed = false;
     state.guesses = [];
+    io.emit('timer:stopped');
     pub();
   });
 
   // NOUVELLE PARTIE
   socket.on('host:newGame', async () => {
     try {
-      console.log('NOUVELLE PARTIE : remise à zéro');
+      stopTimer();
 
       const { error: guessError } = await supabase
         .from('guesses')
@@ -370,21 +455,29 @@ io.on('connection', socket => {
       state.answer = '';
       state.revealed = false;
       state.musicName = '';
+      state.gameMode = 'blindtest';
+      state.lights = true;
+      state.timer = {
+        running: false,
+        duration: 60,
+        endsAt: null
+      };
+
+      scoredGuesses.clear();
 
       io.sockets.sockets.forEach(s => {
         delete s.data.player;
       });
 
+      io.emit('timer:stopped');
       pub();
 
-      socket.emit('notice', 'Nouvelle partie prête !');
-
-      console.log('NOUVELLE PARTIE TERMINEE');
+      io.emit('notice', 'Nouvelle partie prête !');
+      io.emit('party:effect');
 
     } catch (error) {
       console.error('ERREUR NOUVELLE PARTIE:', error);
-      socket.emit('notice',
-        'Erreur lors de la remise à zéro.');
+      socket.emit('notice', 'Erreur lors de la remise à zéro.');
     }
   });
 
@@ -405,7 +498,6 @@ async function start() {
     server.listen(port, '0.0.0.0', () => {
       console.log('AT PARTY en ligne sur port ' + port);
       console.log('Connexion Supabase OK');
-      console.log('Les données sont conservées au redémarrage.');
     });
 
   } catch (error) {
@@ -415,5 +507,3 @@ async function start() {
 }
 
 start();
-
-
