@@ -11,12 +11,14 @@
 <style>
 :root{
   --bg:#090714;
-  --panel:#151127;
-  --panel2:#201936;
+  --panel:#171129;
+  --panel2:#241a3c;
   --pink:#ff38cb;
   --blue:#28dfff;
   --purple:#a56bff;
   --gold:#ffe16b;
+  --green:#42f5ae;
+  --red:#ff5555;
   --text:#fff;
   --muted:#bcb3d3;
   --border:#49356d;
@@ -67,8 +69,7 @@ main{
 h1{
   font-size:clamp(23px,5vw,38px);
   margin:8px 0;
-  letter-spacing:1px;
-  color:#fff;
+  letter-spacing:2px;
   text-shadow:0 0 18px #ff38cb99;
 }
 h2{font-size:clamp(20px,4vw,27px);margin:8px 0 18px}
@@ -122,10 +123,7 @@ input,select{
   border-radius:12px;
 }
 input::placeholder{color:#9488a9}
-input[type=file]{
-  background:#0e0b1c;
-  font-size:13px;
-}
+input[type=file]{font-size:13px}
 button{
   min-height:43px;
   padding:12px 17px;
@@ -145,27 +143,11 @@ button:hover{
 }
 button:active{transform:scale(.97)}
 button:disabled{opacity:.45;cursor:not-allowed;transform:none}
-button.secondary{
-  background:#29213f;
-  border:1px solid #705994;
-  box-shadow:none;
-}
-button.danger{
-  background:linear-gradient(110deg,#a72c52,#6e245d);
-}
-button.success{
-  background:linear-gradient(110deg,#087d70,#1b9c9b);
-}
-button.gold{
-  color:#261900;
-  background:linear-gradient(110deg,#ffe17b,#ffad35);
-}
-button.small{
-  min-height:34px;
-  padding:7px 10px;
-  margin:3px;
-  font-size:12px;
-}
+button.secondary{background:#29213f;border:1px solid #705994;box-shadow:none}
+button.danger{background:linear-gradient(110deg,#a72c52,#6e245d)}
+button.success{background:linear-gradient(110deg,#087d70,#1b9c9b)}
+button.gold{color:#261900;background:linear-gradient(110deg,#ffe17b,#ffad35)}
+button.small{min-height:34px;padding:7px 10px;margin:3px;font-size:12px}
 .action-grid{
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
@@ -181,22 +163,14 @@ button.small{
   gap:12px;
   margin:20px auto;
 }
-.entry-actions button{
-  min-width:min(100%,210px);
-  min-height:58px;
-  font-size:17px;
-}
+.entry-actions button{min-width:min(100%,210px);min-height:58px;font-size:17px}
 #notice{
   min-height:25px;
   margin:15px auto;
   color:var(--gold);
   font-weight:800;
 }
-.status{
-  min-height:22px;
-  color:var(--gold);
-  font-weight:700;
-}
+.status{min-height:22px;color:var(--gold);font-weight:700}
 .pill{
   display:inline-flex;
   align-items:center;
@@ -276,11 +250,7 @@ button.small{
   box-shadow:0 5px 20px #0004;
   overflow-wrap:anywhere;
 }
-.podium-place.first{
-  min-height:130px;
-  border-color:var(--gold);
-  box-shadow:0 0 22px #ffdb4a22;
-}
+.podium-place.first{min-height:130px;border-color:var(--gold);box-shadow:0 0 22px #ffdb4a22}
 .podium-place.second{min-height:105px}
 .podium-place.third{min-height:85px}
 .medal{font-size:29px}
@@ -298,18 +268,8 @@ button.small{
   border:1px solid #76569d;
   border-radius:16px;
 }
-.team-name{
-  color:#fff;
-  font-size:18px;
-  font-weight:900;
-  overflow-wrap:anywhere;
-}
-.team-score{
-  color:var(--gold);
-  font-size:24px;
-  font-weight:900;
-  margin:7px 0;
-}
+.team-name{color:#fff;font-size:18px;font-weight:900;overflow-wrap:anywhere}
+.team-score{color:var(--gold);font-size:24px;font-weight:900;margin:7px 0}
 .player-chip{
   display:inline-block;
   padding:6px 9px;
@@ -352,6 +312,26 @@ button.small{
 }
 audio{width:min(100%,440px);margin:12px auto}
 #musicstatus{font-size:13px}
+
+/* CONNEXION ANIMATEUR */
+.pin-panel{
+  max-width:520px;
+  margin:25px auto;
+  padding:25px;
+  border:1px solid #9a5bdc;
+  border-radius:18px;
+  background:linear-gradient(145deg,#28183f,#120d22);
+  box-shadow:0 0 25px #b33dff22;
+}
+.pin-panel input{text-align:center;letter-spacing:5px;font-size:22px}
+#hostLoginStatus{min-height:24px;color:var(--gold);font-weight:800}
+.host-lock{
+  display:inline-block;
+  font-size:45px;
+  margin-bottom:8px;
+}
+
+/* VICTOIRE */
 #win-show{
   display:none;
   position:fixed;
@@ -437,11 +417,21 @@ audio{width:min(100%,440px);margin:12px auto}
 }
 .lights-off .beam,.lights-off .glow{display:none}
 
-footer{
-  padding:25px 10px 12px;
-  color:#897e9e;
-  font-size:12px;
+/* FLASH DE SCENE */
+body.party-flash::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:9000;
+  pointer-events:none;
+  background:white;
+  animation:partyFlash .45s ease-out forwards;
 }
+@keyframes partyFlash{
+  0%{opacity:.8}
+  100%{opacity:0}
+}
+footer{padding:25px 10px 12px;color:#897e9e;font-size:12px}
 @media(max-width:600px){
   body{padding:8px}
   .card{border-radius:16px}
@@ -482,41 +472,59 @@ footer{
 </div>
 
 <main>
-  <header>
-    <img class="logo"
-      src="https://raw.githubusercontent.com/ATparty/at-party/main/image0.png"
-      alt="Logo AT PARTY"
-      onerror="this.style.display='none'">
-    <div class="section-label">La soirée commence ici</div>
-    <h1>AT PARTY</h1>
-    <div class="top-line"></div>
-    <p class="header-subtitle">🎧 BLIND TEST · QUIZ · JEUX · AMBIANCE DJ 🎧</p>
-  </header>
+<header>
+  <img class="logo"
+    src="https://raw.githubusercontent.com/ATparty/at-party/main/image0.png"
+    alt="Logo AT PARTY"
+    onerror="this.style.display='none'">
+  <div class="section-label">La soirée commence ici</div>
+  <h1>AT PARTY</h1>
+  <div class="top-line"></div>
+  <p class="header-subtitle">🎧 BLIND TEST · QUIZ · JEUX · AMBIANCE DJ 🎧</p>
+</header>
 
-  <section id="entry" class="card">
-    <div class="card-heading">
-      <span class="pill online">● APPLICATION EN LIGNE</span>
+<section id="entry" class="card">
+  <div class="card-heading">
+    <span class="pill online">● APPLICATION EN LIGNE</span>
+  </div>
+  <h2>Bienvenue chez AT PARTY !</h2>
+  <p class="muted">Prépare-toi à jouer, chanter et gagner avec ton équipe.</p>
+  <div class="entry-actions">
+    <button onclick="mode('host')">🎛️ ESPACE ANIMATEUR</button>
+    <button onclick="mode('player')">📱 REJOINDRE LA PARTIE</button>
+  </div>
+  <p class="muted">Alex & Teddy – La musique, les jeux et l'ambiance !</p>
+</section>
+
+<section id="qrcard" class="card hidden">
+  <div class="section-label">Connexion des joueurs</div>
+  <h2>📱 Scanne le QR code</h2>
+  <div id="qr"></div>
+  <p id="url"></p>
+  <button class="secondary" onclick="copyJoinLink()">📋 Copier le lien joueur</button>
+  <p class="muted">Les joueurs peuvent scanner ce code avec leur téléphone.</p>
+</section>
+
+<!-- ESPACE ANIMATEUR -->
+<section id="host" class="hidden">
+
+  <div id="host-login" class="card">
+    <div class="pin-panel">
+      <div class="host-lock">🔐</div>
+      <div class="section-label">Accès sécurisé</div>
+      <h2>Espace animateur</h2>
+      <p class="muted">Entre ton code personnel pour accéder à la console DJ.</p>
+      <input id="hostPin" type="password" inputmode="numeric"
+        maxlength="20" placeholder="CODE ANIMATEUR"
+        autocomplete="current-password">
+      <br>
+      <button onclick="loginHost()">🔓 Déverrouiller la console</button>
+      <p id="hostLoginStatus" role="status"></p>
+      <button class="secondary small" onclick="mode('entry')">⬅ Retour à l'accueil</button>
     </div>
-    <h2>Bienvenue chez AT PARTY !</h2>
-    <p class="muted">Prépare-toi à jouer, chanter et gagner avec ton équipe.</p>
-    <div class="entry-actions">
-      <button onclick="mode('host')">🎛️ ESPACE ANIMATEUR</button>
-      <button onclick="mode('player')">📱 REJOINDRE LA PARTIE</button>
-    </div>
-    <p class="muted">Alex & Teddy – La musique, les jeux et l'ambiance !</p>
-  </section>
+  </div>
 
-  <section id="qrcard" class="card hidden">
-    <div class="section-label">Connexion des joueurs</div>
-    <h2>📱 Scanne le QR code</h2>
-    <div id="qr"></div>
-    <p id="url"></p>
-    <button class="secondary" onclick="copyJoinLink()">📋 Copier le lien joueur</button>
-    <p class="muted">Les joueurs peuvent scanner ce code avec leur téléphone.</p>
-  </section>
-
-  <!-- ESPACE ANIMATEUR -->
-  <section id="host" class="hidden">
+  <div id="host-controls" class="hidden">
 
     <div class="card">
       <div class="card-heading">
@@ -531,6 +539,7 @@ footer{
         <button onclick="scrollToSection('lights-card')">💡 Lumières</button>
         <button onclick="scrollToSection('ranking-card')">🏆 Classement</button>
       </div>
+      <button class="secondary small" onclick="logoutHost()">🔒 Verrouiller la console</button>
     </div>
 
     <div class="card">
@@ -561,7 +570,7 @@ footer{
       <input type="file" id="music" accept="audio/*">
       <audio id="audio" controls preload="none"></audio>
       <p id="musicstatus" class="muted">Sélectionne un morceau depuis ton appareil.</p>
-      <p class="muted">La musique est actuellement diffusée sur l'appareil animateur uniquement.</p>
+      <p class="muted">La musique locale est diffusée sur l'appareil animateur uniquement.</p>
     </div>
 
     <div class="card" id="timer-card">
@@ -613,56 +622,57 @@ footer{
       </div>
       <p class="muted">Attribue les points depuis les réponses des équipes.</p>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ESPACE JOUEUR -->
-  <section id="player" class="hidden">
+<!-- ESPACE JOUEUR -->
+<section id="player" class="hidden">
 
-    <div class="card">
-      <span class="pill live">● ESPACE JOUEUR</span>
-      <h2>📱 Rejoindre la partie</h2>
-      <input id="pname" maxlength="40" placeholder="Ton prénom">
-      <br>
-      <select id="pteam">
-        <option value="">Choisir une équipe</option>
-      </select>
-      <br>
-      <button id="joinButton" onclick="join()">🚀 Rejoindre la partie</button>
-      <p id="joinstatus" class="status"></p>
-      <p id="playerscore" class="muted">Ton équipe : 0 point</p>
-    </div>
+  <div class="card">
+    <span class="pill live">● ESPACE JOUEUR</span>
+    <h2>📱 Rejoindre la partie</h2>
+    <input id="pname" maxlength="40" placeholder="Ton prénom">
+    <br>
+    <select id="pteam">
+      <option value="">Choisir une équipe</option>
+    </select>
+    <br>
+    <button id="joinButton" onclick="join()">🚀 Rejoindre la partie</button>
+    <p id="joinstatus" class="status"></p>
+    <p id="playerscore" class="muted">Ton équipe : 0 point</p>
+  </div>
 
-    <div class="card">
-      <div class="section-label">Temps restant</div>
-      <h2>⏱️ Chronomètre</h2>
-      <div id="playerTimer">01:00</div>
-      <span class="pill">MANCHE <span id="playerRound">1</span></span>
-    </div>
+  <div class="card">
+    <div class="section-label">Temps restant</div>
+    <h2>⏱️ Chronomètre</h2>
+    <div id="playerTimer">01:00</div>
+    <span class="pill">MANCHE <span id="playerRound">1</span></span>
+  </div>
 
-    <div class="card">
-      <div class="section-label">Scores en direct</div>
-      <h2>🏆 Classement</h2>
-      <div id="player-podium"></div>
-      <div id="player-ranking"></div>
-    </div>
+  <div class="card">
+    <div class="section-label">Scores en direct</div>
+    <h2>🏆 Classement</h2>
+    <div id="player-podium"></div>
+    <div id="player-ranking"></div>
+  </div>
 
-    <div class="card">
-      <div class="section-label">À toi de jouer</div>
-      <h2>🎤 Ta réponse</h2>
-      <input id="guess" maxlength="120" placeholder="Écris ta réponse ici">
-      <br>
-      <button id="sendGuessButton" onclick="sendGuess()">📨 Envoyer ma réponse</button>
-      <p id="guessstatus" class="status"></p>
-      <p class="muted">Une seule réponse par joueur et par manche.</p>
-    </div>
-  </section>
+  <div class="card">
+    <div class="section-label">À toi de jouer</div>
+    <h2>🎤 Ta réponse</h2>
+    <input id="guess" maxlength="120" placeholder="Écris ta réponse ici">
+    <br>
+    <button id="sendGuessButton" onclick="sendGuess()">📨 Envoyer ma réponse</button>
+    <p id="guessstatus" class="status"></p>
+    <p class="muted">Une seule réponse par joueur et par manche.</p>
+  </div>
+</section>
 
-  <p id="notice" role="status" aria-live="polite"></p>
+<p id="notice" role="status" aria-live="polite"></p>
 
-  <footer>
-    <div>🎧 AT PARTY – BLIND TEST & JEUX</div>
-    <p>Alex & Teddy · La musique, les jeux et l'ambiance !</p>
-  </footer>
+<footer>
+  <div>🎧 AT PARTY – BLIND TEST & JEUX</div>
+  <p>Alex & Teddy · La musique, les jeux et l'ambiance !</p>
+</footer>
 </main>
 
 <script src="/socket.io/socket.io.js"></script>
@@ -670,10 +680,6 @@ footer{
 
 <script>
 'use strict';
-
-// --------------------------------------------------
-// CONNEXION
-// --------------------------------------------------
 
 const socket = io();
 
@@ -686,16 +692,13 @@ let st = {
   answer: '',
   lights: true,
   gameMode: 'blindtest',
-  timer: {
-    running: false,
-    duration: 60,
-    endsAt: null
-  }
+  timer: {running:false,duration:60,endsAt:null}
 };
 
 let playerName = '';
 let playerTeam = '';
 let joined = false;
+let hostAuthenticated = false;
 let timerInterval = null;
 let winTimer = null;
 let noticeTimer = null;
@@ -707,779 +710,678 @@ let audioObjectUrl = null;
 let lastTimerFinishedSignature = '';
 
 const descriptions = {
-  blindtest: 'Retrouve le titre ou l’artiste de la musique.',
-  quiz: 'Réponds le plus vite possible à la question.',
-  artist: 'Écoute la musique et retrouve son interprète.',
-  decade: 'Retrouve la décennie de sortie du morceau.',
-  challenge: 'Relève le défi proposé par l’animateur.'
+  blindtest:'Retrouve le titre ou l’artiste de la musique.',
+  quiz:'Réponds le plus vite possible à la question.',
+  artist:'Écoute la musique et retrouve son interprète.',
+  decade:'Retrouve la décennie de sortie du morceau.',
+  challenge:'Relève le défi proposé par l’animateur.'
 };
 
 const $ = id => document.getElementById(id);
 
-// --------------------------------------------------
-// NAVIGATION
-// --------------------------------------------------
+/* NAVIGATION */
+function mode(selected){
+  $('entry').classList.toggle('hidden',selected!=='entry');
+  $('host').classList.toggle('hidden',selected!=='host');
+  $('player').classList.toggle('hidden',selected!=='player');
+  $('qrcard').classList.toggle('hidden',selected!=='host');
 
-function mode(selected) {
-  $('host').classList.toggle('hidden', selected !== 'host');
-  $('player').classList.toggle('hidden', selected !== 'player');
-  $('entry').classList.add('hidden');
-  $('qrcard').classList.toggle('hidden', selected !== 'host');
+  if(selected==='host'){
+    $('host-login').classList.toggle('hidden',hostAuthenticated);
+    $('host-controls').classList.toggle('hidden',!hostAuthenticated);
+  }
 
-  window.scrollTo({top: 0, behavior: 'smooth'});
+  window.scrollTo({top:0,behavior:'smooth'});
 }
 
-function scrollToSection(id) {
-  $(id).scrollIntoView({behavior: 'smooth', block: 'start'});
+function scrollToSection(id){
+  $(id).scrollIntoView({behavior:'smooth',block:'start'});
 }
 
 const params = new URLSearchParams(location.search);
+if(params.get('mode')==='player') mode('player');
 
-if (params.get('mode') === 'player') {
-  mode('player');
+/* MESSAGES */
+function notice(message){
+  $('notice').textContent=message;
+  if(noticeTimer) clearTimeout(noticeTimer);
+  noticeTimer=setTimeout(()=>$('notice').textContent='',4500);
 }
 
-// --------------------------------------------------
-// MESSAGES
-// --------------------------------------------------
-
-function notice(message) {
-  $('notice').textContent = message;
-
-  if (noticeTimer) clearTimeout(noticeTimer);
-
-  noticeTimer = setTimeout(() => {
-    $('notice').textContent = '';
-  }, 4500);
+/* SECURITE HTML */
+function escapeHTML(value){
+  return String(value??'').replace(/[&<>"']/g,char=>({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  })[char]);
 }
 
-// --------------------------------------------------
-// EQUIPES
-// --------------------------------------------------
+/* ACCES ANIMATEUR */
+function loginHost(){
+  const pin=$('hostPin').value.trim();
 
-function addTeam() {
-  const name = $('teamname').value.trim();
-
-  if (!name) {
-    notice('Entre un nom pour cette équipe.');
+  if(!pin){
+    $('hostLoginStatus').textContent='Entre ton code animateur.';
     return;
   }
 
-  socket.emit('host:addTeam', name);
-  $('teamname').value = '';
+  $('hostLoginStatus').textContent='Vérification du code...';
+  socket.emit('host:login',pin);
 }
 
-function newGame() {
-  const confirmed = confirm(
-    'Attention ! Cette action supprime toutes les équipes, ' +
-    'les joueurs, les réponses et les scores. Continuer ?'
-  );
+function logoutHost(){
+  socket.emit('host:logout');
+  hostAuthenticated=false;
+  $('hostPin').value='';
+  $('host-login').classList.remove('hidden');
+  $('host-controls').classList.add('hidden');
+  $('hostLoginStatus').textContent='Console verrouillée.';
+  notice('Espace animateur verrouillé.');
+}
 
-  if (!confirmed) return;
+socket.on('host:auth',result=>{
+  if(result && result.ok){
+    hostAuthenticated=true;
+    $('host-login').classList.add('hidden');
+    $('host-controls').classList.remove('hidden');
+    $('hostPin').value='';
+    $('hostLoginStatus').textContent='';
+    notice('Espace animateur déverrouillé.');
+  }else{
+    hostAuthenticated=false;
+    $('hostLoginStatus').textContent=
+      result?.message || 'Code animateur incorrect.';
+  }
+});
+
+$('hostPin').addEventListener('keydown',event=>{
+  if(event.key==='Enter') loginHost();
+});
+
+/* EQUIPES */
+function addTeam(){
+  if(!hostAuthenticated) return notice('Connecte-toi comme animateur.');
+
+  const name=$('teamname').value.trim();
+  if(!name) return notice('Entre un nom pour cette équipe.');
+
+  socket.emit('host:addTeam',name);
+  $('teamname').value='';
+}
+
+function newGame(){
+  if(!hostAuthenticated) return notice('Connecte-toi comme animateur.');
+
+  const confirmed=confirm(
+    'Attention ! Cette action supprime toutes les équipes, les joueurs, les réponses et les scores. Continuer ?'
+  );
+  if(!confirmed) return;
 
   socket.emit('host:stopTimer');
   socket.emit('host:newGame');
 
   $('audio').pause();
-  $('audio').currentTime = 0;
-  $('answer').value = '';
-  $('guess').value = '';
-  $('teamname').value = '';
-  $('secret').textContent = '🔒 Réponse cachée';
+  $('audio').currentTime=0;
+  $('answer').value='';
+  $('guess').value='';
+  $('teamname').value='';
+  $('secret').textContent='🔒 Réponse cachée';
 
-  guessSentForRound = null;
-  joined = false;
-  playerName = '';
-  playerTeam = '';
+  guessSentForRound=null;
+  joined=false;
+  playerName='';
+  playerTeam='';
 
-  $('pname').value = '';
-  $('pname').disabled = false;
-  $('pteam').disabled = false;
-  $('joinButton').disabled = false;
-  $('sendGuessButton').disabled = false;
+  $('pname').value='';
+  $('pname').disabled=false;
+  $('pteam').disabled=false;
+  $('joinButton').disabled=false;
+  $('sendGuessButton').disabled=false;
 
-  $('joinstatus').textContent = '';
-  $('guessstatus').textContent = '';
-  $('playerscore').textContent = 'Ton équipe : 0 point';
+  $('joinstatus').textContent='';
+  $('guessstatus').textContent='';
+  $('playerscore').textContent='Ton équipe : 0 point';
 
   stopLocalTimer();
 }
 
-// --------------------------------------------------
-// JOUEURS
-// --------------------------------------------------
+/* JOUEURS */
+function join(){
+  const name=$('pname').value.trim();
+  const team=$('pteam').value;
 
-function join() {
-  const name = $('pname').value.trim();
-  const team = $('pteam').value;
-
-  if (!name || !team) {
-    $('joinstatus').textContent =
-      'Entre ton prénom et choisis une équipe.';
+  if(!name||!team){
+    $('joinstatus').textContent='Entre ton prénom et choisis une équipe.';
     return;
   }
 
   unlockSound();
-
-  playerName = name;
-  playerTeam = team;
-
-  socket.emit('player:join', {name, team});
-  $('joinButton').disabled = true;
+  playerName=name;
+  playerTeam=team;
+  socket.emit('player:join',{name,team});
+  $('joinButton').disabled=true;
 }
 
-function sendGuess() {
-  if (!joined) {
-    $('guessstatus').textContent =
-      'Rejoins une équipe avant de répondre.';
+function sendGuess(){
+  if(!joined){
+    $('guessstatus').textContent='Rejoins une équipe avant de répondre.';
     return;
   }
 
-  const answer = $('guess').value.trim();
+  const answer=$('guess').value.trim();
+  if(!answer) return $('guessstatus').textContent='Écris une réponse.';
 
-  if (!answer) {
-    $('guessstatus').textContent = 'Écris une réponse.';
+  if(guessSentForRound===st.round){
+    $('guessstatus').textContent='Tu as déjà envoyé ta réponse pour cette manche.';
     return;
   }
 
-  if (guessSentForRound === st.round) {
-    $('guessstatus').textContent =
-      'Tu as déjà envoyé ta réponse pour cette manche.';
-    return;
-  }
-
-  socket.emit('player:guess', answer);
-  $('guess').value = '';
-  $('sendGuessButton').disabled = true;
-  $('guessstatus').textContent = 'Envoi de ta réponse...';
+  socket.emit('player:guess',answer);
+  $('guess').value='';
+  $('sendGuessButton').disabled=true;
+  $('guessstatus').textContent='Envoi de ta réponse...';
 }
 
-// --------------------------------------------------
-// REPONSE
-// --------------------------------------------------
+/* REPONSE OFFICIELLE */
+function setAnswer(){
+  if(!hostAuthenticated) return notice('Connecte-toi comme animateur.');
 
-function setAnswer() {
-  const answer = $('answer').value.trim();
+  const answer=$('answer').value.trim();
+  if(!answer) return notice('Entre la bonne réponse avant de l’enregistrer.');
 
-  if (!answer) {
-    notice('Entre la bonne réponse avant de l’enregistrer.');
-    return;
-  }
-
-  socket.emit('host:setAnswer', answer);
-  $('secret').textContent = '🔒 Réponse enregistrée et cachée';
-  notice('Réponse enregistrée.');
+  socket.emit('host:setAnswer',answer);
+  $('secret').textContent='🔒 Réponse enregistrée et cachée';
+  notice('Réponse envoyée au serveur.');
 }
 
-function reveal() {
-  socket.emit('host:reveal');
+function reveal(){
+  if(hostAuthenticated) socket.emit('host:reveal');
 }
-
-function hideAnswer() {
-  socket.emit('host:hide');
+function hideAnswer(){
+  if(hostAuthenticated) socket.emit('host:hide');
 }
+function next(){
+  if(!hostAuthenticated) return notice('Connecte-toi comme animateur.');
 
-function next() {
   socket.emit('host:stopTimer');
   socket.emit('host:next');
-
   $('audio').pause();
-  $('audio').currentTime = 0;
-  $('answer').value = '';
-  $('secret').textContent = '🔒 Réponse cachée';
+  $('audio').currentTime=0;
+  $('answer').value='';
+  $('secret').textContent='🔒 Réponse cachée';
 
-  guessSentForRound = null;
-  $('sendGuessButton').disabled = false;
-  $('guessstatus').textContent = '';
-
+  guessSentForRound=null;
+  $('sendGuessButton').disabled=false;
+  $('guessstatus').textContent='';
   stopLocalTimer();
 }
 
-// --------------------------------------------------
-// MODES DE JEU
-// --------------------------------------------------
-
-function changeMode() {
-  socket.emit('host:setMode', $('gameMode').value);
+/* MODES */
+function changeMode(){
+  if(hostAuthenticated) socket.emit('host:setMode',$('gameMode').value);
 }
 
-// --------------------------------------------------
-// LUMIERES
-// --------------------------------------------------
-
-function toggleLights() {
-  lightsEnabled = !lightsEnabled;
-  socket.emit('host:lights', lightsEnabled);
+/* LUMIERES */
+function toggleLights(){
+  if(!hostAuthenticated) return notice('Connecte-toi comme animateur.');
+  lightsEnabled=!lightsEnabled;
+  socket.emit('host:lights',lightsEnabled);
   applyLights(lightsEnabled);
 }
-
-function applyLights(enabled) {
-  lightsEnabled = Boolean(enabled);
-  $('lights').classList.toggle('lights-off', !lightsEnabled);
+function applyLights(enabled){
+  lightsEnabled=Boolean(enabled);
+  $('lights').classList.toggle('lights-off',!lightsEnabled);
 }
 
-// --------------------------------------------------
-// SONS
-// --------------------------------------------------
-
-function unlockSound() {
-  try {
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-
-    if (!AudioCtx) return;
-
-    audioContext = audioContext || new AudioCtx();
-
-    if (audioContext.state === 'suspended') {
-      audioContext.resume();
-    }
-  } catch (error) {
-    console.warn('Audio non disponible', error);
+/* SONS */
+function unlockSound(){
+  try{
+    const AudioCtx=window.AudioContext||window.webkitAudioContext;
+    if(!AudioCtx) return;
+    audioContext=audioContext||new AudioCtx();
+    if(audioContext.state==='suspended') audioContext.resume();
+  }catch(error){
+    console.warn('Audio non disponible',error);
   }
 }
 
-function playSound() {
+function playSound(){
   unlockSound();
-  if (!audioContext) return;
+  if(!audioContext) return;
 
-  const notes = [523.25, 659.25, 783.99, 1046.5];
+  const notes=[523.25,659.25,783.99,1046.5];
 
-  notes.forEach((frequency, index) => {
-    const oscillator = audioContext.createOscillator();
-    const gain = audioContext.createGain();
-    const start = audioContext.currentTime + index * 0.12;
+  notes.forEach((frequency,index)=>{
+    const oscillator=audioContext.createOscillator();
+    const gain=audioContext.createGain();
+    const start=audioContext.currentTime+index*.12;
 
-    oscillator.type = 'sine';
-    oscillator.frequency.value = frequency;
-
-    gain.gain.setValueAtTime(0.0001, start);
-    gain.gain.exponentialRampToValueAtTime(0.16, start + 0.03);
-    gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.24);
+    oscillator.type='sine';
+    oscillator.frequency.value=frequency;
+    gain.gain.setValueAtTime(.0001,start);
+    gain.gain.exponentialRampToValueAtTime(.16,start+.03);
+    gain.gain.exponentialRampToValueAtTime(.0001,start+.24);
 
     oscillator.connect(gain);
     gain.connect(audioContext.destination);
-
     oscillator.start(start);
-    oscillator.stop(start + 0.26);
+    oscillator.stop(start+.26);
   });
 }
 
-// --------------------------------------------------
-// EFFET DE FETE
-// --------------------------------------------------
-
-function partyEffect() {
-  // Le serveur renvoie party:effect à tous les écrans.
-  // On ne lance donc pas l'effet localement une deuxième fois.
+/* EFFETS DE FETE */
+function partyEffect(){
+  if(!hostAuthenticated) return notice('Connecte-toi comme animateur.');
   socket.emit('host:party');
 }
 
-function launchConfetti() {
-  const show = $('win-show');
+function launchConfetti(){
+  const show=$('win-show');
+  const colors=['#ff35d3','#20eaff','#ffe45e','#55ffae','#b65cff','#ff7a28'];
 
-  const colors = [
-    '#ff35d3', '#20eaff', '#ffe45e',
-    '#55ffae', '#b65cff', '#ff7a28'
-  ];
-
-  for (let i = 0; i < 45; i++) {
-    const piece = document.createElement('span');
-
-    piece.className = 'confetti';
-    piece.style.left = Math.random() * 100 + '%';
-    piece.style.background =
-      colors[Math.floor(Math.random() * colors.length)];
-    piece.style.animationDuration =
-      (2 + Math.random() * 3) + 's';
-
+  for(let i=0;i<45;i++){
+    const piece=document.createElement('span');
+    piece.className='confetti';
+    piece.style.left=Math.random()*100+'%';
+    piece.style.background=colors[Math.floor(Math.random()*colors.length)];
+    piece.style.animationDuration=(2+Math.random()*3)+'s';
     show.appendChild(piece);
-
-    setTimeout(() => piece.remove(), 5500);
+    setTimeout(()=>piece.remove(),5500);
   }
 }
 
-// --------------------------------------------------
-// VICTOIRE
-// --------------------------------------------------
+function launchPartyFlash(){
+  document.body.classList.remove('party-flash');
+  void document.body.offsetWidth;
+  document.body.classList.add('party-flash');
+  setTimeout(()=>document.body.classList.remove('party-flash'),500);
+}
 
-function launchVictory(data) {
-  $('win-name').textContent =
-    'Bravo ' + (data.name || 'champion') + ' !';
-
+/* VICTOIRE */
+function launchVictory(data){
+  $('win-name').textContent='Bravo '+(data.name||'champion')+' !';
   $('win-show').classList.remove('active');
   void $('win-show').offsetWidth;
   $('win-show').classList.add('active');
 
-  if (winTimer) clearTimeout(winTimer);
-
+  if(winTimer) clearTimeout(winTimer);
   launchConfetti();
   playSound();
 
-  winTimer = setTimeout(() => {
-    $('win-show').classList.remove('active');
-  }, 7000);
+  winTimer=setTimeout(()=>$('win-show').classList.remove('active'),7000);
 
-  if (navigator.vibrate) {
-    navigator.vibrate([100, 60, 100]);
-  }
+  if(navigator.vibrate) navigator.vibrate([100,60,100]);
 }
 
-// --------------------------------------------------
-// CHRONOMETRE
-// --------------------------------------------------
+/* CHRONOMETRE */
+function startTimer(){
+  if(!hostAuthenticated) return notice('Connecte-toi comme animateur.');
 
-function startTimer() {
-  const requested = Number($('duration').value);
-
-  if (!Number.isFinite(requested) || requested < 5 || requested > 600) {
-    notice('Choisis une durée entre 5 et 600 secondes.');
-    return;
+  const requested=Number($('duration').value);
+  if(!Number.isFinite(requested)||requested<5||requested>600){
+    return notice('Choisis une durée entre 5 et 600 secondes.');
   }
 
   unlockSound();
 
-  const audio = $('audio');
-
-  if (audio.src) {
-    audio.currentTime = 0;
-
-    audio.play().catch(() => {
+  const audio=$('audio');
+  if(audio.src){
+    audio.currentTime=0;
+    audio.play().catch(()=>{
       notice('Le navigateur demande une autorisation de lecture.');
     });
   }
 
-  socket.emit('host:startTimer', requested);
+  socket.emit('host:startTimer',requested);
 }
 
-function stopTimer() {
+function stopTimer(){
+  if(!hostAuthenticated) return notice('Connecte-toi comme animateur.');
   socket.emit('host:stopTimer');
   $('audio').pause();
 }
 
-function stopLocalTimer() {
-  if (timerInterval) clearInterval(timerInterval);
-
-  timerInterval = null;
-  lastTimerSignature = '';
+function stopLocalTimer(){
+  if(timerInterval) clearInterval(timerInterval);
+  timerInterval=null;
+  lastTimerSignature='';
   renderTimer();
 }
 
-function renderTimer() {
-  const timer = st.timer || {};
+function renderTimer(){
+  const timer=st.timer||{};
+  let remaining=timer.running&&timer.endsAt
+    ?Math.max(0,Math.ceil((timer.endsAt-Date.now())/1000))
+    :Number(timer.duration)||60;
 
-  let remaining = timer.running && timer.endsAt
-    ? Math.max(0, Math.ceil((timer.endsAt - Date.now()) / 1000))
-    : Number(timer.duration) || 60;
+  const minutes=String(Math.floor(remaining/60)).padStart(2,'0');
+  const seconds=String(remaining%60).padStart(2,'0');
+  const display=minutes+':'+seconds;
 
-  if (timer.running && timer.endsAt && Date.now() >= timer.endsAt) {
-    remaining = 0;
-  }
-
-  const minutes = String(Math.floor(remaining / 60)).padStart(2, '0');
-  const seconds = String(remaining % 60).padStart(2, '0');
-  const display = minutes + ':' + seconds;
-
-  ['timer', 'playerTimer'].forEach(id => {
-    const element = $(id);
-
-    element.textContent = display;
-    element.classList.toggle(
-      'timer-danger',
-      Boolean(timer.running && remaining <= 10)
-    );
+  ['timer','playerTimer'].forEach(id=>{
+    const element=$(id);
+    element.textContent=display;
+    element.classList.toggle('timer-danger',Boolean(timer.running&&remaining<=10));
   });
 
-  const duration = Math.max(1, Number(timer.duration) || 60);
-  const percent = timer.running
-    ? Math.max(0, Math.min(100, remaining / duration * 100))
-    : 100;
-
-  $('timerbar').style.width = percent + '%';
+  const duration=Math.max(1,Number(timer.duration)||60);
+  const percent=timer.running?Math.max(0,Math.min(100,remaining/duration*100)):100;
+  $('timerbar').style.width=percent+'%';
 }
 
-function updateTimer() {
-  const timer = st.timer || {};
-
-  const signature = [
-    Boolean(timer.running),
-    timer.endsAt || '',
-    timer.duration || 60
-  ].join('-');
+function updateTimer(){
+  const timer=st.timer||{};
+  const signature=[Boolean(timer.running),timer.endsAt||'',timer.duration||60].join('-');
 
   renderTimer();
+  if(signature===lastTimerSignature) return;
 
-  // Si les paramètres du chrono n'ont pas changé,
-  // on garde le même intervalle au lieu de le recréer.
-  if (signature === lastTimerSignature) return;
+  lastTimerSignature=signature;
+  if(timerInterval) clearInterval(timerInterval);
+  timerInterval=null;
 
-  lastTimerSignature = signature;
-
-  if (timerInterval) clearInterval(timerInterval);
-  timerInterval = null;
-
-  if (timer.running) {
-    timerInterval = setInterval(() => {
+  if(timer.running){
+    timerInterval=setInterval(()=>{
       renderTimer();
 
-      if (st.timer && st.timer.endsAt && Date.now() >= st.timer.endsAt) {
+      if(st.timer&&st.timer.endsAt&&Date.now()>=st.timer.endsAt){
         clearInterval(timerInterval);
-        timerInterval = null;
+        timerInterval=null;
         $('audio').pause();
       }
-    }, 250);
+    },250);
   }
 }
 
-// --------------------------------------------------
-// CLASSEMENT
-// --------------------------------------------------
-
-function addPoint(teamName, playerId) {
-  socket.emit('host:score', {teamName, playerId});
+/* CLASSEMENT */
+function addPoint(teamName,playerId){
+  if(!hostAuthenticated) return notice('Connecte-toi comme animateur.');
+  socket.emit('host:score',{teamName,playerId});
 }
 
-function renderPodium(teams) {
-  const sorted = [...teams].sort(
-    (a, b) => Number(b.score || 0) - Number(a.score || 0)
-  );
+function renderPodium(teams){
+  const sorted=[...teams].sort((a,b)=>Number(b.score||0)-Number(a.score||0));
+  const medals=['🥇','🥈','🥉'];
+  const classes=['first','second','third'];
 
-  const medals = ['🥇', '🥈', '🥉'];
-  const classes = ['first', 'second', 'third'];
-
-  return sorted.slice(0, 3).map((team, index) => `
+  return sorted.slice(0,3).map((team,index)=>`
     <div class="podium-place ${classes[index]}">
       <div class="medal">${medals[index]}</div>
       <b>${escapeHTML(team.name)}</b>
-      <div class="team-score">${Number(team.score) || 0} pts</div>
+      <div class="team-score">${Number(team.score)||0} pts</div>
     </div>
-  `).join('') || '<p class="muted">En attente des équipes...</p>';
+  `).join('')||'<p class="muted">En attente des équipes...</p>';
 }
 
-function renderRanking(teams) {
-  const sorted = [...teams].sort(
-    (a, b) => Number(b.score || 0) - Number(a.score || 0)
-  );
+function renderRanking(teams){
+  const sorted=[...teams].sort((a,b)=>Number(b.score||0)-Number(a.score||0));
 
-  return sorted.map((team, index) => `
+  return sorted.map((team,index)=>`
     <div class="ranking-row">
-      <span>${index + 1}. ${escapeHTML(team.name)}</span>
-      <strong>${Number(team.score) || 0} pts</strong>
+      <span>${index+1}. ${escapeHTML(team.name)}</span>
+      <strong>${Number(team.score)||0} pts</strong>
     </div>
-  `).join('') || '<p class="muted">Aucune équipe pour le moment.</p>';
+  `).join('')||'<p class="muted">Aucune équipe pour le moment.</p>';
 }
 
-// --------------------------------------------------
-// SECURITE AFFICHAGE HTML
-// --------------------------------------------------
+/* AFFICHAGE DES EQUIPES */
+function renderTeams(){
+  const teams=st.teams||[];
+  const players=st.players||[];
+  const guesses=st.guesses||[];
 
-function escapeHTML(value) {
-  return String(value ?? '').replace(/[&<>"']/g, char => ({
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#39;'
-  })[char]);
-}
-
-// --------------------------------------------------
-// AFFICHAGE DES EQUIPES ET REPONSES
-// --------------------------------------------------
-
-function renderTeams() {
-  const teams = st.teams || [];
-  const players = st.players || [];
-  const guesses = st.guesses || [];
-
-  $('teams').innerHTML = teams.map(team => {
-    const teamPlayers = players.filter(
-      player => player.team === team.name
+  $('teams').innerHTML=teams.map(team=>{
+    const teamPlayers=players.filter(player=>
+      player.team===team.name || player.team_id===team.id
     );
 
-    const teamGuesses = guesses.filter(guess =>
-      guess.team === team.name &&
-      Number(guess.round) === Number(st.round)
+    const teamGuesses=guesses.filter(guess=>
+      (guess.team===team.name || guess.team_id===team.id) &&
+      Number(guess.round)===Number(st.round)
     );
 
-    const answersHTML = teamGuesses.map(guess => `
+    const answersHTML=teamGuesses.map(guess=>`
       <div class="answer-row">
         <div class="answer-name">${escapeHTML(guess.name)}</div>
         <div class="answer-text">${escapeHTML(guess.guess)}</div>
-        <button
-          class="small gold score-button"
+        <button class="small gold score-button"
           data-team="${escapeHTML(team.name)}"
-          data-player="${escapeHTML(guess.playerId)}"
-          type="button">
-          +1 POINT
-        </button>
+          data-player="${escapeHTML(guess.playerId||guess.player_id||'')}"
+          type="button">+1 POINT</button>
       </div>
     `).join('');
 
     return `
       <div class="team">
         <div class="team-name">👥 ${escapeHTML(team.name)}</div>
-        <div class="team-score">${Number(team.score) || 0} pts</div>
+        <div class="team-score">${Number(team.score)||0} pts</div>
         <div>
-          ${teamPlayers.map(player =>
+          ${teamPlayers.map(player=>
             `<span class="player-chip">${escapeHTML(player.name)}</span>`
-          ).join('') || '<span class="muted">Pas encore de joueurs</span>'}
+          ).join('')||'<span class="muted">Pas encore de joueurs</span>'}
         </div>
         <hr>
         <b>Réponses de la manche ${Number(st.round)}</b>
-        ${answersHTML || '<p class="muted">Aucune réponse reçue.</p>'}
+        ${answersHTML||'<p class="muted">Aucune réponse reçue.</p>'}
       </div>
     `;
-  }).join('') || '<p class="muted">Crée ta première équipe !</p>';
+  }).join('')||'<p class="muted">Crée ta première équipe !</p>';
 }
 
-// Un seul gestionnaire de clics pour les boutons de score.
-$('teams').addEventListener('click', event => {
-  const button = event.target.closest('.score-button');
-
-  if (!button) return;
-
-  addPoint(button.dataset.team, button.dataset.player);
+$('teams').addEventListener('click',event=>{
+  const button=event.target.closest('.score-button');
+  if(!button) return;
+  addPoint(button.dataset.team,button.dataset.player);
 });
 
-// --------------------------------------------------
-// QR CODE
-// --------------------------------------------------
+/* QR CODE */
+const joinUrl=location.origin+'/?mode=player';
+$('url').textContent='Lien joueur : '+joinUrl;
 
-const joinUrl = location.origin + '/?mode=player';
-
-$('url').textContent = 'Lien joueur : ' + joinUrl;
-
-try {
-  if (window.QRCode) {
-    new QRCode($('qr'), {
-      text: joinUrl,
-      width: 150,
-      height: 150,
-      correctLevel: QRCode.CorrectLevel.M
+try{
+  if(window.QRCode){
+    new QRCode($('qr'),{
+      text:joinUrl,
+      width:150,
+      height:150,
+      correctLevel:QRCode.CorrectLevel.M
     });
-  } else {
-    $('qr').textContent = 'QR code indisponible';
+  }else{
+    $('qr').textContent='QR code indisponible';
   }
-} catch (error) {
-  $('qr').textContent = 'QR code indisponible';
+}catch(error){
+  $('qr').textContent='QR code indisponible';
 }
 
-async function copyJoinLink() {
-  try {
+async function copyJoinLink(){
+  try{
     await navigator.clipboard.writeText(joinUrl);
     notice('Lien joueur copié !');
-  } catch (error) {
+  }catch(error){
     notice('Impossible de copier le lien automatiquement.');
   }
 }
 
-// --------------------------------------------------
-// EVENEMENTS SOCKET.IO
-// --------------------------------------------------
-
-socket.on('connect', () => {
+/* SOCKET.IO */
+socket.on('connect',()=>{
   notice('Connexion au serveur établie.');
 });
 
-socket.on('disconnect', () => {
+socket.on('disconnect',()=>{
+  hostAuthenticated=false;
+  $('host-login').classList.remove('hidden');
+  $('host-controls').classList.add('hidden');
   notice('Connexion interrompue. Reconnexion en cours...');
 });
 
-socket.on('connect_error', () => {
+socket.on('connect_error',()=>{
   notice('Connexion au serveur impossible.');
 });
 
-socket.on('notice', message => {
-  $('joinstatus').textContent = message;
-  $('guessstatus').textContent = message;
+socket.on('notice',message=>{
+  $('joinstatus').textContent=message;
+  $('guessstatus').textContent=message;
   notice(message);
 
-  if (String(message).startsWith('Bienvenue ')) {
-    joined = true;
-    $('joinstatus').textContent = message;
-    $('guessstatus').textContent = '';
-    $('pname').disabled = true;
-    $('pteam').disabled = true;
-    $('joinButton').disabled = true;
+  if(String(message).startsWith('Bienvenue ')){
+    joined=true;
+    $('joinstatus').textContent=message;
+    $('guessstatus').textContent='';
+    $('pname').disabled=true;
+    $('pteam').disabled=true;
+    $('joinButton').disabled=true;
   }
 
-  if (String(message).includes('déjà envoyé')) {
-    guessSentForRound = st.round;
-    $('sendGuessButton').disabled = true;
+  if(String(message).includes('déjà envoyé')){
+    guessSentForRound=st.round;
+    $('sendGuessButton').disabled=true;
   }
 
-  if (String(message).includes('Réponse envoyée')) {
-    guessSentForRound = st.round;
-    $('sendGuessButton').disabled = true;
-    $('guessstatus').textContent = message;
+  if(String(message).includes('Réponse envoyée')){
+    guessSentForRound=st.round;
+    $('sendGuessButton').disabled=true;
+    $('guessstatus').textContent=message;
   }
 
-  // Si le serveur refuse la connexion, on réactive le bouton.
-  if (
-    String(message).toLowerCase().includes('introuvable') ||
+  if(
+    String(message).toLowerCase().includes('introuvable')||
     String(message).toLowerCase().includes('erreur')
-  ) {
-    $('joinButton').disabled = false;
+  ){
+    $('joinButton').disabled=false;
   }
 });
 
-socket.on('state', data => {
-  const previousRound = st.round;
+socket.on('state',data=>{
+  const previousRound=st.round;
 
-  st = {
+  st={
     ...st,
     ...data,
-    teams: data.teams || [],
-    players: data.players || [],
-    guesses: data.guesses || [],
-    timer: data.timer || st.timer
+    teams:data.teams||[],
+    players:data.players||[],
+    guesses:data.guesses||[],
+    timer:data.timer||st.timer
   };
 
-  // Liste des équipes sur le téléphone.
-  const currentSelection = playerTeam || $('pteam').value;
+  const currentSelection=playerTeam||$('pteam').value;
 
-  $('pteam').innerHTML =
-    '<option value="">Choisir une équipe</option>' +
-    st.teams.map(team =>
+  $('pteam').innerHTML=
+    '<option value="">Choisir une équipe</option>'+
+    st.teams.map(team=>
       `<option value="${escapeHTML(team.name)}">${escapeHTML(team.name)}</option>`
     ).join('');
 
-  if (currentSelection) {
-    $('pteam').value = currentSelection;
+  if(currentSelection) $('pteam').value=currentSelection;
+
+  if(joined){
+    $('pname').value=playerName;
+    $('pname').disabled=true;
+    $('pteam').disabled=true;
+    $('joinButton').disabled=true;
   }
 
-  if (joined) {
-    $('pname').value = playerName;
-    $('pname').disabled = true;
-    $('pteam').disabled = true;
-    $('joinButton').disabled = true;
+  if(previousRound!==st.round){
+    guessSentForRound=null;
+    $('sendGuessButton').disabled=false;
+    $('guessstatus').textContent='';
   }
 
-  if (previousRound !== st.round) {
-    guessSentForRound = null;
-    $('sendGuessButton').disabled = false;
-    $('guessstatus').textContent = '';
-  }
+  $('roundNumber').textContent=st.round;
+  $('playerRound').textContent=st.round;
 
-  $('roundNumber').textContent = st.round;
-  $('playerRound').textContent = st.round;
+  $('secret').textContent=st.revealed
+    ?'✅ Bonne réponse : '+(st.answer||'')
+    :'🔒 Réponse cachée';
 
-  $('secret').textContent = st.revealed
-    ? '✅ Bonne réponse : ' + st.answer
-    : '🔒 Réponse cachée';
+  $('gameMode').value=st.gameMode||'blindtest';
+  $('modeDescription').textContent=descriptions[st.gameMode]||descriptions.blindtest;
 
-  $('gameMode').value = st.gameMode || 'blindtest';
-
-  $('modeDescription').textContent =
-    descriptions[st.gameMode] || descriptions.blindtest;
-
-  applyLights(st.lights !== false);
+  applyLights(st.lights!==false);
   updateTimer();
 
-  $('podium').innerHTML = renderPodium(st.teams);
-  $('player-podium').innerHTML = renderPodium(st.teams);
-  $('player-ranking').innerHTML = renderRanking(st.teams);
+  $('podium').innerHTML=renderPodium(st.teams);
+  $('player-podium').innerHTML=renderPodium(st.teams);
+  $('player-ranking').innerHTML=renderRanking(st.teams);
 
-  const myTeam = st.teams.find(team => team.name === playerTeam);
+  const myTeam=st.teams.find(team=>team.name===playerTeam);
 
-  $('playerscore').textContent = myTeam
-    ? 'Ton équipe : ' + (Number(myTeam.score) || 0) + ' point(s)'
-    : 'Ton équipe : 0 point';
+  $('playerscore').textContent=myTeam
+    ?'Ton équipe : '+(Number(myTeam.score)||0)+' point(s)'
+    :'Ton équipe : 0 point';
 
   renderTeams();
 });
 
-socket.on('player:win', data => {
-  launchVictory(data);
-});
+socket.on('player:win',data=>launchVictory(data));
 
-socket.on('party:effect', () => {
+socket.on('party:effect',()=>{
   launchConfetti();
+  launchPartyFlash();
   playSound();
 });
 
-socket.on('lights:change', enabled => {
-  applyLights(enabled);
-});
+socket.on('lights:change',enabled=>applyLights(enabled));
 
-socket.on('timer:started', timer => {
-  st.timer = timer;
+socket.on('timer:started',timer=>{
+  st.timer=timer;
   updateTimer();
 });
 
-socket.on('timer:stopped', () => {
-  if (st.timer) {
-    st.timer.running = false;
-    st.timer.endsAt = null;
+socket.on('timer:stopped',()=>{
+  if(st.timer){
+    st.timer.running=false;
+    st.timer.endsAt=null;
   }
-
   $('audio').pause();
   stopLocalTimer();
 });
 
-socket.on('timer:finished', () => {
+socket.on('timer:finished',()=>{
   notice('⏰ TEMPS ÉCOULÉ !');
   playSound();
   $('audio').pause();
 
-  if (st.timer) {
-    st.timer.running = false;
-    st.timer.endsAt = null;
-    st.timer.duration = 0;
+  if(st.timer){
+    st.timer.running=false;
+    st.timer.endsAt=null;
+    st.timer.duration=0;
   }
-
   stopLocalTimer();
 });
 
-// --------------------------------------------------
-// CHARGEMENT MUSIQUE
-// --------------------------------------------------
+/* MUSIQUE LOCALE */
+$('music').addEventListener('change',event=>{
+  const file=event.target.files&&event.target.files[0];
+  if(!file) return;
 
-$('music').addEventListener('change', event => {
-  const file = event.target.files && event.target.files[0];
-
-  if (!file) return;
-
-  if (!file.type.startsWith('audio/')) {
+  if(!file.type.startsWith('audio/')){
     notice('Choisis un fichier audio valide.');
-    event.target.value = '';
+    event.target.value='';
     return;
   }
 
   $('audio').pause();
 
-  if (audioObjectUrl) {
+  if(audioObjectUrl){
     URL.revokeObjectURL(audioObjectUrl);
-    audioObjectUrl = null;
+    audioObjectUrl=null;
   }
 
-  audioObjectUrl = URL.createObjectURL(file);
-  $('audio').src = audioObjectUrl;
+  audioObjectUrl=URL.createObjectURL(file);
+  $('audio').src=audioObjectUrl;
   $('audio').load();
 
-  $('musicstatus').textContent =
-    '🎵 Morceau sélectionné : ' + file.name +
+  $('musicstatus').textContent=
+    '🎵 Morceau sélectionné : '+file.name+
     ' — lecture sur l’appareil animateur uniquement.';
 
-  socket.emit('host:music', file.name);
+  socket.emit('host:music',file.name);
 });
 
-// --------------------------------------------------
-// NETTOYAGE
-// --------------------------------------------------
-
-window.addEventListener('beforeunload', () => {
-  if (audioObjectUrl) {
-    URL.revokeObjectURL(audioObjectUrl);
-  }
-
-  if (timerInterval) {
-    clearInterval(timerInterval);
-  }
-
-  if (winTimer) {
-    clearTimeout(winTimer);
-  }
+/* NETTOYAGE */
+window.addEventListener('beforeunload',()=>{
+  if(audioObjectUrl) URL.revokeObjectURL(audioObjectUrl);
+  if(timerInterval) clearInterval(timerInterval);
+  if(winTimer) clearTimeout(winTimer);
 });
 </script>
 </body>
