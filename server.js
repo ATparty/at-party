@@ -302,6 +302,28 @@ io.on('connection', socket => {
 // DEMARRAGE DU SERVEUR
 async function start() {
   try {
+    // REMISE À ZÉRO AU DÉMARRAGE
+    const { error: guessError } = await supabase
+      .from('guesses')
+      .delete()
+      .not('id', 'is', null);
+
+    if (guessError) throw guessError;
+
+    const { error: playerError } = await supabase
+      .from('players')
+      .delete()
+      .not('id', 'is', null);
+
+    if (playerError) throw playerError;
+
+    const { error: teamError } = await supabase
+      .from('teams')
+      .delete()
+      .not('id', 'is', null);
+
+    if (teamError) throw teamError;
+
     await loadData();
 
     const port = process.env.PORT || 3000;
