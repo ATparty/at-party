@@ -32,6 +32,7 @@ const io = new Server(server, {
 });
 
 app.use(express.static(path.join(__dirname, 'public')));
+
 app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));
 });
@@ -226,10 +227,14 @@ io.on('connection', socket => {
 
   const state = rooms.get(roomId);
 
-  socket.join(roomId);
+  // IDENTIFICATION DE LA SALLE DES LA CONNEXION
+  socket.data.roomId = roomId;
   socket.data.role = 'player';
+
+  socket.join(roomId);
   sendState(socket, state);
 
+  // CONNEXION ANIMATEUR
   socket.on('host:login', pin => {
     if (!safePinEqual(pin, ROOM_PINS[roomId])) {
       socket.emit('host:auth', {
@@ -477,8 +482,10 @@ io.on('connection', socket => {
       team.score = newScore;
 
       for (const connectedSocket of io.sockets.sockets.values()) {
-        if (connectedSocket.data.player?.id === playerId &&
-            connectedSocket.data.roomId === roomId) {
+        if (
+          connectedSocket.data.player?.id === playerId &&
+          connectedSocket.data.roomId === roomId
+        ) {
           connectedSocket.emit('player:win', {
             name: winningGuess.name,
             points: newScore,
@@ -605,8 +612,6 @@ io.on('connection', socket => {
     state.musicName = String(name || '').slice(0, 100);
     publish(roomId);
   });
-
-  socket.data.roomId = roomId;
 });
 
 async function start() {
