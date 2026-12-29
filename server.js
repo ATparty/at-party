@@ -1,4 +1,5 @@
 
+
 const express = require('express');
 const http = require('http');
 const { Server } = require('socket.io');
@@ -227,14 +228,13 @@ io.on('connection', socket => {
 
   const state = rooms.get(roomId);
 
-  // IDENTIFICATION DE LA SALLE DES LA CONNEXION
   socket.data.roomId = roomId;
   socket.data.role = 'player';
+  socket.data.player = null;
 
   socket.join(roomId);
   sendState(socket, state);
 
-  // CONNEXION ANIMATEUR
   socket.on('host:login', pin => {
     if (!safePinEqual(pin, ROOM_PINS[roomId])) {
       socket.emit('host:auth', {
@@ -261,7 +261,6 @@ io.on('connection', socket => {
     });
   });
 
-  // CREER UNE EQUIPE
   socket.on('host:addTeam', async name => {
     if (!requireHost(socket)) return;
 
@@ -278,11 +277,7 @@ io.on('connection', socket => {
 
       const { data, error } = await supabase
         .from('teams')
-        .insert({
-          name,
-          score: 0,
-          room_id: roomId
-        })
+        .insert({ name, score: 0, room_id: roomId })
         .select()
         .single();
 
@@ -301,7 +296,6 @@ io.on('connection', socket => {
     }
   });
 
-  // INSCRIPTION JOUEUR
   socket.on('player:join', async data => {
     try {
       if (socket.data.player) {
@@ -355,7 +349,6 @@ io.on('connection', socket => {
     }
   });
 
-  // REPONSE JOUEUR
   socket.on('player:guess', async guess => {
     try {
       const player = socket.data.player;
@@ -416,31 +409,25 @@ io.on('connection', socket => {
     }
   });
 
-  // REPONSE OFFICIELLE
   socket.on('host:setAnswer', answer => {
     if (!requireHost(socket)) return;
-
     state.answer = String(answer || '').trim().slice(0, 120);
     state.revealed = false;
-
     publish(roomId);
   });
 
   socket.on('host:reveal', () => {
     if (!requireHost(socket)) return;
-
     state.revealed = true;
     publish(roomId);
   });
 
   socket.on('host:hide', () => {
     if (!requireHost(socket)) return;
-
     state.revealed = false;
     publish(roomId);
   });
 
-  // ATTRIBUTION DES POINTS
   socket.on('host:score', async data => {
     if (!requireHost(socket)) return;
 
@@ -501,7 +488,6 @@ io.on('connection', socket => {
     }
   });
 
-  // CHRONOMETRE
   socket.on('host:startTimer', seconds => {
     if (!requireHost(socket)) return;
     startTimer(roomId, seconds);
@@ -509,13 +495,11 @@ io.on('connection', socket => {
 
   socket.on('host:stopTimer', () => {
     if (!requireHost(socket)) return;
-
     stopTimer(roomId);
     io.to(roomId).emit('timer:stopped');
     publish(roomId);
   });
 
-  // MODE DE JEU
   socket.on('host:setMode', mode => {
     if (!requireHost(socket)) return;
 
@@ -526,7 +510,6 @@ io.on('connection', socket => {
     publish(roomId);
   });
 
-  // LUMIERES
   socket.on('host:lights', enabled => {
     if (!requireHost(socket)) return;
 
@@ -540,12 +523,10 @@ io.on('connection', socket => {
     io.to(roomId).emit('party:effect');
   });
 
-  // MANCHE SUIVANTE
   socket.on('host:next', () => {
     if (!requireHost(socket)) return;
 
     stopTimer(roomId);
-
     state.round++;
     state.answer = '';
     state.revealed = false;
@@ -555,7 +536,6 @@ io.on('connection', socket => {
     publish(roomId);
   });
 
-  // NOUVELLE PARTIE : UNIQUEMENT CETTE SALLE
   socket.on('host:newGame', async () => {
     if (!requireHost(socket)) return;
 
@@ -591,7 +571,7 @@ io.on('connection', socket => {
 
       for (const connectedSocket of io.sockets.sockets.values()) {
         if (connectedSocket.data.roomId === roomId) {
-          delete connectedSocket.data.player;
+          connectedSocket.data.player = null;
         }
       }
 
@@ -605,10 +585,8 @@ io.on('connection', socket => {
     }
   });
 
-  // NOM DE LA MUSIQUE
   socket.on('host:music', name => {
     if (!requireHost(socket)) return;
-
     state.musicName = String(name || '').slice(0, 100);
     publish(roomId);
   });
