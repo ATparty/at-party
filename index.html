@@ -120,7 +120,10 @@ audio{width:min(100%,440px);margin:12px auto}
 .pin-panel input{text-align:center;letter-spacing:5px;font-size:22px}
 #hostLoginStatus{min-height:24px;color:var(--gold);font-weight:800}
 .host-lock{display:inline-block;font-size:45px;margin-bottom:8px}
+</style>
+</head>
 
+<style>
 /* VICTOIRE */
 #win-show{display:none;position:fixed;inset:0;z-index:10000;align-items:center;justify-content:center;overflow:hidden;background:#0b0615f2;pointer-events:none}
 #win-show.active{display:flex}
@@ -145,6 +148,68 @@ audio{width:min(100%,440px);margin:12px auto}
 .glow.two{background:#064dff;right:-12%;bottom:0}
 @keyframes glowMove{to{transform:translate(100px,80px) scale(1.25)}}
 .lights-off .beam,.lights-off .glow{display:none}
+
+/* FUMEE DJ */
+#smoke{
+  position:fixed;inset:0;z-index:1;overflow:hidden;
+  pointer-events:none;opacity:0;transition:opacity 1s;
+}
+#smoke.active{opacity:1}
+.smoke-cloud{
+  position:absolute;bottom:-38%;
+  width:70vw;height:65vw;max-width:750px;max-height:700px;
+  border-radius:50%;
+  background:radial-gradient(ellipse,
+    #eeeeff66 0%,#c9c9e044 28%,#aaaacc22 48%,transparent 72%);
+  filter:blur(38px);
+  animation:smokeMove 16s ease-in-out infinite alternate;
+}
+.smoke-a{left:-20%}
+.smoke-b{right:-20%;animation-delay:-6s;animation-duration:20s}
+.smoke-c{left:25%;bottom:-48%;animation-delay:-10s;animation-duration:23s}
+@keyframes smokeMove{
+  from{transform:translate3d(-8vw,0,0) scale(.8)}
+  to{transform:translate3d(12vw,-35vh,0) scale(1.3)}
+}
+
+/* BROUILLARD */
+#fog{
+  position:fixed;inset:0;z-index:1;
+  pointer-events:none;opacity:0;transition:opacity 1.2s;
+  background:
+    radial-gradient(ellipse at 50% 100%,#d9e8ff66,transparent 65%),
+    linear-gradient(0deg,#b6c4df44,transparent 65%);
+  backdrop-filter:blur(0);
+}
+#fog.active{
+  opacity:1;
+  backdrop-filter:blur(2px);
+}
+
+/* SHOW DJ */
+body.show-mode .beam{
+  opacity:1;
+  filter:blur(2px) brightness(1.7);
+}
+body.show-mode .glow{opacity:.55}
+body.show-mode .beam:nth-child(odd){animation-duration:1.6s}
+body.show-mode .beam:nth-child(even){animation-duration:2.1s}
+body.show-mode::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:8999;
+  pointer-events:none;
+  background:#fff;
+  opacity:0;
+  animation:showStrobe .8s steps(2,end) infinite;
+}
+@keyframes showStrobe{
+  0%,49%{opacity:0}
+  50%,51%{opacity:.12}
+  52%,100%{opacity:0}
+}
+
 body.party-flash::after{content:"";position:fixed;inset:0;z-index:9000;pointer-events:none;background:white;animation:partyFlash .45s ease-out forwards}
 @keyframes partyFlash{0%{opacity:.8}100%{opacity:0}}
 
@@ -194,6 +259,14 @@ footer{padding:25px 10px 12px;color:#897e9e;font-size:12px}
   <div class="glow one"></div><div class="glow two"></div>
 </div>
 
+<div id="smoke" aria-hidden="true">
+  <span class="smoke-cloud smoke-a"></span>
+  <span class="smoke-cloud smoke-b"></span>
+  <span class="smoke-cloud smoke-c"></span>
+</div>
+
+<div id="fog" aria-hidden="true"></div>
+
 <div id="win-show" aria-live="polite">
   <div class="win-content">
     <div style="font-size:65px">🏆🎉🏆</div>
@@ -203,7 +276,6 @@ footer{padding:25px 10px 12px;color:#897e9e;font-size:12px}
     <div style="font-size:40px">🎊🎵✨</div>
   </div>
 </div>
-
 <main>
 <header>
   <img class="logo" src="https://raw.githubusercontent.com/ATparty/at-party/main/image0.png" alt="Logo AT PARTY" onerror="this.style.display='none'">
@@ -233,7 +305,6 @@ footer{padding:25px 10px 12px;color:#897e9e;font-size:12px}
   <p class="muted">Les joueurs peuvent scanner ce code avec leur téléphone.</p>
 </section>
 
-<!-- ESPACE ANIMATEUR -->
 <section id="host" class="hidden">
   <div id="host-login" class="card">
     <div class="pin-panel">
@@ -316,6 +387,9 @@ footer{padding:25px 10px 12px;color:#897e9e;font-size:12px}
       <h2>💡 Ambiance DJ</h2>
       <div class="action-grid">
         <button onclick="toggleLights()">💡 Lumières ON / OFF</button>
+        <button onclick="toggleSmoke()">💨 Fumée ON / OFF</button>
+        <button onclick="toggleFog()">🌫️ Brouillard ON / OFF</button>
+        <button class="gold" onclick="toggleShow()">🔥 SHOW DJ ON / OFF</button>
         <button onclick="partyEffect()">✨ Effet de fête</button>
         <button class="secondary" onclick="playSound()">🔊 Tester le son</button>
       </div>
@@ -349,7 +423,6 @@ footer{padding:25px 10px 12px;color:#897e9e;font-size:12px}
   </div>
 </section>
 
-<!-- ESPACE JOUEUR -->
 <section id="player" class="hidden">
   <div class="card">
     <span class="pill live">● ESPACE JOUEUR</span>
@@ -385,7 +458,6 @@ footer{padding:25px 10px 12px;color:#897e9e;font-size:12px}
   </div>
 </section>
 
-<!-- GRAND ECRAN DJ -->
 <section id="screen" class="hidden">
   <div class="screen-header">
     <img class="screen-logo" src="https://raw.githubusercontent.com/ATparty/at-party/main/image0.png" alt="AT PARTY" onerror="this.style.display='none'">
@@ -441,19 +513,16 @@ footer{padding:25px 10px 12px;color:#897e9e;font-size:12px}
 
 <script src="/socket.io/socket.io.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-
 <script>
-'use strict';
-
-/* CONNEXION A LA SALLE */
+'use strict';/* CONNEXION A LA SALLE */
 const roomId = new URLSearchParams(location.search).get('room') || 'salle1';
 const socket = io({ query: { room: roomId } });
 
 let st={
   teams:[],players:[],guesses:[],round:1,
   revealed:false,answer:'',lights:true,
-  gameMode:'blindtest',
-  musicName:'',
+  smoke:false,fog:false,show:false,
+  gameMode:'blindtest',musicName:'',
   timer:{running:false,duration:60,endsAt:null}
 };
 
@@ -664,13 +733,48 @@ function changeMode(){
 /* LUMIERES */
 function toggleLights(){
   if(!hostAuthenticated) return notice('Connecte-toi comme animateur.');
-  lightsEnabled=!lightsEnabled;
-  socket.emit('host:lights',lightsEnabled);
-  applyLights(lightsEnabled);
+  socket.emit('host:lights',!Boolean(st.lights));
 }
+
 function applyLights(enabled){
   lightsEnabled=Boolean(enabled);
   $('lights').classList.toggle('lights-off',!lightsEnabled);
+}
+
+/* FUMEE */
+function toggleSmoke(){
+  if(!hostAuthenticated) return notice('Connecte-toi comme animateur.');
+  socket.emit('host:smoke',!Boolean(st.smoke));
+}
+
+function applySmoke(enabled){
+  st.smoke=Boolean(enabled);
+  $('smoke').classList.toggle('active',st.smoke||Boolean(st.show));
+}
+
+/* BROUILLARD */
+function toggleFog(){
+  if(!hostAuthenticated) return notice('Connecte-toi comme animateur.');
+  socket.emit('host:fog',!Boolean(st.fog));
+}
+
+function applyFog(enabled){
+  st.fog=Boolean(enabled);
+  $('fog').classList.toggle('active',st.fog||Boolean(st.show));
+}
+
+/* SHOW DJ */
+function toggleShow(){
+  if(!hostAuthenticated) return notice('Connecte-toi comme animateur.');
+  socket.emit('host:show',!Boolean(st.show));
+}
+
+function applyShow(enabled){
+  st.show=Boolean(enabled);
+  document.body.classList.toggle('show-mode',st.show);
+  applyLights(Boolean(st.lights)||st.show);
+  $('smoke').classList.toggle('active',Boolean(st.smoke)||st.show);
+  $('fog').classList.toggle('active',Boolean(st.fog)||st.show);
 }
 
 /* SONS */
@@ -933,7 +1037,7 @@ function toggleScreenFullscreen(){
   }
 }
 
-/* QR CODE : LIEN JOUEUR DE LA BONNE SALLE */
+/* QR CODE */
 const joinUrl=location.origin+'/?mode=player&room='+encodeURIComponent(roomId);
 $('url').textContent='Lien joueur : '+joinUrl;
 
@@ -1036,7 +1140,11 @@ socket.on('state',data=>{
   $('gameMode').value=st.gameMode||'blindtest';
   $('modeDescription').textContent=descriptions[st.gameMode]||descriptions.blindtest;
 
-  applyLights(st.lights!==false);
+  applyLights(st.lights!==false||Boolean(st.show));
+  applySmoke(st.smoke);
+  applyFog(st.fog);
+  applyShow(st.show);
+
   updateTimer();
 
   $('podium').innerHTML=renderPodium(st.teams);
@@ -1122,3 +1230,4 @@ window.addEventListener('beforeunload',()=>{
 </script>
 </body>
 </html>
+
