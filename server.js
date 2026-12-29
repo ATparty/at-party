@@ -8,14 +8,20 @@ const { createClient } = require('@supabase/supabase-js');
 
 const SUPABASE_URL = process.env.SUPABASE_URL;
 const SUPABASE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
-const HOST_PIN = process.env.HOST_PIN;
 
-if (!SUPABASE_URL || !SUPABASE_KEY || !HOST_PIN) {
-  throw new Error('Variables manquantes : SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY ou HOST_PIN');
+const ROOM_PINS = {
+  salle1: process.env.HOST_PIN,
+  salle2: process.env.HOST_PIN_2
+};
+
+if (!SUPABASE_URL || !SUPABASE_KEY || !ROOM_PINS.salle1 || !ROOM_PINS.salle2) {
+  throw new Error('Variables Supabase ou PIN manquantes.');
 }
 
-if (!/^\d{6,12}$/.test(HOST_PIN)) {
-  throw new Error('HOST_PIN doit contenir entre 6 et 12 chiffres.');
+for (const [room, pin] of Object.entries(ROOM_PINS)) {
+  if (!/^\d{6,12}$/.test(pin)) {
+    throw new Error(`Le PIN de ${room} doit contenir entre 6 et 12 chiffres.`);
+  }
 }
 
 const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
@@ -26,27 +32,41 @@ const io = new Server(server, {
 });
 
 app.use(express.static(path.join(__dirname, 'public')));
-app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'index.html')));
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, 'index.html'));
+});
 
-const state = {
-  teams: [],
-  players: [],
-  round: 1,
-  answer: '',
-  revealed: false,
-  guesses: [],
-  musicName: '',
-  gameMode: 'blindtest',
-  lights: true,
-  timer: { running: false, duration: 60, endsAt: null }
-};
+const rooms = new Map();
 
-let timerTimeout = null;
-const scoredGuesses = new Set();
-const usedPlayerRounds = new Set();
+function createRoom() {
+  return {
+    teams: [],
+    players: [],
+    round: 1,
+    answer: '',
+    revealed: false,
+    guesses: [],
+    musicName: '',
+    gameMode: 'blindtest',
+    lights: true,
+    timer: { running: false, duration: 60, endsAt: null },
+    timerTimeout: null,
+    scoredGuesses: new Set(),
+    usedPlayerRounds: new Set()
+  };
+}
+
+for (const roomId of Object.keys(ROOM_PINS)) {
+  rooms.set(roomId, createRoom());
+}
+
+function getRoomId(socket) {
+  const roomId = String(socket.handshake.query.room || 'salle1').toLowerCase();
+  return rooms.has(roomId) ? roomId : null;
+}
 
 function isHost(socket) {
-  return socket.data?.role === 'host';
+  return socket.data.role === 'host';
 }
 
 function requireHost(socket) {
@@ -55,15 +75,22 @@ function requireHost(socket) {
   return false;
 }
 
-function safePinEqual(value) {
+function safePinEqual(value, expected) {
   const submitted = Buffer.from(String(value || ''));
-  const expected = Buffer.from(HOST_PIN);
-  return submitted.length === expected.length &&
-    crypto.timingSafeEqual(submitted, expected);
+  const correct = Buffer.from(expected);
+
+  return submitted.length === correct.length &&
+    crypto.timingSafeEqual(submitted, correct);
 }
 
-function pub() {
-  io.emit('state', {
+function playerRoundKey(playerId, round) {
+  return `${playerId}:${round}`;
+}
+
+function publish(roomId) {
+  const state = rooms.get(roomId);
+
+  io.to(roomId).emit('state', {
     teams: state.teams,
     players: state.players,
     round: state.round,
@@ -77,90 +104,7 @@ function pub() {
   });
 }
 
-function stopTimer() {
-  if (timerTimeout) clearTimeout(timerTimeout);
-  timerTimeout = null;
-  state.timer.running = false;
-  state.timer.endsAt = null;
-}
-
-function startTimer(seconds) {
-  stopTimer();
-  const duration = Math.max(5, Math.min(600, Number(seconds) || 60));
-
-  state.timer = {
-    running: true,
-    duration,
-    endsAt: Date.now() + duration * 1000
-  };
-
-  timerTimeout = setTimeout(() => {
-    state.timer.running = false;
-    state.timer.endsAt = null;
-    timerTimeout = null;
-    io.emit('timer:finished');
-    pub();
-  }, duration * 1000);
-
-  io.emit('timer:started', state.timer);
-  pub();
-}
-
-function playerRoundKey(playerId, round) {
-  return `${playerId}:${round}`;
-}
-
-async function loadData() {
-  const [teamResult, playerResult, guessResult] = await Promise.all([
-    supabase.from('teams').select('*'),
-    supabase.from('players').select('*'),
-    supabase.from('guesses').select('*')
-  ]);
-
-  if (teamResult.error) throw teamResult.error;
-  if (playerResult.error) throw playerResult.error;
-  if (guessResult.error) throw guessResult.error;
-
-  state.teams = (teamResult.data || []).map(t => ({
-    id: t.id,
-    name: t.name,
-    score: Number(t.score) || 0
-  }));
-
-  state.players = (playerResult.data || []).map(p => {
-    const team = state.teams.find(t => t.id === p.team_id);
-    return {
-      id: p.id,
-      name: p.name,
-      team: team ? team.name : ''
-    };
-  });
-
-  const guesses = guessResult.data || [];
-  state.round = Math.max(1, ...guesses.map(g => Number(g.round) || 1));
-
-  state.guesses = guesses.map(g => {
-    const player = state.players.find(p => p.id === g.player_id);
-    const team = state.teams.find(t => t.id === g.team_id);
-
-    usedPlayerRounds.add(playerRoundKey(g.player_id, Number(g.round)));
-
-    return {
-      id: g.id,
-      playerId: g.player_id,
-      name: player ? player.name : 'Joueur',
-      team: team ? team.name : '',
-      guess: g.guess,
-      round: Number(g.round)
-    };
-  });
-
-  console.log('Données Supabase chargées.');
-}
-
-io.on('connection', socket => {
-  socket.data.role = 'player';
-
+function sendState(socket, state) {
   socket.emit('state', {
     teams: state.teams,
     players: state.players,
@@ -173,21 +117,143 @@ io.on('connection', socket => {
     lights: state.lights,
     timer: state.timer
   });
+}
 
-  // AUTHENTIFICATION ANIMATEUR
+function stopTimer(roomId) {
+  const state = rooms.get(roomId);
+
+  if (state.timerTimeout) {
+    clearTimeout(state.timerTimeout);
+  }
+
+  state.timerTimeout = null;
+  state.timer.running = false;
+  state.timer.endsAt = null;
+}
+
+function startTimer(roomId, seconds) {
+  const state = rooms.get(roomId);
+
+  stopTimer(roomId);
+
+  const duration = Math.max(5, Math.min(600, Number(seconds) || 60));
+
+  state.timer = {
+    running: true,
+    duration,
+    endsAt: Date.now() + duration * 1000
+  };
+
+  state.timerTimeout = setTimeout(() => {
+    state.timer.running = false;
+    state.timer.endsAt = null;
+    state.timerTimeout = null;
+
+    io.to(roomId).emit('timer:finished');
+    publish(roomId);
+  }, duration * 1000);
+
+  io.to(roomId).emit('timer:started', state.timer);
+  publish(roomId);
+}
+
+async function loadRoom(roomId) {
+  const [teamResult, playerResult, guessResult] = await Promise.all([
+    supabase.from('teams').select('*').eq('room_id', roomId),
+    supabase.from('players').select('*').eq('room_id', roomId),
+    supabase.from('guesses').select('*').eq('room_id', roomId)
+  ]);
+
+  if (teamResult.error) throw teamResult.error;
+  if (playerResult.error) throw playerResult.error;
+  if (guessResult.error) throw guessResult.error;
+
+  const state = rooms.get(roomId);
+
+  state.teams = (teamResult.data || []).map(team => ({
+    id: team.id,
+    name: team.name,
+    score: Number(team.score) || 0
+  }));
+
+  state.players = (playerResult.data || []).map(player => {
+    const team = state.teams.find(t => t.id === player.team_id);
+
+    return {
+      id: player.id,
+      name: player.name,
+      team: team ? team.name : '',
+      team_id: player.team_id
+    };
+  });
+
+  const guesses = guessResult.data || [];
+
+  state.round = Math.max(
+    1,
+    ...guesses.map(guess => Number(guess.round) || 1)
+  );
+
+  state.guesses = guesses.map(guess => {
+    const player = state.players.find(p => p.id === guess.player_id);
+    const team = state.teams.find(t => t.id === guess.team_id);
+
+    state.usedPlayerRounds.add(
+      playerRoundKey(guess.player_id, Number(guess.round))
+    );
+
+    return {
+      id: guess.id,
+      playerId: guess.player_id,
+      name: player ? player.name : 'Joueur',
+      team: team ? team.name : '',
+      guess: guess.guess,
+      round: Number(guess.round)
+    };
+  });
+
+  console.log(`Données chargées pour ${roomId}.`);
+}
+
+io.on('connection', socket => {
+  const roomId = getRoomId(socket);
+
+  if (!roomId) {
+    socket.emit('notice', 'Salle inconnue.');
+    socket.disconnect(true);
+    return;
+  }
+
+  const state = rooms.get(roomId);
+
+  socket.join(roomId);
+  socket.data.role = 'player';
+  sendState(socket, state);
+
   socket.on('host:login', pin => {
-    if (!safePinEqual(pin)) {
-      socket.emit('host:auth', { ok: false, message: 'Code PIN incorrect.' });
+    if (!safePinEqual(pin, ROOM_PINS[roomId])) {
+      socket.emit('host:auth', {
+        ok: false,
+        message: 'Code PIN incorrect.'
+      });
       return;
     }
 
     socket.data.role = 'host';
-    socket.emit('host:auth', { ok: true, message: 'Connexion animateur réussie.' });
+
+    socket.emit('host:auth', {
+      ok: true,
+      message: 'Connexion animateur réussie.'
+    });
   });
 
   socket.on('host:logout', () => {
     socket.data.role = 'player';
-    socket.emit('host:auth', { ok: false, message: 'Déconnexion animateur.' });
+
+    socket.emit('host:auth', {
+      ok: false,
+      message: 'Déconnexion animateur.'
+    });
   });
 
   // CREER UNE EQUIPE
@@ -198,21 +264,32 @@ io.on('connection', socket => {
       name = String(name || '').trim().slice(0, 40);
       if (!name) return;
 
-      if (state.teams.some(t => t.name.toLowerCase() === name.toLowerCase())) {
+      if (state.teams.some(t =>
+        t.name.toLowerCase() === name.toLowerCase()
+      )) {
         socket.emit('notice', 'Cette équipe existe déjà.');
         return;
       }
 
       const { data, error } = await supabase
         .from('teams')
-        .insert({ name, score: 0 })
+        .insert({
+          name,
+          score: 0,
+          room_id: roomId
+        })
         .select()
         .single();
 
       if (error) throw error;
 
-      state.teams.push({ id: data.id, name: data.name, score: data.score });
-      pub();
+      state.teams.push({
+        id: data.id,
+        name: data.name,
+        score: data.score
+      });
+
+      publish(roomId);
     } catch (error) {
       console.error('ERREUR EQUIPE:', error);
       socket.emit('notice', 'Erreur lors de la création de l’équipe.');
@@ -236,38 +313,44 @@ io.on('connection', socket => {
         return;
       }
 
-      if (state.players.some(p => p.name.toLowerCase() === name.toLowerCase())) {
+      if (state.players.some(p =>
+        p.name.toLowerCase() === name.toLowerCase()
+      )) {
         socket.emit('notice', 'Ce prénom est déjà utilisé.');
         return;
       }
 
       const { data: player, error } = await supabase
         .from('players')
-        .insert({ name, team_id: team.id })
+        .insert({
+          name,
+          team_id: team.id,
+          room_id: roomId
+        })
         .select()
         .single();
 
       if (error) throw error;
 
-      const newPlayer = { id: player.id, name, team: team.name };
-      state.players.push(newPlayer);
-
-      socket.data.player = {
+      const newPlayer = {
         id: player.id,
         name,
         team: team.name,
         team_id: team.id
       };
 
+      state.players.push(newPlayer);
+      socket.data.player = newPlayer;
+
       socket.emit('notice', 'Bienvenue ' + name + ' !');
-      pub();
+      publish(roomId);
     } catch (error) {
       console.error('ERREUR JOUEUR:', error);
       socket.emit('notice', 'Erreur lors de l’inscription du joueur.');
     }
   });
 
-  // REPONSE JOUEUR : UNE SEULE PAR MANCHE
+  // REPONSE JOUEUR
   socket.on('player:guess', async guess => {
     try {
       const player = socket.data.player;
@@ -284,7 +367,7 @@ io.on('connection', socket => {
 
       const key = playerRoundKey(player.id, state.round);
 
-      if (usedPlayerRounds.has(key)) {
+      if (state.usedPlayerRounds.has(key)) {
         socket.emit('notice', 'Tu as déjà envoyé une réponse pour cette manche.');
         return;
       }
@@ -292,8 +375,7 @@ io.on('connection', socket => {
       guess = String(guess || '').trim().slice(0, 120);
       if (!guess) return;
 
-      // Réservation immédiate pour bloquer les doubles clics.
-      usedPlayerRounds.add(key);
+      state.usedPlayerRounds.add(key);
 
       const { data, error } = await supabase
         .from('guesses')
@@ -301,13 +383,14 @@ io.on('connection', socket => {
           player_id: player.id,
           team_id: player.team_id,
           guess,
-          round: state.round
+          round: state.round,
+          room_id: roomId
         })
         .select()
         .single();
 
       if (error) {
-        usedPlayerRounds.delete(key);
+        state.usedPlayerRounds.delete(key);
         throw error;
       }
 
@@ -321,7 +404,7 @@ io.on('connection', socket => {
       });
 
       socket.emit('notice', 'Réponse envoyée à l’animateur !');
-      pub();
+      publish(roomId);
     } catch (error) {
       console.error('ERREUR REPONSE:', error);
       socket.emit('notice', 'Erreur lors de l’enregistrement de la réponse.');
@@ -331,24 +414,28 @@ io.on('connection', socket => {
   // REPONSE OFFICIELLE
   socket.on('host:setAnswer', answer => {
     if (!requireHost(socket)) return;
+
     state.answer = String(answer || '').trim().slice(0, 120);
     state.revealed = false;
-    pub();
+
+    publish(roomId);
   });
 
   socket.on('host:reveal', () => {
     if (!requireHost(socket)) return;
+
     state.revealed = true;
-    pub();
+    publish(roomId);
   });
 
   socket.on('host:hide', () => {
     if (!requireHost(socket)) return;
+
     state.revealed = false;
-    pub();
+    publish(roomId);
   });
 
-  // ATTRIBUTION POINT
+  // ATTRIBUTION DES POINTS
   socket.on('host:score', async data => {
     if (!requireHost(socket)) return;
 
@@ -357,6 +444,7 @@ io.on('connection', socket => {
       const playerId = String(data?.playerId || '');
 
       const team = state.teams.find(t => t.name === teamName);
+
       const winningGuess = state.guesses.find(g =>
         g.playerId === playerId &&
         g.team === teamName &&
@@ -369,7 +457,8 @@ io.on('connection', socket => {
       }
 
       const guessKey = String(winningGuess.id);
-      if (scoredGuesses.has(guessKey)) {
+
+      if (state.scoredGuesses.has(guessKey)) {
         socket.emit('notice', 'Cette réponse a déjà été récompensée.');
         return;
       }
@@ -379,15 +468,17 @@ io.on('connection', socket => {
       const { error } = await supabase
         .from('teams')
         .update({ score: newScore })
-        .eq('id', team.id);
+        .eq('id', team.id)
+        .eq('room_id', roomId);
 
       if (error) throw error;
 
-      scoredGuesses.add(guessKey);
+      state.scoredGuesses.add(guessKey);
       team.score = newScore;
 
       for (const connectedSocket of io.sockets.sockets.values()) {
-        if (connectedSocket.data.player?.id === playerId) {
+        if (connectedSocket.data.player?.id === playerId &&
+            connectedSocket.data.roomId === roomId) {
           connectedSocket.emit('player:win', {
             name: winningGuess.name,
             points: newScore,
@@ -396,7 +487,7 @@ io.on('connection', socket => {
         }
       }
 
-      pub();
+      publish(roomId);
     } catch (error) {
       console.error('ERREUR SCORE:', error);
       socket.emit('notice', 'Erreur lors de la sauvegarde du score.');
@@ -406,14 +497,15 @@ io.on('connection', socket => {
   // CHRONOMETRE
   socket.on('host:startTimer', seconds => {
     if (!requireHost(socket)) return;
-    startTimer(seconds);
+    startTimer(roomId, seconds);
   });
 
   socket.on('host:stopTimer', () => {
     if (!requireHost(socket)) return;
-    stopTimer();
-    io.emit('timer:stopped');
-    pub();
+
+    stopTimer(roomId);
+    io.to(roomId).emit('timer:stopped');
+    publish(roomId);
   });
 
   // MODE DE JEU
@@ -424,59 +516,53 @@ io.on('connection', socket => {
     if (!allowed.includes(mode)) return;
 
     state.gameMode = mode;
-    pub();
+    publish(roomId);
   });
 
   // LUMIERES
   socket.on('host:lights', enabled => {
     if (!requireHost(socket)) return;
+
     state.lights = Boolean(enabled);
-    io.emit('lights:change', state.lights);
-    pub();
+    io.to(roomId).emit('lights:change', state.lights);
+    publish(roomId);
   });
 
   socket.on('host:party', () => {
     if (!requireHost(socket)) return;
-    io.emit('party:effect');
+    io.to(roomId).emit('party:effect');
   });
 
   // MANCHE SUIVANTE
   socket.on('host:next', () => {
     if (!requireHost(socket)) return;
 
-    stopTimer();
+    stopTimer(roomId);
+
     state.round++;
     state.answer = '';
     state.revealed = false;
     state.guesses = [];
-    io.emit('timer:stopped');
-    pub();
+
+    io.to(roomId).emit('timer:stopped');
+    publish(roomId);
   });
 
-  // NOUVELLE PARTIE
+  // NOUVELLE PARTIE : UNIQUEMENT CETTE SALLE
   socket.on('host:newGame', async () => {
     if (!requireHost(socket)) return;
 
     try {
-      stopTimer();
+      stopTimer(roomId);
 
-      const { error: guessError } = await supabase
-        .from('guesses')
-        .delete()
-        .neq('id', '00000000-0000-0000-0000-000000000000');
-      if (guessError) throw guessError;
+      for (const table of ['guesses', 'players', 'teams']) {
+        const { error } = await supabase
+          .from(table)
+          .delete()
+          .eq('room_id', roomId);
 
-      const { error: playerError } = await supabase
-        .from('players')
-        .delete()
-        .neq('id', '00000000-0000-0000-0000-000000000000');
-      if (playerError) throw playerError;
-
-      const { error: teamError } = await supabase
-        .from('teams')
-        .delete()
-        .neq('id', '00000000-0000-0000-0000-000000000000');
-      if (teamError) throw teamError;
+        if (error) throw error;
+      }
 
       state.teams = [];
       state.players = [];
@@ -487,19 +573,25 @@ io.on('connection', socket => {
       state.musicName = '';
       state.gameMode = 'blindtest';
       state.lights = true;
-      state.timer = { running: false, duration: 60, endsAt: null };
+      state.timer = {
+        running: false,
+        duration: 60,
+        endsAt: null
+      };
 
-      scoredGuesses.clear();
-      usedPlayerRounds.clear();
+      state.scoredGuesses.clear();
+      state.usedPlayerRounds.clear();
 
-      for (const s of io.sockets.sockets.values()) {
-        delete s.data.player;
+      for (const connectedSocket of io.sockets.sockets.values()) {
+        if (connectedSocket.data.roomId === roomId) {
+          delete connectedSocket.data.player;
+        }
       }
 
-      io.emit('timer:stopped');
-      pub();
-      io.emit('notice', 'Nouvelle partie prête !');
-      io.emit('party:effect');
+      io.to(roomId).emit('timer:stopped');
+      publish(roomId);
+      io.to(roomId).emit('notice', 'Nouvelle partie prête !');
+      io.to(roomId).emit('party:effect');
     } catch (error) {
       console.error('ERREUR NOUVELLE PARTIE:', error);
       socket.emit('notice', 'Erreur lors de la remise à zéro.');
@@ -509,23 +601,25 @@ io.on('connection', socket => {
   // NOM DE LA MUSIQUE
   socket.on('host:music', name => {
     if (!requireHost(socket)) return;
+
     state.musicName = String(name || '').slice(0, 100);
-    pub();
+    publish(roomId);
   });
 
-  socket.on('disconnect', () => {
-    // Le rôle animateur est lié à cette connexion uniquement.
-  });
+  socket.data.roomId = roomId;
 });
 
 async function start() {
   try {
-    await loadData();
+    await Promise.all(
+      [...rooms.keys()].map(roomId => loadRoom(roomId))
+    );
+
     const port = process.env.PORT || 3000;
 
     server.listen(port, '0.0.0.0', () => {
       console.log('AT PARTY en ligne sur le port ' + port);
-      console.log('Connexion Supabase OK');
+      console.log('Deux salles indépendantes chargées.');
     });
   } catch (error) {
     console.error('ERREUR SUPABASE AU DEMARRAGE:', error);
