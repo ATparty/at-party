@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="fr">
 <head>
@@ -132,7 +133,7 @@ audio{width:min(100%,440px);margin:12px auto}
 .confetti{position:absolute;top:-20px;width:9px;height:16px;animation:fall 3s linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(800deg);opacity:0}}
 
-/* LUMIERES DJ */
+/* LUMIERES DJ GENERALES */
 #lights{
   position:fixed;inset:0;z-index:0;overflow:hidden;
   pointer-events:none;opacity:.9;transition:opacity .8s ease;
@@ -219,120 +220,218 @@ audio{width:min(100%,440px);margin:12px auto}
   to{transform:translateX(8%) scale(1.2)}
 }
 
-/* COUCHE DES 8 EFFETS LUMINEUX */
+/* =========================================
+   AT PARTY - PACK LUMIERE DJ MAXIMUM
+   EFFETS INDEPENDANTS ET CUMULABLES
+========================================= */
+
 #fx-layer{
   position:fixed;inset:0;z-index:1;
   overflow:hidden;pointer-events:none;
+  isolation:isolate;
+}
+#fx-layer>div{
+  position:absolute;inset:0;
+  pointer-events:none;
 }
 
 /* 1 - PROJECTEURS MOBILES */
+.fx-projector-beams{
+  opacity:0;
+  background:
+    linear-gradient(110deg,transparent 0 42%,#ff20d8 46%,#ff20d866 48%,transparent 55%),
+    linear-gradient(75deg,transparent 0 42%,#28dfff 46%,#28dfff77 48%,transparent 55%),
+    linear-gradient(145deg,transparent 0 42%,#a56bff 46%,#a56bff77 48%,transparent 55%),
+    linear-gradient(90deg,transparent 0 42%,#ffe16b 46%,#ffe16b66 48%,transparent 55%);
+  background-size:75% 150%;
+  background-position:0 0,30% 0,60% 0,100% 0;
+  filter:blur(5px) brightness(1.7);
+  mix-blend-mode:screen;
+}
+body.fx-projectors .fx-projector-beams{
+  opacity:.9;
+  animation:projectorSweep 3s ease-in-out infinite alternate;
+}
+@keyframes projectorSweep{
+  0%{transform:translateX(-15%) rotate(-12deg) scale(1)}
+  50%{transform:translateX(5%) rotate(5deg) scale(1.15)}
+  100%{transform:translateX(15%) rotate(12deg) scale(1)}
+}
 body.fx-projectors #lights .beam{
-  opacity:1;filter:blur(2px) brightness(1.8);
-  animation-duration:2.2s;
+  opacity:1;filter:blur(2px) brightness(2);
+  animation-duration:2s;
 }
 body.fx-projectors #lights .beam:nth-child(even){
-  animation-duration:1.7s;
+  animation-duration:1.5s;
 }
 
-/* 2 - STROBOSCOPE */
-body.fx-strobe #fx-layer::before{
-  content:"";position:absolute;inset:0;background:#fff;
-  opacity:0;animation:fxStrobe .22s steps(2,end) infinite;
-}
-@keyframes fxStrobe{
-  0%,48%{opacity:0}
-  49%,52%{opacity:.65}
-  53%,100%{opacity:0}
-}
-
-/* 3 - LASERS MULTICOLORES */
-body.fx-lasers #fx-layer::before{
-  content:"";position:absolute;inset:-30%;
+/* 2 - LASERS MULTICOLORES */
+.fx-laser-grid{
+  opacity:0;
   background:
-    repeating-linear-gradient(165deg,transparent 0 7%,#ff174477 7.2% 7.5%,transparent 7.8% 15%),
+    repeating-linear-gradient(164deg,transparent 0 7%,#ff174477 7.2% 7.5%,transparent 7.8% 15%),
     repeating-linear-gradient(175deg,transparent 0 9%,#25eaff88 9.2% 9.5%,transparent 9.8% 18%),
-    repeating-linear-gradient(155deg,transparent 0 12%,#a56bff99 12.2% 12.5%,transparent 12.8% 22%);
-  filter:blur(1px);animation:laserMove 3s linear infinite alternate;
+    repeating-linear-gradient(153deg,transparent 0 12%,#a56bff99 12.2% 12.5%,transparent 12.8% 22%),
+    repeating-linear-gradient(12deg,transparent 0 17%,#42f5ae88 17.2% 17.5%,transparent 17.8% 27%);
+  background-size:100% 100%;
+  mix-blend-mode:screen;
+  filter:blur(1px) brightness(1.5);
 }
-@keyframes laserMove{
-  from{transform:translateX(-8%) rotate(-5deg)}
-  to{transform:translateX(8%) rotate(5deg)}
+body.fx-lasers .fx-laser-grid{
+  opacity:.85;
+  animation:laserDance 2.5s ease-in-out infinite alternate;
 }
-
-/* 4 - LED MULTICOLORES */
-body.fx-leds #fx-layer::before{
-  content:"";position:absolute;inset:0;
-  background:
-    radial-gradient(circle at 10% 20%,#ff00ccaa 0 3%,transparent 12%),
-    radial-gradient(circle at 90% 20%,#00eaffaa 0 4%,transparent 13%),
-    radial-gradient(circle at 50% 80%,#a56bffaa 0 5%,transparent 17%),
-    radial-gradient(circle at 20% 85%,#ffe16baa 0 4%,transparent 13%),
-    radial-gradient(circle at 80% 75%,#42f5aeaa 0 4%,transparent 13%);
-  filter:blur(14px);animation:ledPulse 1.8s ease-in-out infinite alternate;
-}
-@keyframes ledPulse{
-  from{opacity:.35;transform:scale(.9)}
-  to{opacity:1;transform:scale(1.1)}
+@keyframes laserDance{
+  0%{transform:translate(-5%,-2%) rotate(-4deg) scale(1)}
+  50%{transform:translate(3%,2%) rotate(2deg) scale(1.1)}
+  100%{transform:translate(6%,-2%) rotate(5deg) scale(1.2)}
 }
 
-/* 5 - SPOTS COLORES */
-body.fx-spots #fx-layer::before{
-  content:"";position:absolute;inset:0;
+/* 3 - MUR LED MULTICOLORE */
+.fx-led-wall{
+  opacity:0;
   background:
-    radial-gradient(ellipse at 15% 0%,#ff38cb99,transparent 25%),
-    radial-gradient(ellipse at 50% 0%,#28dfff99,transparent 25%),
-    radial-gradient(ellipse at 85% 0%,#ffe16b99,transparent 25%);
-  filter:blur(18px);animation:spotMove 4s ease-in-out infinite alternate;
+    radial-gradient(circle at 8% 15%,#ff38cb 0 2%,transparent 12%),
+    radial-gradient(circle at 25% 35%,#28dfff 0 3%,transparent 13%),
+    radial-gradient(circle at 45% 15%,#ffe16b 0 3%,transparent 12%),
+    radial-gradient(circle at 65% 35%,#42f5ae 0 3%,transparent 14%),
+    radial-gradient(circle at 85% 15%,#a56bff 0 3%,transparent 13%),
+    radial-gradient(circle at 15% 80%,#28dfff 0 3%,transparent 14%),
+    radial-gradient(circle at 50% 80%,#ff38cb 0 4%,transparent 16%),
+    radial-gradient(circle at 85% 80%,#ffe16b 0 3%,transparent 15%);
+  background-size:130% 130%;
+  mix-blend-mode:screen;
+  filter:blur(15px) brightness(1.5);
 }
-@keyframes spotMove{
-  from{transform:translateX(-8%) scale(1)}
-  to{transform:translateX(8%) scale(1.2)}
+body.fx-leds .fx-led-wall{
+  opacity:.9;
+  animation:ledWall 2.5s ease-in-out infinite alternate;
+}
+@keyframes ledWall{
+  from{transform:scale(.9);filter:blur(12px) hue-rotate(0deg) brightness(1)}
+  to{transform:scale(1.2);filter:blur(18px) hue-rotate(100deg) brightness(1.8)}
+}
+
+/* 4 - SPOTS DE CONCERT */
+.fx-spot-cones{
+  opacity:0;
+  background:
+    linear-gradient(160deg,transparent 20%,#ff38cb99 38%,transparent 55%),
+    linear-gradient(180deg,transparent 15%,#28dfff99 40%,transparent 65%),
+    linear-gradient(200deg,transparent 20%,#ffe16b88 40%,transparent 60%),
+    linear-gradient(145deg,transparent 30%,#42f5ae88 45%,transparent 65%);
+  background-size:55% 130%;
+  background-position:0 0,30% 0,65% 0,100% 0;
+  filter:blur(13px) brightness(1.5);
+  mix-blend-mode:screen;
+}
+body.fx-spots .fx-spot-cones{
+  opacity:.8;
+  animation:spotConcert 4s ease-in-out infinite alternate;
+}
+@keyframes spotConcert{
+  0%{transform:translateX(-8%) scale(.9)}
+  50%{transform:translateX(5%) scale(1.1)}
+  100%{transform:translateX(8%) scale(1.2)}
+}
+
+/* 5 - STROBOSCOPE */
+.fx-strobe-layer{
+  opacity:0;
+  background:#fff;
+}
+body.fx-strobe .fx-strobe-layer{
+  animation:strobeSafe .28s steps(2,end) infinite;
+}
+@keyframes strobeSafe{
+  0%,48%{opacity:0}
+  49%,51%{opacity:.28}
+  52%,100%{opacity:0}
 }
 
 /* 6 - FLASH PARTY */
-body.fx-flash #fx-layer::before{
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(135deg,#fff,#ff38cb,#28dfff,#fff);
-  opacity:0;animation:flashParty .7s steps(2,end) infinite;
+.fx-flash-layer{
+  opacity:0;
+  background:
+    radial-gradient(circle at 50% 50%,#fff 0%,#ffffffaa 12%,transparent 65%),
+    linear-gradient(135deg,#ff38cb55,#28dfff55,#a56bff55);
+  mix-blend-mode:screen;
 }
-@keyframes flashParty{
-  0%,65%{opacity:0}
-  66%,70%{opacity:.55}
-  71%,100%{opacity:0}
+body.fx-flash .fx-flash-layer{
+  animation:flashConcert .9s ease-in-out infinite;
+}
+@keyframes flashConcert{
+  0%,65%,100%{opacity:0}
+  70%{opacity:.55}
+  73%{opacity:.12}
+  78%{opacity:.4}
 }
 
 /* 7 - ARC-EN-CIEL */
-body.fx-rainbow #fx-layer::before{
-  content:"";position:absolute;inset:-40%;
-  background:conic-gradient(from 0deg,#ff0055,#ff9d00,#fff000,#35ff75,#00d9ff,#8b45ff,#ff38cb,#ff0055);
-  opacity:.24;filter:blur(75px);
-  animation:rainbowRotate 8s linear infinite;
+.fx-rainbow-layer{
+  opacity:0;
+  background:conic-gradient(
+    from 0deg at 50% 50%,
+    #ff0055aa,#ff9d00aa,#fff000aa,#35ff75aa,
+    #00d9ffaa,#8b45ffaa,#ff38cbaa,#ff0055aa
+  );
+  mix-blend-mode:screen;
+  filter:blur(65px) saturate(1.7);
 }
-@keyframes rainbowRotate{
-  to{transform:rotate(360deg)}
+body.fx-rainbow .fx-rainbow-layer{
+  opacity:.38;
+  animation:rainbowConcert 8s linear infinite;
+}
+@keyframes rainbowConcert{
+  from{transform:rotate(0deg) scale(1)}
+  to{transform:rotate(360deg) scale(1.4)}
 }
 
 /* 8 - MODE AUTOMATIQUE */
-body.fx-automatic #fx-layer::after{
-  content:"";position:absolute;inset:0;
+.fx-auto-layer{
+  opacity:0;
   background:
-    radial-gradient(circle at 20% 20%,#ff38cb88,transparent 35%),
-    radial-gradient(circle at 80% 30%,#28dfff88,transparent 35%),
-    radial-gradient(circle at 50% 90%,#ffe16b77,transparent 40%);
-  animation:autoParty 5s ease-in-out infinite alternate;
+    radial-gradient(ellipse at 15% 20%,#ff38cb99,transparent 35%),
+    radial-gradient(ellipse at 85% 20%,#28dfff99,transparent 35%),
+    radial-gradient(ellipse at 50% 90%,#ffe16b88,transparent 40%),
+    radial-gradient(ellipse at 50% 45%,#42f5ae55,transparent 55%);
+  background-size:180% 180%;
+  mix-blend-mode:screen;
 }
-@keyframes autoParty{
-  0%{filter:hue-rotate(0deg);transform:scale(1)}
-  50%{filter:hue-rotate(120deg);transform:scale(1.2)}
-  100%{filter:hue-rotate(260deg);transform:scale(1)}
+body.fx-automatic .fx-auto-layer{
+  opacity:.8;
+  animation:autoConcert 5s ease-in-out infinite alternate;
+}
+@keyframes autoConcert{
+  0%{background-position:0% 50%;filter:hue-rotate(0deg) brightness(.9);transform:scale(.9)}
+  50%{background-position:100% 50%;filter:hue-rotate(120deg) brightness(1.5);transform:scale(1.15)}
+  100%{background-position:0% 50%;filter:hue-rotate(260deg) brightness(1.1);transform:scale(1)}
+}
+
+/* FUMEE ET BROUILLARD ECLAIRES */
+body.fx-projectors #smoke,
+body.fx-lasers #smoke,
+body.fx-spots #smoke{
+  filter:brightness(1.35) saturate(1.35);
+}
+body.fx-projectors #fog,
+body.fx-lasers #fog,
+body.fx-spots #fog{
+  filter:brightness(1.3) saturate(1.25);
 }
 
 /* BOUTONS EFFETS ACTIFS */
 button.effect-active{
   color:#07111b!important;
   background:linear-gradient(110deg,#42f5ae,#28dfff,#ffe16b)!important;
-  border:1px solid #ffffff!important;
-  box-shadow:0 0 12px #28dfff,0 0 28px #ff38cb88!important;
+  border:1px solid #fff!important;
+  box-shadow:0 0 12px #28dfff,0 0 25px #ff38cb99,0 0 40px #a56bff66!important;
+  filter:brightness(1.2);
+  animation:buttonGlow 1.5s ease-in-out infinite alternate;
+}
+@keyframes buttonGlow{
+  from{transform:scale(1)}
+  to{transform:scale(1.025)}
 }
 
 /* SHOW DJ */
@@ -412,7 +511,17 @@ footer{padding:25px 10px 12px;color:#897e9e;font-size:12px}
 </div>
 
 <div id="fog" aria-hidden="true"></div>
-<div id="fx-layer" aria-hidden="true"></div>
+
+<div id="fx-layer" aria-hidden="true">
+  <div class="fx-projector-beams"></div>
+  <div class="fx-laser-grid"></div>
+  <div class="fx-led-wall"></div>
+  <div class="fx-spot-cones"></div>
+  <div class="fx-strobe-layer"></div>
+  <div class="fx-flash-layer"></div>
+  <div class="fx-rainbow-layer"></div>
+  <div class="fx-auto-layer"></div>
+</div>
 
 <div id="win-show" aria-live="polite">
   <div class="win-content">
@@ -530,11 +639,10 @@ footer{padding:25px 10px 12px;color:#897e9e;font-size:12px}
       <p class="muted">Le compte à rebours est synchronisé sur les écrans connectés.</p>
     </div>
 
-    <!-- CONSOLE DES EFFETS DJ -->
     <div class="card" id="lights-card">
       <div class="section-label">Effets de scène</div>
       <h2>💡 AMBIANCE DJ AT PARTY</h2>
-      <p class="muted">Chaque effet peut être activé ou désactivé séparément.</p>
+      <p class="muted">Mélange discothèque, concert et festival. Active plusieurs effets ensemble !</p>
 
       <h3>💡 Lumières générales</h3>
       <div class="action-grid">
@@ -994,7 +1102,6 @@ function applyLightEffects(effects){
     if(button){
       button.textContent=lightEffects[name].label+
         (enabled?' : ON':' : OFF');
-
       button.classList.toggle('effect-active',enabled);
     }
   });
