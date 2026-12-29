@@ -1,5 +1,4 @@
 
-
 <!doctype html>
 <html lang="fr">
 <head>
@@ -446,7 +445,9 @@ footer{padding:25px 10px 12px;color:#897e9e;font-size:12px}
 <script>
 'use strict';
 
-const socket=io();
+/* CONNEXION A LA SALLE */
+const roomId = new URLSearchParams(location.search).get('room') || 'salle1';
+const socket = io({ query: { room: roomId } });
 
 let st={
   teams:[],players:[],guesses:[],round:1,
@@ -932,8 +933,8 @@ function toggleScreenFullscreen(){
   }
 }
 
-/* QR CODE */
-const joinUrl=location.origin+'/?mode=player';
+/* QR CODE : LIEN JOUEUR DE LA BONNE SALLE */
+const joinUrl=location.origin+'/?mode=player&room='+encodeURIComponent(roomId);
 $('url').textContent='Lien joueur : '+joinUrl;
 
 try{
