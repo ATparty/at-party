@@ -132,13 +132,10 @@ audio{width:min(100%,440px);margin:12px auto}
 .confetti{position:absolute;top:-20px;width:9px;height:16px;animation:fall 3s linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(800deg);opacity:0}}
 
-/* ==============================
-   LUMIERES DJ - FAISCEAUX PUISSANTS
-============================== */
+/* LUMIERES DJ */
 #lights{
   position:fixed;inset:0;z-index:0;overflow:hidden;
-  pointer-events:none;opacity:.9;
-  transition:opacity .8s ease;
+  pointer-events:none;opacity:.9;transition:opacity .8s ease;
 }
 .beam{
   position:absolute;top:-35%;width:24%;height:155%;
@@ -171,25 +168,17 @@ audio{width:min(100%,440px);margin:12px auto}
 }
 .lights-off .beam,.lights-off .glow{opacity:0}
 
-/* ==============================
-   FUMEE - NUAGE EPAIS QUI MONTE
-============================== */
+/* FUMEE */
 #smoke{
   position:fixed;inset:0;z-index:1;overflow:hidden;
-  pointer-events:none;opacity:0;
-  transition:opacity 1.5s ease;
+  pointer-events:none;opacity:0;transition:opacity 1.5s ease;
 }
 #smoke.active{opacity:1}
 .smoke-cloud{
-  position:absolute;bottom:-28%;
-  width:70vw;height:60vw;
-  max-width:900px;max-height:700px;
-  border-radius:50%;
-  background:
-    radial-gradient(ellipse at 35% 45%,#ffffffcc 0%,#f0f0ff99 18%,
-    #d5d9e888 38%,#b9bfd866 55%,transparent 74%);
-  filter:blur(30px);
-  animation:smokeRoll 14s ease-in-out infinite alternate;
+  position:absolute;bottom:-28%;width:70vw;height:60vw;
+  max-width:900px;max-height:700px;border-radius:50%;
+  background:radial-gradient(ellipse at 35% 45%,#ffffffcc 0%,#f0f0ff99 18%,#d5d9e888 38%,#b9bfd866 55%,transparent 74%);
+  filter:blur(30px);animation:smokeRoll 14s ease-in-out infinite alternate;
   will-change:transform;
 }
 .smoke-a{left:-25%;animation-duration:13s}
@@ -202,14 +191,11 @@ audio{width:min(100%,440px);margin:12px auto}
   100%{transform:translate(15vw,-32vh) scale(1.4) rotate(-5deg)}
 }
 
-/* ==============================
-   BROUILLARD - NAPPE QUI RESTE AU SOL
-============================== */
+/* BROUILLARD AU SOL */
 #fog{
   position:fixed;left:-15%;right:-15%;bottom:-12%;
   height:48vh;z-index:1;pointer-events:none;
-  opacity:0;overflow:hidden;
-  transition:opacity 2s ease;
+  opacity:0;overflow:hidden;transition:opacity 2s ease;
 }
 #fog.active{opacity:1}
 #fog::before{
@@ -218,8 +204,7 @@ audio{width:min(100%,440px);margin:12px auto}
     radial-gradient(ellipse at 20% 75%,#e8f4ffdd 0%,#d9eaffaa 25%,transparent 65%),
     radial-gradient(ellipse at 75% 65%,#dceaffcc 0%,#b9d5f088 35%,transparent 70%),
     linear-gradient(to top,#e4efffbb,#c8dfff55 45%,transparent);
-  filter:blur(22px);
-  animation:fogDrift 18s ease-in-out infinite alternate;
+  filter:blur(22px);animation:fogDrift 18s ease-in-out infinite alternate;
 }
 #fog::after{
   content:"";position:absolute;left:-10%;right:-10%;bottom:0;height:65%;
@@ -227,18 +212,131 @@ audio{width:min(100%,440px);margin:12px auto}
     radial-gradient(ellipse at 15% 100%,#ffffffbb,transparent 65%),
     radial-gradient(ellipse at 55% 100%,#dceaffcc,transparent 65%),
     radial-gradient(ellipse at 90% 100%,#ffffffaa,transparent 60%);
-  filter:blur(32px);
-  animation:fogDrift 25s ease-in-out infinite alternate-reverse;
+  filter:blur(32px);animation:fogDrift 25s ease-in-out infinite alternate-reverse;
 }
 @keyframes fogDrift{
   from{transform:translateX(-8%) scale(1)}
   to{transform:translateX(8%) scale(1.2)}
 }
 
-/* SHOW DJ */
-body.show-mode .beam{
-  opacity:1;filter:blur(2px) brightness(1.9);
+/* COUCHE DES 8 EFFETS LUMINEUX */
+#fx-layer{
+  position:fixed;inset:0;z-index:1;
+  overflow:hidden;pointer-events:none;
 }
+
+/* 1 - PROJECTEURS MOBILES */
+body.fx-projectors #lights .beam{
+  opacity:1;filter:blur(2px) brightness(1.8);
+  animation-duration:2.2s;
+}
+body.fx-projectors #lights .beam:nth-child(even){
+  animation-duration:1.7s;
+}
+
+/* 2 - STROBOSCOPE */
+body.fx-strobe #fx-layer::before{
+  content:"";position:absolute;inset:0;background:#fff;
+  opacity:0;animation:fxStrobe .22s steps(2,end) infinite;
+}
+@keyframes fxStrobe{
+  0%,48%{opacity:0}
+  49%,52%{opacity:.65}
+  53%,100%{opacity:0}
+}
+
+/* 3 - LASERS MULTICOLORES */
+body.fx-lasers #fx-layer::before{
+  content:"";position:absolute;inset:-30%;
+  background:
+    repeating-linear-gradient(165deg,transparent 0 7%,#ff174477 7.2% 7.5%,transparent 7.8% 15%),
+    repeating-linear-gradient(175deg,transparent 0 9%,#25eaff88 9.2% 9.5%,transparent 9.8% 18%),
+    repeating-linear-gradient(155deg,transparent 0 12%,#a56bff99 12.2% 12.5%,transparent 12.8% 22%);
+  filter:blur(1px);animation:laserMove 3s linear infinite alternate;
+}
+@keyframes laserMove{
+  from{transform:translateX(-8%) rotate(-5deg)}
+  to{transform:translateX(8%) rotate(5deg)}
+}
+
+/* 4 - LED MULTICOLORES */
+body.fx-leds #fx-layer::before{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(circle at 10% 20%,#ff00ccaa 0 3%,transparent 12%),
+    radial-gradient(circle at 90% 20%,#00eaffaa 0 4%,transparent 13%),
+    radial-gradient(circle at 50% 80%,#a56bffaa 0 5%,transparent 17%),
+    radial-gradient(circle at 20% 85%,#ffe16baa 0 4%,transparent 13%),
+    radial-gradient(circle at 80% 75%,#42f5aeaa 0 4%,transparent 13%);
+  filter:blur(14px);animation:ledPulse 1.8s ease-in-out infinite alternate;
+}
+@keyframes ledPulse{
+  from{opacity:.35;transform:scale(.9)}
+  to{opacity:1;transform:scale(1.1)}
+}
+
+/* 5 - SPOTS COLORES */
+body.fx-spots #fx-layer::before{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse at 15% 0%,#ff38cb99,transparent 25%),
+    radial-gradient(ellipse at 50% 0%,#28dfff99,transparent 25%),
+    radial-gradient(ellipse at 85% 0%,#ffe16b99,transparent 25%);
+  filter:blur(18px);animation:spotMove 4s ease-in-out infinite alternate;
+}
+@keyframes spotMove{
+  from{transform:translateX(-8%) scale(1)}
+  to{transform:translateX(8%) scale(1.2)}
+}
+
+/* 6 - FLASH PARTY */
+body.fx-flash #fx-layer::before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(135deg,#fff,#ff38cb,#28dfff,#fff);
+  opacity:0;animation:flashParty .7s steps(2,end) infinite;
+}
+@keyframes flashParty{
+  0%,65%{opacity:0}
+  66%,70%{opacity:.55}
+  71%,100%{opacity:0}
+}
+
+/* 7 - ARC-EN-CIEL */
+body.fx-rainbow #fx-layer::before{
+  content:"";position:absolute;inset:-40%;
+  background:conic-gradient(from 0deg,#ff0055,#ff9d00,#fff000,#35ff75,#00d9ff,#8b45ff,#ff38cb,#ff0055);
+  opacity:.24;filter:blur(75px);
+  animation:rainbowRotate 8s linear infinite;
+}
+@keyframes rainbowRotate{
+  to{transform:rotate(360deg)}
+}
+
+/* 8 - MODE AUTOMATIQUE */
+body.fx-automatic #fx-layer::after{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(circle at 20% 20%,#ff38cb88,transparent 35%),
+    radial-gradient(circle at 80% 30%,#28dfff88,transparent 35%),
+    radial-gradient(circle at 50% 90%,#ffe16b77,transparent 40%);
+  animation:autoParty 5s ease-in-out infinite alternate;
+}
+@keyframes autoParty{
+  0%{filter:hue-rotate(0deg);transform:scale(1)}
+  50%{filter:hue-rotate(120deg);transform:scale(1.2)}
+  100%{filter:hue-rotate(260deg);transform:scale(1)}
+}
+
+/* BOUTONS EFFETS ACTIFS */
+button.effect-active{
+  color:#07111b!important;
+  background:linear-gradient(110deg,#42f5ae,#28dfff,#ffe16b)!important;
+  border:1px solid #ffffff!important;
+  box-shadow:0 0 12px #28dfff,0 0 28px #ff38cb88!important;
+}
+
+/* SHOW DJ */
+body.show-mode .beam{opacity:1;filter:blur(2px) brightness(1.9)}
 body.show-mode .glow{opacity:.7}
 body.show-mode .beam:nth-child(odd){animation-duration:1.5s}
 body.show-mode .beam:nth-child(even){animation-duration:2s}
@@ -297,14 +395,15 @@ body.screen-mode .card{margin:15px auto}
 }
 footer{padding:25px 10px 12px;color:#897e9e;font-size:12px}
 </style>
-</head><body>
+</head>
+
+<body>
 <div id="lights">
   <div class="beam"></div><div class="beam"></div><div class="beam"></div>
   <div class="beam"></div><div class="beam"></div>
   <div class="glow one"></div><div class="glow two"></div>
 </div>
 
-<!-- FUMEE EPAISSE -->
 <div id="smoke" aria-hidden="true">
   <div class="smoke-cloud smoke-a"></div>
   <div class="smoke-cloud smoke-b"></div>
@@ -312,8 +411,8 @@ footer{padding:25px 10px 12px;color:#897e9e;font-size:12px}
   <div class="smoke-cloud smoke-d"></div>
 </div>
 
-<!-- BROUILLARD AU SOL -->
 <div id="fog" aria-hidden="true"></div>
+<div id="fx-layer" aria-hidden="true"></div>
 
 <div id="win-show" aria-live="polite">
   <div class="win-content">
@@ -431,23 +530,50 @@ footer{padding:25px 10px 12px;color:#897e9e;font-size:12px}
       <p class="muted">Le compte à rebours est synchronisé sur les écrans connectés.</p>
     </div>
 
-    <!-- NOUVELLE CONSOLE DES EFFETS DJ -->
+    <!-- CONSOLE DES EFFETS DJ -->
     <div class="card" id="lights-card">
       <div class="section-label">Effets de scène</div>
       <h2>💡 AMBIANCE DJ AT PARTY</h2>
-      <p class="muted">Commande les effets lumineux de ta soirée.</p>
+      <p class="muted">Chaque effet peut être activé ou désactivé séparément.</p>
+
+      <h3>💡 Lumières générales</h3>
       <div class="action-grid">
-        <button onclick="toggleLights()">💡 Lumières ON / OFF</button>
-        <button onclick="toggleSmoke()">💨 Fumée ON / OFF</button>
-        <button onclick="toggleFog()">🌫️ Brouillard ON / OFF</button>
-        <button class="gold" onclick="toggleShow()">🔥 SHOW DJ ON / OFF</button>
+        <button id="main-lights-button" onclick="toggleLights()">💡 Lumières générales : ON</button>
+        <button id="smoke-button" onclick="toggleSmoke()">💨 Fumée : OFF</button>
+        <button id="fog-button" onclick="toggleFog()">🌫️ Brouillard : OFF</button>
+        <button id="show-button" class="gold" onclick="toggleShow()">🔥 SHOW DJ : OFF</button>
+      </div>
+
+      <hr>
+      <h3>🎛️ Les 8 effets lumineux indépendants</h3>
+      <div class="action-grid">
+        <button id="fx-projectors" onclick="toggleLightEffect('projectors')">🔦 Projecteurs mobiles : OFF</button>
+        <button id="fx-strobe" onclick="toggleLightEffect('strobe')">⚡ Stroboscope : OFF</button>
+        <button id="fx-lasers" onclick="toggleLightEffect('lasers')">🔴 Lasers multicolores : OFF</button>
+        <button id="fx-leds" onclick="toggleLightEffect('leds')">🌈 LED multicolores : OFF</button>
+        <button id="fx-spots" onclick="toggleLightEffect('spots')">💡 Spots colorés : OFF</button>
+        <button id="fx-flash" onclick="toggleLightEffect('flash')">✨ Flash Party : OFF</button>
+        <button id="fx-rainbow" onclick="toggleLightEffect('rainbow')">🌈 Arc-en-ciel : OFF</button>
+        <button id="fx-automatic" onclick="toggleLightEffect('automatic')">🤖 Mode automatique : OFF</button>
+      </div>
+
+      <hr>
+      <h3>🎉 Autres commandes</h3>
+      <div class="action-grid">
         <button onclick="partyEffect()">✨ Effet de fête</button>
         <button class="secondary" onclick="playSound()">🔊 Tester le son</button>
       </div>
+
       <p class="muted">
         💨 Fumée : gros nuages qui montent.<br>
         🌫️ Brouillard : nappe qui se déplace au sol.<br>
-        🔥 SHOW DJ : active l'ambiance complète.
+        🔦 Projecteurs : faisceaux mobiles.<br>
+        ⚡ Stroboscope : flashs rapides.<br>
+        🔴 Lasers : rayons multicolores.<br>
+        🌈 LED : halos lumineux colorés.<br>
+        💡 Spots : faisceaux de couleur.<br>
+        ✨ Flash Party : éclairs lumineux.<br>
+        🤖 Automatique : animation multicolore.
       </p>
     </div>
 
@@ -567,7 +693,8 @@ footer{padding:25px 10px 12px;color:#897e9e;font-size:12px}
 </main>
 
 <script src="/socket.io/socket.io.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script><script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
 'use strict';
 
 /* CONNEXION A LA SALLE */
@@ -578,6 +705,16 @@ let st={
   teams:[],players:[],guesses:[],round:1,
   revealed:false,answer:'',lights:true,
   smoke:false,fog:false,show:false,
+  effects:{
+    projectors:false,
+    strobe:false,
+    lasers:false,
+    leds:false,
+    spots:false,
+    flash:false,
+    rainbow:false,
+    automatic:false
+  },
   gameMode:'blindtest',musicName:'',
   timer:{running:false,duration:60,endsAt:null}
 };
@@ -786,7 +923,7 @@ function changeMode(){
   if(hostAuthenticated) socket.emit('host:setMode',$('gameMode').value);
 }
 
-/* LUMIERES */
+/* LUMIERES GENERALES */
 function toggleLights(){
   if(!hostAuthenticated) return notice('Connecte-toi comme animateur.');
   socket.emit('host:lights',!Boolean(st.lights));
@@ -795,6 +932,72 @@ function toggleLights(){
 function applyLights(enabled){
   lightsEnabled=Boolean(enabled);
   $('lights').classList.toggle('lights-off',!lightsEnabled);
+
+  const button=$('main-lights-button');
+  if(button){
+    button.textContent=lightsEnabled
+      ?'💡 Lumières générales : ON'
+      :'💡 Lumières générales : OFF';
+    button.classList.toggle('effect-active',lightsEnabled);
+  }
+}
+
+/* HUIT EFFETS LUMINEUX INDEPENDANTS */
+const lightEffects={
+  projectors:{label:'🔦 Projecteurs mobiles'},
+  strobe:{label:'⚡ Stroboscope'},
+  lasers:{label:'🔴 Lasers multicolores'},
+  leds:{label:'🌈 LED multicolores'},
+  spots:{label:'💡 Spots colorés'},
+  flash:{label:'✨ Flash Party'},
+  rainbow:{label:'🌈 Arc-en-ciel'},
+  automatic:{label:'🤖 Mode automatique'}
+};
+
+function toggleLightEffect(name){
+  if(!hostAuthenticated){
+    return notice('Connecte-toi comme animateur.');
+  }
+
+  if(!Object.prototype.hasOwnProperty.call(lightEffects,name)){
+    return;
+  }
+
+  const enabled=!Boolean(st.effects?.[name]);
+
+  socket.emit('host:lightEffect',{
+    name:name,
+    enabled:enabled
+  });
+}
+
+function applyLightEffects(effects){
+  const safeEffects=effects||{};
+
+  st.effects={
+    projectors:Boolean(safeEffects.projectors),
+    strobe:Boolean(safeEffects.strobe),
+    lasers:Boolean(safeEffects.lasers),
+    leds:Boolean(safeEffects.leds),
+    spots:Boolean(safeEffects.spots),
+    flash:Boolean(safeEffects.flash),
+    rainbow:Boolean(safeEffects.rainbow),
+    automatic:Boolean(safeEffects.automatic)
+  };
+
+  Object.keys(lightEffects).forEach(name=>{
+    const enabled=st.effects[name];
+    const button=$('fx-'+name);
+
+    document.body.classList.toggle('fx-'+name,enabled);
+
+    if(button){
+      button.textContent=lightEffects[name].label+
+        (enabled?' : ON':' : OFF');
+
+      button.classList.toggle('effect-active',enabled);
+    }
+  });
 }
 
 /* FUMEE */
@@ -806,6 +1009,12 @@ function toggleSmoke(){
 function applySmoke(enabled){
   st.smoke=Boolean(enabled);
   $('smoke').classList.toggle('active',st.smoke||Boolean(st.show));
+
+  const button=$('smoke-button');
+  if(button){
+    button.textContent=st.smoke?'💨 Fumée : ON':'💨 Fumée : OFF';
+    button.classList.toggle('effect-active',st.smoke);
+  }
 }
 
 /* BROUILLARD */
@@ -817,6 +1026,12 @@ function toggleFog(){
 function applyFog(enabled){
   st.fog=Boolean(enabled);
   $('fog').classList.toggle('active',st.fog||Boolean(st.show));
+
+  const button=$('fog-button');
+  if(button){
+    button.textContent=st.fog?'🌫️ Brouillard : ON':'🌫️ Brouillard : OFF';
+    button.classList.toggle('effect-active',st.fog);
+  }
 }
 
 /* SHOW DJ */
@@ -828,9 +1043,17 @@ function toggleShow(){
 function applyShow(enabled){
   st.show=Boolean(enabled);
   document.body.classList.toggle('show-mode',st.show);
+
   applyLights(Boolean(st.lights)||st.show);
-  $('smoke').classList.toggle('active',Boolean(st.smoke)||st.show);
-  $('fog').classList.toggle('active',Boolean(st.fog)||st.show);
+  applySmoke(st.smoke);
+  applyFog(st.fog);
+  applyLightEffects(st.effects);
+
+  const button=$('show-button');
+  if(button){
+    button.textContent=st.show?'🔥 SHOW DJ : ON':'🔥 SHOW DJ : OFF';
+    button.classList.toggle('effect-active',st.show);
+  }
 }
 
 /* SONS */
@@ -901,7 +1124,9 @@ function launchVictory(data){
   playSound();
   winTimer=setTimeout(()=>$('win-show').classList.remove('active'),7000);
   if(navigator.vibrate) navigator.vibrate([100,60,100]);
-}/* CHRONOMETRE */
+}
+
+/* CHRONOMETRE */
 function startTimer(){
   if(!hostAuthenticated) return notice('Connecte-toi comme animateur.');
   const requested=Number($('duration').value);
@@ -1194,10 +1419,11 @@ socket.on('state',data=>{
   $('gameMode').value=st.gameMode||'blindtest';
   $('modeDescription').textContent=descriptions[st.gameMode]||descriptions.blindtest;
 
-  /* APPLICATION DES EFFETS SUR CHAQUE ECRAN CONNECTE */
+  /* SYNCHRONISATION DES EFFETS SUR TOUS LES ECRANS */
   applyLights(st.lights!==false||Boolean(st.show));
   applySmoke(st.smoke);
   applyFog(st.fog);
+  applyLightEffects(st.effects);
   applyShow(st.show);
 
   updateTimer();
