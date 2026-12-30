@@ -1,5 +1,3 @@
-
-
 <!doctype html>
 <html lang="fr">
 <head>
@@ -8,1252 +6,260 @@
 <meta name="theme-color" content="#090714">
 <meta name="description" content="AT PARTY - Blind Test, quiz et jeux musicaux en équipe.">
 <title>AT PARTY – Blind Test & Jeux</title>
-
 <style>
 :root{
   --bg:#090714;--panel:#171129;--panel2:#241a3c;
   --pink:#ff38cb;--blue:#28dfff;--purple:#a56bff;
   --gold:#ffe16b;--green:#42f5ae;--red:#ff5555;
-  --text:#fff;--muted:#bcb3d3;--border:#49356d;
-  --radius:20px;
+  --text:#fff;--muted:#bcb3d3;--border:#49356d;--radius:20px;
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;min-height:100vh;padding:18px;color:var(--text);
-  background:radial-gradient(ellipse at 10% 0%,#50116a55,transparent 40%),
-  radial-gradient(ellipse at 100% 80%,#064e8c44,transparent 40%),var(--bg);
-  font-family:Inter,Arial,sans-serif;text-align:center;overflow-x:hidden;
-}
-button,input,select{font:inherit}
-button{cursor:pointer}
-button:focus-visible,input:focus-visible,select:focus-visible{
-  outline:2px solid var(--blue);outline-offset:3px;
-}
-main{position:relative;z-index:2;width:100%;max-width:1100px;margin:auto}
-.hidden{display:none!important}
-.muted{color:var(--muted)}
-.logo{
-  display:block;width:min(78%,340px);max-height:190px;
-  object-fit:contain;margin:8px auto 16px;
-  filter:drop-shadow(0 0 18px #d52cff77);
-  animation:logoGlow 3s ease-in-out infinite alternate;
-}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;padding:18px;color:var(--text);background:radial-gradient(ellipse at 10% 0%,#50116a55,transparent 40%),radial-gradient(ellipse at 100% 80%,#064e8c44,transparent 40%),var(--bg);font-family:Inter,Arial,sans-serif;text-align:center;overflow-x:hidden}
+button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+main{position:relative;z-index:2;width:100%;max-width:1100px;margin:auto}.hidden{display:none!important}.muted{color:var(--muted)}
+.logo{display:block;width:min(78%,340px);max-height:190px;object-fit:contain;margin:8px auto 16px;filter:drop-shadow(0 0 18px #d52cff77);animation:logoGlow 3s ease-in-out infinite alternate}
 @keyframes logoGlow{to{filter:drop-shadow(0 0 28px #28dfff99)}}
-h1{font-size:clamp(23px,5vw,38px);margin:8px 0;letter-spacing:2px;text-shadow:0 0 18px #ff38cb99}
-h2{font-size:clamp(20px,4vw,27px);margin:8px 0 18px}
-h3{font-size:17px;color:#f4caff;margin:8px 0 14px}
-p{line-height:1.55}
-.header-subtitle{color:var(--muted);margin:5px 0 22px}
-.top-line{width:90px;height:4px;border-radius:20px;margin:16px auto;background:linear-gradient(90deg,var(--pink),var(--blue));box-shadow:0 0 15px var(--pink)}
-.card{
-  position:relative;padding:clamp(16px,3vw,26px);margin:17px 0;
-  border:1px solid #7952a566;border-radius:var(--radius);
-  background:linear-gradient(145deg,#1d1734f2,#100d20f5);
-  box-shadow:0 12px 40px #0005,0 0 22px #9c3dff12;
-  backdrop-filter:blur(12px);scroll-margin-top:15px;
-}
-.card-heading{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:15px}
-.section-label{color:var(--blue);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
-hr{border:0;border-top:1px solid #59447777;margin:24px 0}
-input,select{
-  width:min(100%,420px);padding:14px 15px;margin:5px;color:white;
-  background:#0e0b1c;border:1px solid #654d8b;border-radius:12px;
-}
-input::placeholder{color:#9488a9}
-input[type=file]{font-size:13px}
-button{
-  min-height:43px;padding:12px 17px;margin:5px;color:white;font-weight:800;
-  border:1px solid #ffffff20;border-radius:12px;
-  background:linear-gradient(110deg,#ed35bb,#8950ed 55%,#198fce);
-  box-shadow:0 5px 18px #a32dca33;
-  transition:transform .18s,filter .18s,box-shadow .18s;
-}
-button:hover{transform:translateY(-2px);filter:brightness(1.13);box-shadow:0 7px 22px #a32dca66}
-button:active{transform:scale(.97)}
-button:disabled{opacity:.45;cursor:not-allowed;transform:none}
-button.secondary{background:#29213f;border:1px solid #705994;box-shadow:none}
-button.danger{background:linear-gradient(110deg,#a72c52,#6e245d)}
-button.success{background:linear-gradient(110deg,#087d70,#1b9c9b)}
-button.gold{color:#261900;background:linear-gradient(110deg,#ffe17b,#ffad35)}
-button.small{min-height:34px;padding:7px 10px;margin:3px;font-size:12px}
-.action-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;max-width:720px;margin:15px auto}
-.action-grid button{width:100%;margin:0}
-.entry-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:20px auto}
-.entry-actions button{min-width:min(100%,210px);min-height:58px;font-size:17px}
-#notice{min-height:25px;margin:15px auto;color:var(--gold);font-weight:800}
-.status{min-height:22px;color:var(--gold);font-weight:700}
-.pill{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;margin:4px;border-radius:30px;color:#e7d9ff;background:#31234d;border:1px solid #7656a2;font-size:12px;font-weight:800}
-.pill.online{color:#8dffce;border-color:#2c9b77}
-.pill.live{color:#ffb1e8;border-color:#bd4a9c}
-#qr{display:inline-block;padding:12px;border-radius:15px;background:white;min-width:174px;min-height:174px}
-#qr img{display:block;margin:auto}
-#url{max-width:600px;margin:12px auto;overflow-wrap:anywhere;color:var(--blue);font-size:13px}
-#timer,#playerTimer{
-  font-size:clamp(52px,12vw,88px);line-height:1.1;font-weight:1000;
-  letter-spacing:3px;color:var(--gold);text-shadow:0 0 25px #ff38cb88;
-  font-variant-numeric:tabular-nums;margin:12px 0;
-}
-.timer-danger{color:#ff5555!important;animation:timerPulse .45s infinite alternate}
-@keyframes timerPulse{to{transform:scale(1.06);text-shadow:0 0 32px red}}
-.timer-track{width:min(100%,480px);height:8px;overflow:hidden;margin:12px auto;background:#39304d;border-radius:20px}
-#timerbar{width:100%;height:100%;background:linear-gradient(90deg,var(--blue),var(--pink));transition:width .25s linear}
-#podium,#player-podium{display:flex;align-items:end;justify-content:center;gap:10px;flex-wrap:wrap;margin:15px auto}
-.podium-place{min-width:115px;padding:14px 10px;border:1px solid #8764b3;border-radius:15px 15px 8px 8px;background:linear-gradient(155deg,#49316c,#211932);box-shadow:0 5px 20px #0004;overflow-wrap:anywhere}
-.podium-place.first{min-height:130px;border-color:var(--gold);box-shadow:0 0 22px #ffdb4a22}
-.podium-place.second{min-height:105px}
-.podium-place.third{min-height:85px}
-.medal{font-size:29px}
-.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:15px}
-.team{min-width:0;padding:17px;text-align:left;background:linear-gradient(145deg,#2b2145,#171328);border:1px solid #76569d;border-radius:16px}
-.team-name{color:#fff;font-size:18px;font-weight:900;overflow-wrap:anywhere}
-.team-score{color:var(--gold);font-size:24px;font-weight:900;margin:7px 0}
-.player-chip{display:inline-block;padding:6px 9px;margin:3px;color:#e5d8ff;background:#44335e;border-radius:8px;font-size:12px}
-.answer-row{padding:10px;margin:8px 0;background:#100d20;border:1px solid #49345f;border-radius:10px;overflow-wrap:anywhere}
-.answer-name{font-weight:800;color:#f3c4ff}
-.answer-text{color:#ddd3ed;margin:5px 0}
-.ranking-row{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:560px;margin:7px auto;padding:12px 15px;border:1px solid #594477;border-radius:12px;background:#201832;text-align:left}
-.ranking-row strong{color:var(--gold)}
-#secret{min-height:30px;padding:12px;color:var(--gold);font-weight:900;overflow-wrap:anywhere}
-audio{width:min(100%,440px);margin:12px auto}
-#musicstatus{font-size:13px}
-.pin-panel{max-width:520px;margin:25px auto;padding:25px;border:1px solid #9a5bdc;border-radius:18px;background:linear-gradient(145deg,#28183f,#120d22);box-shadow:0 0 25px #b33dff22}
-.pin-panel input{text-align:center;letter-spacing:5px;font-size:22px}
-#hostLoginStatus{min-height:24px;color:var(--gold);font-weight:800}
-.host-lock{display:inline-block;font-size:45px;margin-bottom:8px}
-
+h1{font-size:clamp(23px,5vw,38px);margin:8px 0;letter-spacing:2px;text-shadow:0 0 18px #ff38cb99}h2{font-size:clamp(20px,4vw,27px);margin:8px 0 18px}h3{font-size:17px;color:#f4caff;margin:8px 0 14px}p{line-height:1.55}
+.header-subtitle{color:var(--muted);margin:5px 0 22px}.top-line{width:90px;height:4px;border-radius:20px;margin:16px auto;background:linear-gradient(90deg,var(--pink),var(--blue));box-shadow:0 0 15px var(--pink)}
+.card{position:relative;padding:clamp(16px,3vw,26px);margin:17px 0;border:1px solid #7952a566;border-radius:var(--radius);background:linear-gradient(145deg,#1d1734f2,#100d20f5);box-shadow:0 12px 40px #0005,0 0 22px #9c3dff12;backdrop-filter:blur(12px);scroll-margin-top:15px}
+.card-heading{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:15px}.section-label{color:var(--blue);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+hr{border:0;border-top:1px solid #59447777;margin:24px 0}input,select{width:min(100%,420px);padding:14px 15px;margin:5px;color:white;background:#0e0b1c;border:1px solid #654d8b;border-radius:12px}input::placeholder{color:#9488a9}input[type=file]{font-size:13px}input[type=range]{padding:0;accent-color:#e34bd4;cursor:pointer}
+button{min-height:43px;padding:12px 17px;margin:5px;color:white;font-weight:800;border:1px solid #ffffff20;border-radius:12px;background:linear-gradient(110deg,#ed35bb,#8950ed 55%,#198fce);box-shadow:0 5px 18px #a32dca33;transition:transform .18s,filter .18s,box-shadow .18s}
+button:hover{transform:translateY(-2px);filter:brightness(1.13);box-shadow:0 7px 22px #a32dca66}button:active{transform:scale(.97)}button:disabled{opacity:.45;cursor:not-allowed;transform:none}button.secondary{background:#29213f;border:1px solid #705994;box-shadow:none}button.danger{background:linear-gradient(110deg,#a72c52,#6e245d)}button.success{background:linear-gradient(110deg,#087d70,#1b9c9b)}button.gold{color:#261900;background:linear-gradient(110deg,#ffe17b,#ffad35)}button.small{min-height:34px;padding:7px 10px;margin:3px;font-size:12px}
+.action-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;max-width:720px;margin:15px auto}.action-grid button{width:100%;margin:0}.entry-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:20px auto}.entry-actions button{min-width:min(100%,210px);min-height:58px;font-size:17px}
+#notice{min-height:25px;margin:15px auto;color:var(--gold);font-weight:800}.status{min-height:22px;color:var(--gold);font-weight:700}.pill{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;margin:4px;border-radius:30px;color:#e7d9ff;background:#31234d;border:1px solid #7656a2;font-size:12px;font-weight:800}.pill.online{color:#8dffce;border-color:#2c9b77}.pill.live{color:#ffb1e8;border-color:#bd4a9c}
+#qr{display:inline-block;padding:12px;border-radius:15px;background:white;min-width:174px;min-height:174px}#qr img{display:block;margin:auto}#url{max-width:600px;margin:12px auto;overflow-wrap:anywhere;color:var(--blue);font-size:13px}
+#timer,#playerTimer{font-size:clamp(52px,12vw,88px);line-height:1.1;font-weight:1000;letter-spacing:3px;color:var(--gold);text-shadow:0 0 25px #ff38cb88;font-variant-numeric:tabular-nums;margin:12px 0}.timer-danger{color:#ff5555!important;animation:timerPulse .45s infinite alternate}@keyframes timerPulse{to{transform:scale(1.06);text-shadow:0 0 32px red}}
+.timer-track{width:min(100%,480px);height:8px;overflow:hidden;margin:12px auto;background:#39304d;border-radius:20px}#timerbar{width:100%;height:100%;background:linear-gradient(90deg,var(--blue),var(--pink));transition:width .25s linear}
+#podium,#player-podium{display:flex;align-items:end;justify-content:center;gap:10px;flex-wrap:wrap;margin:15px auto}.podium-place{min-width:115px;padding:14px 10px;border:1px solid #8764b3;border-radius:15px 15px 8px 8px;background:linear-gradient(155deg,#49316c,#211932);box-shadow:0 5px 20px #0004;overflow-wrap:anywhere}.podium-place.first{min-height:130px;border-color:var(--gold);box-shadow:0 0 22px #ffdb4a22}.podium-place.second{min-height:105px}.podium-place.third{min-height:85px}.medal{font-size:29px}
+.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:15px}.team{min-width:0;padding:17px;text-align:left;background:linear-gradient(145deg,#2b2145,#171328);border:1px solid #76569d;border-radius:16px}.team-name{color:#fff;font-size:18px;font-weight:900;overflow-wrap:anywhere}.team-score{color:var(--gold);font-size:24px;font-weight:900;margin:7px 0}.player-chip{display:inline-block;padding:6px 9px;margin:3px;color:#e5d8ff;background:#44335e;border-radius:8px;font-size:12px}
+.answer-row{padding:10px;margin:8px 0;background:#100d20;border:1px solid #49345f;border-radius:10px;overflow-wrap:anywhere}.answer-name{font-weight:800;color:#f3c4ff}.answer-text{color:#ddd3ed;margin:5px 0}.ranking-row{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:560px;margin:7px auto;padding:12px 15px;border:1px solid #594477;border-radius:12px;background:#201832;text-align:left}.ranking-row strong{color:var(--gold)}
+#secret{min-height:30px;padding:12px;color:var(--gold);font-weight:900;overflow-wrap:anywhere}audio{width:min(100%,440px);margin:12px auto}#musicstatus{font-size:13px}.pin-panel{max-width:520px;margin:25px auto;padding:25px;border:1px solid #9a5bdc;border-radius:18px;background:linear-gradient(145deg,#28183f,#120d22);box-shadow:0 0 25px #b33dff22}.pin-panel input{text-align:center;letter-spacing:5px;font-size:22px}#hostLoginStatus{min-height:24px;color:var(--gold);font-weight:800}.host-lock{display:inline-block;font-size:45px;margin-bottom:8px}
 /* VICTOIRE */
-#win-show{display:none;position:fixed;inset:0;z-index:10000;align-items:center;justify-content:center;overflow:hidden;background:#0b0615f2;pointer-events:none}
-#win-show.active{display:flex}
-.win-content{position:relative;z-index:2;padding:25px;animation:winPop .55s cubic-bezier(.2,1.5,.4,1)}
-.win-title{font-size:clamp(50px,12vw,95px);font-weight:1000;color:white;text-shadow:0 0 25px var(--pink),0 0 55px var(--purple)}
-#win-name{font-size:clamp(23px,5vw,38px);font-weight:900}
-@keyframes winPop{from{transform:scale(.2) rotate(-8deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
-.confetti{position:absolute;top:-20px;width:9px;height:16px;animation:fall 3s linear forwards}
-@keyframes fall{to{transform:translateY(110vh) rotate(800deg);opacity:0}}
-
-/* LUMIERES DJ – VERSION AMELIOREE */
-#lights{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;opacity:.82;isolation:isolate}
-.beam{position:absolute;top:-34%;width:20%;height:155%;transform-origin:50% 0;clip-path:polygon(47% 0,53% 0,100% 100%,0 100%);mix-blend-mode:screen;filter:blur(3px);opacity:.72;animation:beamSweep 6.5s ease-in-out infinite alternate}
-.beam::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 35%,#ffffff30 50%,transparent 65%);}
-.beam:nth-child(1){left:-2%;background:linear-gradient(180deg,#ff36c9aa 0%,#ff36c955 35%,transparent 100%);animation-delay:-1s}
-.beam:nth-child(2){left:18%;background:linear-gradient(180deg,#25e7ffaa 0%,#25e7ff44 38%,transparent 100%);animation-delay:-3.2s}
-.beam:nth-child(3){left:39%;background:linear-gradient(180deg,#a56bffbb 0%,#a56bff44 40%,transparent 100%);animation-delay:-4.7s}
-.beam:nth-child(4){left:60%;background:linear-gradient(180deg,#ff477eaa 0%,#ff477e44 40%,transparent 100%);animation-delay:-2.1s}
-.beam:nth-child(5){left:81%;background:linear-gradient(180deg,#28ffc7aa 0%,#28ffc744 40%,transparent 100%);animation-delay:-5.5s}
+#win-show{display:none;position:fixed;inset:0;z-index:10000;align-items:center;justify-content:center;overflow:hidden;background:#0b0615f2;pointer-events:none}#win-show.active{display:flex}.win-content{position:relative;z-index:2;padding:25px;animation:winPop .55s cubic-bezier(.2,1.5,.4,1)}.win-title{font-size:clamp(50px,12vw,95px);font-weight:1000;color:white;text-shadow:0 0 25px var(--pink),0 0 55px var(--purple)}#win-name{font-size:clamp(23px,5vw,38px);font-weight:900}@keyframes winPop{from{transform:scale(.2) rotate(-8deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}.confetti{position:absolute;top:-20px;width:9px;height:16px;animation:fall 3s linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(800deg);opacity:0}}
+/* LUMIERES DJ REGLABLES */
+#lights{--light-intensity:.85;--beam-speed:6.5s;--light-color:#ff38cb;position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;opacity:1;isolation:isolate}
+.beam{position:absolute;top:-34%;width:20%;height:155%;transform-origin:50% 0;clip-path:polygon(47% 0,53% 0,100% 100%,0 100%);mix-blend-mode:screen;filter:blur(3px);opacity:var(--light-intensity);animation:beamSweep var(--beam-speed) ease-in-out infinite alternate}
+.beam::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 35%,#ffffff30 50%,transparent 65%)}
+.beam:nth-child(1){left:-2%;background:linear-gradient(180deg,var(--light-color) 0%,transparent 100%);animation-delay:-1s}.beam:nth-child(2){left:18%;background:linear-gradient(180deg,var(--light-color) 0%,transparent 100%);animation-delay:-3.2s}.beam:nth-child(3){left:39%;background:linear-gradient(180deg,var(--light-color) 0%,transparent 100%);animation-delay:-4.7s}.beam:nth-child(4){left:60%;background:linear-gradient(180deg,var(--light-color) 0%,transparent 100%);animation-delay:-2.1s}.beam:nth-child(5){left:81%;background:linear-gradient(180deg,var(--light-color) 0%,transparent 100%);animation-delay:-5.5s}
 @keyframes beamSweep{0%{transform:rotate(-25deg) scaleX(.72)}50%{transform:rotate(0deg) scaleX(1.05)}100%{transform:rotate(25deg) scaleX(.78)}}
-.glow{position:absolute;width:38vw;height:38vw;max-width:620px;max-height:620px;border-radius:50%;filter:blur(90px);opacity:.25;animation:glowDrift 12s ease-in-out infinite alternate}
-.glow.one{background:#ff00cc;left:-13%;top:3%}
-.glow.two{background:#064dff;right:-13%;bottom:-8%;animation-delay:-5s}
-@keyframes glowDrift{to{transform:translate(8vw,5vh) scale(1.22)}}
-.lights-off .beam,.lights-off .glow{display:none}
-/* FUMEE : nuages denses, visibles et mouvants en bas de scene */
-#smoke{position:fixed;left:-15%;right:-15%;bottom:-24%;height:68vh;z-index:2;pointer-events:none;overflow:hidden;opacity:0;transition:opacity 1s ease;}
-#smoke.active{opacity:1}
-.smoke-cloud{position:absolute;bottom:-24%;width:58vw;height:45vw;max-height:560px;border-radius:50%;background:radial-gradient(ellipse at 48% 48%,#e9e5f477 0%,#c9c4dd55 28%,#a9a0c52b 52%,transparent 73%);filter:blur(28px);animation:smokeRoll 15s ease-in-out infinite alternate;will-change:transform}
-.smoke-cloud:nth-child(1){left:-7%;animation-delay:-4s}
-.smoke-cloud:nth-child(2){left:25%;bottom:-32%;width:64vw;animation-duration:19s;animation-delay:-9s}
-.smoke-cloud:nth-child(3){right:-10%;animation-duration:16s;animation-delay:-6s}
-@keyframes smokeRoll{0%{transform:translate3d(-5vw,2vh,0) scale(.78)}50%{transform:translate3d(4vw,-9vh,0) scale(1.08)}100%{transform:translate3d(12vw,-17vh,0) scale(1.32)}}
-/* BROUILLARD : nappe basse, fine et etalee, differente de la fumee */
-#fog{position:fixed;left:-10%;right:-10%;bottom:-8%;height:48vh;z-index:3;pointer-events:none;opacity:0;transition:opacity 1.5s ease;background:linear-gradient(0deg,#dce5f044 0%,#cbd7e52c 24%,#cbd7e510 62%,transparent 100%),radial-gradient(ellipse at 50% 100%,#e8eef044 0%,#cbd7e51c 48%,transparent 75%);filter:blur(19px);}
-#fog.active{opacity:1}
-body.show-mode #lights{opacity:1}
-body.show-mode .beam{filter:blur(1.5px);opacity:.95;animation-duration:2.4s}
-body.show-mode .glow{opacity:.43}
-body.show-mode #smoke.active{opacity:.92}
-body.show-mode #fog.active{opacity:.72}
-@keyframes showPulse{50%{filter:brightness(1.55)}}
-body.show-mode main{animation:showPulse 1s ease-in-out infinite}
-body.party-flash::after{content:"";position:fixed;inset:0;z-index:9000;pointer-events:none;background:white;animation:partyFlash .45s ease-out forwards}
-@keyframes partyFlash{0%{opacity:.65}100%{opacity:0}}
+.glow{position:absolute;width:38vw;height:38vw;max-width:620px;max-height:620px;border-radius:50%;filter:blur(90px);opacity:calc(var(--light-intensity) * .3);animation:glowDrift 12s ease-in-out infinite alternate}.glow.one{background:var(--light-color);left:-13%;top:3%}.glow.two{background:#064dff;right:-13%;bottom:-8%;animation-delay:-5s}@keyframes glowDrift{to{transform:translate(8vw,5vh) scale(1.22)}}
+#lights.lights-off .beam,#lights.lights-off .glow{display:none}
+body.rainbow-lights .beam{animation-name:beamSweep,rainbowHue;animation-duration:var(--beam-speed),8s;animation-timing-function:ease-in-out,linear;animation-iteration-count:infinite,infinite;animation-direction:alternate,normal}@keyframes rainbowHue{to{filter:blur(2px) hue-rotate(360deg)}}
+/* huit effets lumineux indépendants */
+body.effect-projectors .beam{width:25%;filter:blur(1px);opacity:calc(var(--light-intensity) * 1.15)}
+body.effect-strobe #lights{animation:strobePulse .75s steps(2,end) infinite}@keyframes strobePulse{50%{filter:brightness(1.9)}}
+body.effect-lasers .beam{clip-path:polygon(49.5% 0,50.5% 0,58% 100%,42% 100%);filter:blur(.5px);opacity:1}
+body.effect-leds .glow{filter:blur(55px);opacity:.5}
+body.effect-spots .beam{filter:blur(8px);opacity:calc(var(--light-intensity) * .8)}
+body.effect-flash::before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;background:#fff;opacity:0;animation:softFlash 2.8s ease-in-out infinite}@keyframes softFlash{0%,82%,100%{opacity:0}86%{opacity:.16}89%{opacity:0}92%{opacity:.1}95%{opacity:0}}
+body.effect-rainbow-lights .beam{animation-name:beamSweep,rainbowHue;animation-duration:var(--beam-speed),6s;animation-timing-function:ease-in-out,linear;animation-iteration-count:infinite,infinite;animation-direction:alternate,normal}
+body.effect-automatic #lights{animation:autoColor 12s linear infinite}@keyframes autoColor{0%{filter:hue-rotate(0)}100%{filter:hue-rotate(360deg)}}
+/* FUMEE : nuages denses, visibles et mouvants en bas de scène */
+#smoke{--smoke-intensity:.85;position:fixed;left:-15%;right:-15%;bottom:-24%;height:68vh;z-index:2;pointer-events:none;overflow:hidden;opacity:0;transition:opacity 1s ease}#smoke.active{opacity:var(--smoke-intensity)}
+.smoke-cloud{position:absolute;bottom:-24%;width:58vw;height:45vw;max-height:560px;border-radius:50%;background:radial-gradient(ellipse at 48% 48%,#e9e5f477 0%,#c9c4dd55 28%,#a9a0c52b 52%,transparent 73%);filter:blur(28px);animation:smokeRoll 15s ease-in-out infinite alternate;will-change:transform}.smoke-cloud:nth-child(1){left:-7%;animation-delay:-4s}.smoke-cloud:nth-child(2){left:25%;bottom:-32%;width:64vw;animation-duration:19s;animation-delay:-9s}.smoke-cloud:nth-child(3){right:-10%;animation-duration:16s;animation-delay:-6s}@keyframes smokeRoll{0%{transform:translate3d(-5vw,2vh,0) scale(.78)}50%{transform:translate3d(4vw,-9vh,0) scale(1.08)}100%{transform:translate3d(12vw,-17vh,0) scale(1.32)}}
+/* BROUILLARD : nappe basse, fine et étalée */
+#fog{--fog-intensity:.7;position:fixed;left:-10%;right:-10%;bottom:-8%;height:48vh;z-index:3;pointer-events:none;opacity:0;transition:opacity 1.5s ease;background:linear-gradient(0deg,#dce5f044 0%,#cbd7e52c 24%,#cbd7e510 62%,transparent 100%),radial-gradient(ellipse at 50% 100%,#e8eef044 0%,#cbd7e51c 48%,transparent 75%);filter:blur(19px)}#fog.active{opacity:var(--fog-intensity)}
+body.show-mode #lights{filter:brightness(1.2)}body.show-mode .beam{filter:brightness(1.25) blur(1.5px)}body.show-mode .glow{opacity:calc(var(--light-intensity) * .48)}body.show-mode main{animation:showPulse 1.6s ease-in-out infinite}@keyframes showPulse{50%{filter:brightness(1.12)}}
+body.party-flash::after{content:"";position:fixed;inset:0;z-index:9000;pointer-events:none;background:white;animation:partyFlash .45s ease-out forwards}@keyframes partyFlash{0%{opacity:.65}100%{opacity:0}}
+/* panneau de réglages de la régie */
+.dj-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;max-width:900px;margin:18px auto;text-align:left}.dj-control{padding:14px;border:1px solid #634a84;border-radius:14px;background:#100d20}.dj-control label{display:flex;justify-content:space-between;gap:8px;color:#e9ddff;font-weight:800;font-size:13px}.dj-control select,.dj-control input{width:100%;margin:10px 0 0}.dj-control output{color:var(--gold);font-weight:900}.effect-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;max-width:900px;margin:16px auto}.effect-grid button{margin:0;background:#29213f;border:1px solid #705994;box-shadow:none}.effect-grid button.active{background:linear-gradient(110deg,#087d70,#1b9c9b);border-color:#42f5ae;box-shadow:0 0 17px #42f5ae44}
 @media(max-width:700px){.beam{width:28%;filter:blur(4px)}.smoke-cloud{width:85vw;height:65vw;filter:blur(24px)}#fog{height:38vh}}
-@media(prefers-reduced-motion:reduce){.beam,.glow,.smoke-cloud,body.show-mode main{animation:none!important}}
-
+@media(prefers-reduced-motion:reduce){.beam,.glow,.smoke-cloud,body.show-mode main,body.effect-strobe #lights,body.effect-flash::before,body.effect-automatic #lights{animation:none!important}}
 /* GRAND ECRAN */
-#screen{width:100%;max-width:1600px;margin:0 auto;padding:20px}
-.screen-header{margin:10px auto 30px}
-.screen-logo{width:min(45%,280px);max-height:130px;object-fit:contain;filter:drop-shadow(0 0 25px #ff38cb)}
-.screen-title{font-size:clamp(35px,7vw,80px);font-weight:1000;letter-spacing:5px;text-shadow:0 0 25px var(--pink),0 0 45px var(--purple)}
-.screen-subtitle{color:var(--blue);font-size:clamp(14px,2vw,24px);letter-spacing:4px;font-weight:900}
-.screen-info{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:25px auto}
-.screen-stat{padding:20px 10px;border:1px solid #7952a5;border-radius:20px;background:linear-gradient(145deg,#241638,#100d20);box-shadow:0 0 25px #a52dca33}
-.screen-stat-label{color:var(--blue);font-weight:900;font-size:clamp(12px,2vw,20px)}
-.screen-stat-value{color:var(--gold);font-size:clamp(25px,5vw,55px);font-weight:1000;overflow-wrap:anywhere}
-#screenTimer{font-size:clamp(75px,18vw,180px);color:var(--gold);font-weight:1000;line-height:1.1;text-shadow:0 0 35px #ff38cb99;font-variant-numeric:tabular-nums}
-#screenMusic{font-size:clamp(20px,4vw,48px);color:white;font-weight:900;overflow-wrap:anywhere}
-.screen-ranking{max-width:1000px;margin:25px auto}
-.screen-rank-row{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:12px auto;padding:18px 25px;border:1px solid #76569d;border-radius:16px;background:linear-gradient(100deg,#302047,#171128);font-size:clamp(18px,3vw,34px);font-weight:900}
-.screen-rank-row:first-child{border-color:var(--gold);box-shadow:0 0 25px #ffe16b44}
-.screen-rank-row strong{color:var(--gold);white-space:nowrap}
-#screenAnswer{margin:25px auto;padding:20px;color:var(--green);font-size:clamp(22px,4vw,45px);font-weight:1000;overflow-wrap:anywhere}
-.screen-buttons{margin:25px auto}
-body.screen-mode{padding:10px;overflow-x:hidden}
-body.screen-mode main{max-width:100%}
-body.screen-mode header,body.screen-mode footer,body.screen-mode #entry,body.screen-mode #host,body.screen-mode #player,body.screen-mode #qrcard,body.screen-mode #notice{display:none!important}
-body.screen-mode #screen{display:block!important}
-body.screen-mode .card{margin:15px auto}
-@media(max-width:650px){
-  body{padding:8px}
-  .card{border-radius:16px}
-  .team-grid{grid-template-columns:1fr}
-  .podium-place{min-width:95px}
-  button{max-width:100%}
-  .screen-info{grid-template-columns:1fr}
-  .screen-rank-row{padding:13px;font-size:18px}
-}
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
-}
+#screen{width:100%;max-width:1600px;margin:0 auto;padding:20px}.screen-header{margin:10px auto 30px}.screen-logo{width:min(45%,280px);max-height:130px;object-fit:contain;filter:drop-shadow(0 0 25px #ff38cb)}.screen-title{font-size:clamp(35px,7vw,80px);font-weight:1000;letter-spacing:5px;text-shadow:0 0 25px var(--pink),0 0 45px var(--purple)}.screen-subtitle{color:var(--blue);font-size:clamp(14px,2vw,24px);letter-spacing:4px;font-weight:900}.screen-info{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:25px auto}.screen-stat{padding:20px 10px;border:1px solid #7952a5;border-radius:20px;background:linear-gradient(145deg,#241638,#100d20);box-shadow:0 0 25px #a52dca33}.screen-stat-label{color:var(--blue);font-weight:900;font-size:clamp(12px,2vw,20px)}.screen-stat-value{color:var(--gold);font-size:clamp(25px,5vw,55px);font-weight:1000;overflow-wrap:anywhere}#screenTimer{font-size:clamp(75px,18vw,180px);color:var(--gold);font-weight:1000;line-height:1.1;text-shadow:0 0 35px #ff38cb99;font-variant-numeric:tabular-nums}#screenMusic{font-size:clamp(20px,4vw,48px);color:white;font-weight:900;overflow-wrap:anywhere}.screen-ranking{max-width:1000px;margin:25px auto}.screen-rank-row{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:12px auto;padding:18px 25px;border:1px solid #76569d;border-radius:16px;background:linear-gradient(100deg,#302047,#171128);font-size:clamp(18px,3vw,34px);font-weight:900}.screen-rank-row:first-child{border-color:var(--gold);box-shadow:0 0 25px #ffe16b44}.screen-rank-row strong{color:var(--gold);white-space:nowrap}#screenAnswer{margin:25px auto;padding:20px;color:var(--green);font-size:clamp(22px,4vw,45px);font-weight:1000;overflow-wrap:anywhere}.screen-buttons{margin:25px auto}body.screen-mode{padding:10px;overflow-x:hidden}body.screen-mode main{max-width:100%}body.screen-mode header,body.screen-mode footer,body.screen-mode #entry,body.screen-mode #host,body.screen-mode #player,body.screen-mode #qrcard,body.screen-mode #notice{display:none!important}body.screen-mode #screen{display:block!important}body.screen-mode .card{margin:15px auto}
+@media(max-width:650px){body{padding:8px}.card{border-radius:16px}.team-grid{grid-template-columns:1fr}.podium-place{min-width:95px}button{max-width:100%}.screen-info{grid-template-columns:1fr}.screen-rank-row{padding:13px;font-size:18px}.dj-controls{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
 footer{padding:25px 10px 12px;color:#897e9e;font-size:12px}
 </style>
-</head><body>
-<div id="lights">
-  <div class="beam"></div><div class="beam"></div><div class="beam"></div>
-  <div class="beam"></div><div class="beam"></div>
-  <div class="glow one"></div><div class="glow two"></div>
-</div>
+</head>
+<body>
+<div id="lights"><div class="beam"></div><div class="beam"></div><div class="beam"></div><div class="beam"></div><div class="beam"></div><div class="glow one"></div><div class="glow two"></div></div>
 <div id="smoke" aria-hidden="true"><div class="smoke-cloud"></div><div class="smoke-cloud"></div><div class="smoke-cloud"></div></div>
 <div id="fog" aria-hidden="true"></div>
-
-<div id="win-show" aria-live="polite">
-  <div class="win-content">
-    <div style="font-size:65px">🏆🎉🏆</div>
-    <div class="win-title">BRAVO !</div>
-    <div id="win-name">Bien joué !</div>
-    <h2 style="color:#ffe16b">+1 POINT !</h2>
-    <div style="font-size:40px">🎊🎵✨</div>
-  </div>
-</div>
-
+<div id="win-show" aria-live="polite"><div class="win-content"><div style="font-size:65px">🏆🎉🏆</div><div class="win-title">BRAVO !</div><div id="win-name">Bien joué !</div><h2 style="color:#ffe16b">+1 POINT !</h2><div style="font-size:40px">🎊🎵✨</div></div></div>
 <main>
-<header>
-  <img class="logo" src="https://raw.githubusercontent.com/ATparty/at-party/main/image0.png" alt="Logo AT PARTY" onerror="this.style.display='none'">
-  <div class="section-label">La soirée commence ici</div>
-  <h1>AT PARTY</h1>
-  <div class="top-line"></div>
-  <p class="header-subtitle">🎧 BLIND TEST · QUIZ · JEUX · AMBIANCE DJ 🎧</p>
-</header>
-
-<section id="entry" class="card">
-  <div class="card-heading"><span class="pill online">● APPLICATION EN LIGNE</span></div>
-  <h2>Bienvenue chez AT PARTY !</h2>
-  <p class="muted">Prépare-toi à jouer, chanter et gagner avec ton équipe.</p>
-  <div class="entry-actions">
-    <button onclick="mode('host')">🎛️ ESPACE ANIMATEUR</button>
-    <button onclick="mode('player')">📱 REJOINDRE LA PARTIE</button>
-  </div>
-  <p class="muted">Alex & Teddy – La musique, les jeux et l'ambiance !</p>
-</section>
-
-<section id="qrcard" class="card hidden">
-  <div class="section-label">Connexion des joueurs</div>
-  <h2>📱 Scanne le QR code</h2>
-  <div id="qr"></div>
-  <p id="url"></p>
-  <button class="secondary" onclick="copyJoinLink()">📋 Copier le lien joueur</button>
-  <p class="muted">Les joueurs peuvent scanner ce code avec leur téléphone.</p>
-</section>
-
+<header><img class="logo" src="https://raw.githubusercontent.com/ATparty/at-party/main/image0.png" alt="Logo AT PARTY" onerror="this.style.display='none'"><div class="section-label">La soirée commence ici</div><h1>AT PARTY</h1><div class="top-line"></div><p class="header-subtitle">🎧 BLIND TEST · QUIZ · JEUX · AMBIANCE DJ 🎧</p></header>
+<section id="entry" class="card"><div class="card-heading"><span class="pill online">● APPLICATION EN LIGNE</span></div><h2>Bienvenue chez AT PARTY !</h2><p class="muted">Prépare-toi à jouer, chanter et gagner avec ton équipe.</p><div class="entry-actions"><button onclick="mode('host')">🎛️ ESPACE ANIMATEUR</button><button onclick="mode('player')">📱 REJOINDRE LA PARTIE</button></div><p class="muted">Alex & Teddy – La musique, les jeux et l'ambiance !</p></section>
+<section id="qrcard" class="card hidden"><div class="section-label">Connexion des joueurs</div><h2>📱 Scanne le QR code</h2><div id="qr"></div><p id="url"></p><button class="secondary" onclick="copyJoinLink()">📋 Copier le lien joueur</button><p class="muted">Les joueurs peuvent scanner ce code avec leur téléphone.</p></section>
 <!-- ESPACE ANIMATEUR -->
 <section id="host" class="hidden">
-  <div id="host-login" class="card">
-    <div class="pin-panel">
-      <div class="host-lock">🔐</div>
-      <div class="section-label">Accès sécurisé</div>
-      <h2>Espace animateur</h2>
-      <p class="muted">Entre ton code personnel pour accéder à la console DJ.</p>
-      <input id="hostPin" type="password" inputmode="numeric" maxlength="20" placeholder="CODE ANIMATEUR" autocomplete="current-password">
-      <br>
-      <button onclick="loginHost()">🔓 Déverrouiller la console</button>
-      <p id="hostLoginStatus" role="status"></p>
-      <button class="secondary small" onclick="mode('entry')">⬅ Retour à l'accueil</button>
-    </div>
-  </div>
-
+  <div id="host-login" class="card"><div class="pin-panel"><div class="host-lock">🔐</div><div class="section-label">Accès sécurisé</div><h2>Espace animateur</h2><p class="muted">Entre ton code personnel pour accéder à la console DJ.</p><input id="hostPin" type="password" inputmode="numeric" maxlength="20" placeholder="CODE ANIMATEUR" autocomplete="current-password"><br><button onclick="loginHost()">🔓 Déverrouiller la console</button><p id="hostLoginStatus" role="status"></p><button class="secondary small" onclick="mode('entry')">⬅ Retour à l'accueil</button></div></div>
   <div id="host-controls" class="hidden">
-    <div class="card">
-      <div class="card-heading">
-        <span class="pill live">● MODE ANIMATEUR</span>
-        <span class="pill">🎛️ CONSOLE DJ</span>
-      </div>
-      <h2>Tableau de bord</h2>
-      <p class="muted">Gère ta soirée depuis un seul endroit.</p>
-      <div class="action-grid">
-        <button onclick="scrollToSection('music-card')">🎵 Musique</button>
-        <button onclick="scrollToSection('timer-card')">⏱️ Chronomètre</button>
-        <button onclick="scrollToSection('lights-card')">💡 Lumières</button>
-        <button onclick="scrollToSection('ranking-card')">🏆 Classement</button>
-      </div>
-      <button class="secondary small" onclick="logoutHost()">🔒 Verrouiller la console</button>
-    </div>
-
-    <div class="card">
-      <div class="section-label">Équipes</div>
-      <h2>👥 Créer une équipe</h2>
-      <input id="teamname" maxlength="40" placeholder="Nom de l'équipe">
-      <button onclick="addTeam()">➕ Créer l'équipe</button>
-      <p class="muted">Les équipes apparaîtront automatiquement sur les téléphones.</p>
-    </div>
-
-    <div class="card">
-      <div class="section-label">Jeu en cours</div>
-      <h2>🎮 Choisir le mode de jeu</h2>
-      <select id="gameMode" onchange="changeMode()">
-        <option value="blindtest">🎵 Blind Test</option>
-        <option value="quiz">❓ Quiz de rapidité</option>
-        <option value="artist">🎤 Devine l'artiste</option>
-        <option value="decade">📀 Devine la décennie</option>
-        <option value="challenge">🔥 Défi des équipes</option>
-      </select>
-      <p id="modeDescription" class="muted">Retrouve le titre ou l'artiste de la musique.</p>
-      <span class="pill">MANCHE <span id="roundNumber">1</span></span>
-    </div>
-
-    <div class="card" id="music-card">
-      <div class="section-label">Régie musicale</div>
-      <h2>🎵 Musique</h2>
-      <input type="file" id="music" accept="audio/*">
-      <audio id="audio" preload="metadata"></audio>
-      <div class="action-grid">
-        <button type="button" onclick="playMusic()">▶️ Lecture</button>
-        <button type="button" class="secondary" onclick="pauseMusic()">⏸️ Pause</button>
-        <button type="button" class="secondary" onclick="stopMusic()">⏹️ Stop</button>
-      </div>
-      <label for="masterVolume" class="muted">Volume général</label>
-      <input id="masterVolume" type="range" min="0" max="100" value="80" oninput="setMasterVolume(this.value)">
-      <div class="action-grid">
-        <button type="button" class="secondary" id="muteButton" onclick="toggleAudioMute()">🔊 Son activé</button>
-        <button type="button" class="secondary" onclick="testAudio()">🔔 Tester le son</button>
-        <button type="button" class="secondary" onclick="testVictorySound()">🏆 Tester victoire</button>
-      </div>
-      <p id="volumeValue" class="muted">Volume : 80 %</p>
-      <p id="musicstatus" class="muted">Sélectionne un morceau depuis ton appareil.</p>
-      <p class="muted">La musique locale est diffusée sur l'appareil animateur uniquement. Pour l'entendre sur la sono, relie la sortie audio de l'ordinateur animateur à la table de mixage.</p>
-    </div>
-
-    <div class="card" id="timer-card">
-      <div class="section-label">Compte à rebours</div>
-      <h2>⏱️ Chronomètre de la manche</h2>
-      <div id="timer">01:00</div>
-      <div class="timer-track"><div id="timerbar"></div></div>
-      <label for="duration" class="muted">Durée en secondes</label><br>
-      <input id="duration" type="number" min="5" max="600" value="60">
-      <div class="action-grid">
-        <button onclick="startTimer()">▶️ Démarrer chrono + musique</button>
-        <button class="secondary" onclick="stopTimer()">⏹️ Arrêter</button>
-      </div>
-      <p class="muted">Le compte à rebours est synchronisé sur les écrans connectés.</p>
-    </div>
-
+    <div class="card"><div class="card-heading"><span class="pill live">● MODE ANIMATEUR</span><span class="pill">🎛️ CONSOLE DJ</span></div><h2>Tableau de bord</h2><p class="muted">Gère ta soirée depuis un seul endroit.</p><div class="action-grid"><button onclick="scrollToSection('music-card')">🎵 Musique</button><button onclick="scrollToSection('timer-card')">⏱️ Chronomètre</button><button onclick="scrollToSection('lights-card')">💡 Lumières</button><button onclick="scrollToSection('ranking-card')">🏆 Classement</button></div><button class="secondary small" onclick="logoutHost()">🔒 Verrouiller la console</button></div>
+    <div class="card"><div class="section-label">Équipes</div><h2>👥 Créer une équipe</h2><input id="teamname" maxlength="40" placeholder="Nom de l'équipe"><button onclick="addTeam()">➕ Créer l'équipe</button><p class="muted">Les équipes apparaîtront automatiquement sur les téléphones.</p></div>
+    <div class="card"><div class="section-label">Jeu en cours</div><h2>🎮 Choisir le mode de jeu</h2><select id="gameMode" onchange="changeMode()"><option value="blindtest">🎵 Blind Test</option><option value="quiz">❓ Quiz de rapidité</option><option value="artist">🎤 Devine l'artiste</option><option value="decade">📀 Devine la décennie</option><option value="challenge">🔥 Défi des équipes</option></select><p id="modeDescription" class="muted">Retrouve le titre ou l'artiste de la musique.</p><span class="pill">MANCHE <span id="roundNumber">1</span></span></div>
+    <div class="card" id="music-card"><div class="section-label">Régie musicale</div><h2>🎵 Musique</h2><input type="file" id="music" accept="audio/*"><audio id="audio" preload="metadata"></audio><div class="action-grid"><button type="button" onclick="playMusic()">▶️ Lecture</button><button type="button" class="secondary" onclick="pauseMusic()">⏸️ Pause</button><button type="button" class="secondary" onclick="stopMusic()">⏹️ Stop</button></div><label for="masterVolume" class="muted">Volume général</label><input id="masterVolume" type="range" min="0" max="100" value="80" oninput="setMasterVolume(this.value)"><div class="action-grid"><button type="button" class="secondary" id="muteButton" onclick="toggleAudioMute()">🔊 Son activé</button><button type="button" class="secondary" onclick="testAudio()">🔔 Tester le son</button><button type="button" class="secondary" onclick="testVictorySound()">🏆 Tester victoire</button></div><p id="volumeValue" class="muted">Volume : 80 %</p><p id="musicstatus" class="muted">Sélectionne un morceau depuis ton appareil.</p><p class="muted">La musique locale est diffusée sur l'appareil animateur uniquement. Pour l'entendre sur la sono, relie la sortie audio de l'ordinateur animateur à la table de mixage.</p></div>
+    <div class="card" id="timer-card"><div class="section-label">Compte à rebours</div><h2>⏱️ Chronomètre de la manche</h2><div id="timer">01:00</div><div class="timer-track"><div id="timerbar"></div></div><label for="duration" class="muted">Durée en secondes</label><br><input id="duration" type="number" min="5" max="600" value="60"><div class="action-grid"><button onclick="startTimer()">▶️ Démarrer chrono + musique</button><button class="secondary" onclick="stopTimer()">⏹️ Arrêter</button></div><p class="muted">Le compte à rebours est synchronisé sur les écrans connectés.</p></div>
     <div class="card" id="lights-card">
-      <div class="section-label">Effets de scène</div>
-      <h2>💡 Ambiance DJ</h2>
+      <div class="section-label">Effets de scène</div><h2>💡 Ambiance DJ</h2>
       <div class="action-grid">
-        <button onclick="toggleLights()">💡 Lumières ON / OFF</button>
-        <button onclick="toggleSmoke()">🌫️ Fumée ON / OFF</button>
-        <button onclick="toggleFog()">☁️ Brouillard ON / OFF</button>
-        <button class="gold" onclick="toggleShow()">🔥 SHOW DJ ON / OFF</button>
-        <button onclick="partyEffect()">✨ Effet de fête</button>
-        <button class="secondary" onclick="playSound()">🔊 Tester le son</button>
+        <button id="lightsToggle" onclick="toggleLights()">💡 Lumières : ON</button>
+        <button id="smokeToggle" onclick="toggleSmoke()">🌫️ Fumée : OFF</button>
+        <button id="fogToggle" onclick="toggleFog()">☁️ Brouillard : OFF</button>
+        <button id="showToggle" class="gold" onclick="toggleShow()">🔥 SHOW DJ : OFF</button>
+        <button onclick="partyEffect()">✨ Effet de fête</button><button class="secondary" onclick="playSound()">🔊 Tester le son</button>
       </div>
-      <p class="muted">Les effets visuels s'affichent sur les écrans des participants.</p>
-    </div>
-
-    <div class="card">
-      <div class="section-label">Réponse officielle</div>
-      <h2>🔐 Réponse correcte</h2>
-      <input id="answer" maxlength="120" placeholder="Titre, artiste ou bonne réponse">
-      <div class="action-grid">
-        <button onclick="setAnswer()">💾 Enregistrer la réponse</button>
-        <button class="gold" onclick="reveal()">👁️ Révéler la réponse</button>
-        <button class="secondary" onclick="hideAnswer()">🙈 Cacher la réponse</button>
+      <h3>🎨 Réglages des lumières</h3>
+      <div class="dj-controls">
+        <div class="dj-control"><label for="lightColor">Couleur des faisceaux</label><select id="lightColor" onchange="changeLightSetting('color',this.value)"><option value="white">Blanc</option><option value="pink">Rose</option><option value="red">Rouge</option><option value="orange">Orange</option><option value="yellow">Jaune</option><option value="green">Vert</option><option value="blue">Bleu</option><option value="purple">Violet</option><option value="rainbow">Arc-en-ciel</option></select></div>
+        <div class="dj-control"><label for="lightIntensity">Intensité des lumières <output id="lightIntensityValue">85 %</output></label><input id="lightIntensity" type="range" min="0" max="100" value="85" oninput="changeLightSetting('intensity',this.value)"></div>
+        <div class="dj-control"><label for="lightSpeed">Vitesse des faisceaux <output id="lightSpeedValue">50 %</output></label><input id="lightSpeed" type="range" min="15" max="120" value="50" oninput="changeLightSetting('speed',this.value)"></div>
+        <div class="dj-control"><label for="smokeIntensity">Puissance de la fumée <output id="smokeIntensityValue">85 %</output></label><input id="smokeIntensity" type="range" min="0" max="100" value="85" oninput="changeLightSetting('smokeIntensity',this.value)"></div>
+        <div class="dj-control"><label for="fogIntensity">Puissance du brouillard <output id="fogIntensityValue">70 %</output></label><input id="fogIntensity" type="range" min="0" max="100" value="70" oninput="changeLightSetting('fogIntensity',this.value)"></div>
       </div>
-      <div id="secret">🔒 Réponse cachée</div>
-    </div>
-
-    <div class="card" id="ranking-card">
-      <div class="section-label">Scores en direct</div>
-      <h2>🏆 Classement des équipes</h2>
-      <div id="podium"></div>
-      <div id="teams" class="team-grid"></div>
-      <hr>
-      <div class="action-grid">
-        <button class="secondary" onclick="next()">⏭️ Passer à la manche suivante</button>
-        <button class="danger" onclick="newGame()">🆕 Nouvelle partie</button>
+      <h3>⚡ Huit effets indépendants</h3>
+      <div class="effect-grid">
+        <button type="button" data-effect="projectors" onclick="toggleLightEffect('projectors')">🔦 Projecteurs : OFF</button>
+        <button type="button" data-effect="strobe" onclick="toggleLightEffect('strobe')">⚡ Stroboscope : OFF</button>
+        <button type="button" data-effect="lasers" onclick="toggleLightEffect('lasers')">🔴 Lasers : OFF</button>
+        <button type="button" data-effect="leds" onclick="toggleLightEffect('leds')">💠 LED : OFF</button>
+        <button type="button" data-effect="spots" onclick="toggleLightEffect('spots')">🎯 Spots : OFF</button>
+        <button type="button" data-effect="flash" onclick="toggleLightEffect('flash')">📸 Flash : OFF</button>
+        <button type="button" data-effect="rainbow" onclick="toggleLightEffect('rainbow')">🌈 Arc-en-ciel : OFF</button>
+        <button type="button" data-effect="automatic" onclick="toggleLightEffect('automatic')">🤖 Automatique : OFF</button>
       </div>
-      <p class="muted">Attribue les points depuis les réponses des équipes.</p>
+      <p class="muted">Les réglages et les effets sont synchronisés sur les écrans de la salle. Le SHOW DJ n'écrase plus les commandes individuelles.</p>
     </div>
+    <div class="card"><div class="section-label">Réponse officielle</div><h2>🔐 Réponse correcte</h2><input id="answer" maxlength="120" placeholder="Titre, artiste ou bonne réponse"><div class="action-grid"><button onclick="setAnswer()">💾 Enregistrer la réponse</button><button class="gold" onclick="reveal()">👁️ Révéler la réponse</button><button class="secondary" onclick="hideAnswer()">🙈 Cacher la réponse</button></div><div id="secret">🔒 Réponse cachée</div></div>
+    <div class="card" id="ranking-card"><div class="section-label">Scores en direct</div><h2>🏆 Classement des équipes</h2><div id="podium"></div><div id="teams" class="team-grid"></div><hr><div class="action-grid"><button class="secondary" onclick="next()">⏭️ Passer à la manche suivante</button><button class="danger" onclick="newGame()">🆕 Nouvelle partie</button></div><p class="muted">Attribue les points depuis les réponses des équipes.</p></div>
   </div>
 </section>
-
 <!-- ESPACE JOUEUR -->
 <section id="player" class="hidden">
-  <div class="card">
-    <span class="pill live">● ESPACE JOUEUR</span>
-    <h2>📱 Rejoindre la partie</h2>
-    <input id="pname" maxlength="40" placeholder="Ton prénom"><br>
-    <select id="pteam"><option value="">Choisir une équipe</option></select><br>
-    <button id="joinButton" onclick="join()">🚀 Rejoindre la partie</button>
-    <p id="joinstatus" class="status"></p>
-    <p id="playerscore" class="muted">Ton équipe : 0 point</p>
-  </div>
-
-  <div class="card">
-    <div class="section-label">Temps restant</div>
-    <h2>⏱️ Chronomètre</h2>
-    <div id="playerTimer">01:00</div>
-    <span class="pill">MANCHE <span id="playerRound">1</span></span>
-  </div>
-
-  <div class="card">
-    <div class="section-label">Scores en direct</div>
-    <h2>🏆 Classement</h2>
-    <div id="player-podium"></div>
-    <div id="player-ranking"></div>
-  </div>
-
-  <div class="card">
-    <div class="section-label">À toi de jouer</div>
-    <h2>🎤 Ta réponse</h2>
-    <input id="guess" maxlength="120" placeholder="Écris ta réponse ici"><br>
-    <button id="sendGuessButton" onclick="sendGuess()">📨 Envoyer ma réponse</button>
-    <p id="guessstatus" class="status"></p>
-    <p class="muted">Une seule réponse par joueur et par manche.</p>
-  </div>
+  <div class="card"><span class="pill live">● ESPACE JOUEUR</span><h2>📱 Rejoindre la partie</h2><input id="pname" maxlength="40" placeholder="Ton prénom"><br><select id="pteam"><option value="">Choisir une équipe</option></select><br><button id="joinButton" onclick="join()">🚀 Rejoindre la partie</button><p id="joinstatus" class="status"></p><p id="playerscore" class="muted">Ton équipe : 0 point</p></div>
+  <div class="card"><div class="section-label">Temps restant</div><h2>⏱️ Chronomètre</h2><div id="playerTimer">01:00</div><span class="pill">MANCHE <span id="playerRound">1</span></span></div>
+  <div class="card"><div class="section-label">Scores en direct</div><h2>🏆 Classement</h2><div id="player-podium"></div><div id="player-ranking"></div></div>
+  <div class="card"><div class="section-label">À toi de jouer</div><h2>🎤 Ta réponse</h2><input id="guess" maxlength="120" placeholder="Écris ta réponse ici"><br><button id="sendGuessButton" onclick="sendGuess()">📨 Envoyer ma réponse</button><p id="guessstatus" class="status"></p><p class="muted">Une seule réponse par joueur et par manche.</p></div>
 </section>
-
 <!-- GRAND ECRAN DJ -->
 <section id="screen" class="hidden">
-  <div class="screen-header">
-    <img class="screen-logo" src="https://raw.githubusercontent.com/ATparty/at-party/main/image0.png" alt="AT PARTY" onerror="this.style.display='none'">
-    <div class="screen-title">AT PARTY</div>
-    <div class="screen-subtitle">BLIND TEST · QUIZ · AMBIANCE DJ</div>
-  </div>
-
-  <div class="screen-info">
-    <div class="screen-stat">
-      <div class="screen-stat-label">MANCHE</div>
-      <div class="screen-stat-value" id="screenRound">1</div>
-    </div>
-    <div class="screen-stat">
-      <div class="screen-stat-label">TEMPS RESTANT</div>
-      <div id="screenTimer">01:00</div>
-    </div>
-    <div class="screen-stat">
-      <div class="screen-stat-label">ÉQUIPES</div>
-      <div class="screen-stat-value" id="screenTeamsCount">0</div>
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="section-label">MUSIQUE EN COURS</div>
-    <div id="screenMusic">🎵 En attente du prochain morceau</div>
-  </div>
-
-  <div class="card">
-    <div class="section-label">CLASSEMENT EN DIRECT</div>
-    <h2>🏆 LES ÉQUIPES</h2>
-    <div id="screenRanking" class="screen-ranking">
-      <p class="muted">En attente des équipes...</p>
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="section-label">RÉPONSE OFFICIELLE</div>
-    <div id="screenAnswer">🔒 Réponse cachée</div>
-  </div>
-
-  <div class="screen-buttons">
-    <button onclick="toggleScreenFullscreen()">⛶ PLEIN ÉCRAN</button>
-  </div>
-  <p class="screen-subtitle">🎧 ALEX & TEDDY · AT PARTY 🎧</p>
+  <div class="screen-header"><img class="screen-logo" src="https://raw.githubusercontent.com/ATparty/at-party/main/image0.png" alt="AT PARTY" onerror="this.style.display='none'"><div class="screen-title">AT PARTY</div><div class="screen-subtitle">BLIND TEST · QUIZ · AMBIANCE DJ</div></div>
+  <div class="screen-info"><div class="screen-stat"><div class="screen-stat-label">MANCHE</div><div class="screen-stat-value" id="screenRound">1</div></div><div class="screen-stat"><div class="screen-stat-label">TEMPS RESTANT</div><div id="screenTimer">01:00</div></div><div class="screen-stat"><div class="screen-stat-label">ÉQUIPES</div><div class="screen-stat-value" id="screenTeamsCount">0</div></div></div>
+  <div class="card"><div class="section-label">MUSIQUE EN COURS</div><div id="screenMusic">🎵 En attente du prochain morceau</div></div><div class="card"><div class="section-label">CLASSEMENT EN DIRECT</div><h2>🏆 LES ÉQUIPES</h2><div id="screenRanking" class="screen-ranking"><p class="muted">En attente des équipes...</p></div></div><div class="card"><div class="section-label">RÉPONSE OFFICIELLE</div><div id="screenAnswer">🔒 Réponse cachée</div></div><div class="screen-buttons"><button onclick="toggleScreenFullscreen()">⛶ PLEIN ÉCRAN</button></div><p class="screen-subtitle">🎧 ALEX & TEDDY · AT PARTY 🎧</p>
 </section>
-
-<p id="notice" role="status" aria-live="polite"></p>
-<footer>
-  <div>🎧 AT PARTY – BLIND TEST & JEUX</div>
-  <p>Alex & Teddy · La musique, les jeux et l'ambiance !</p>
-</footer>
+<p id="notice" role="status" aria-live="polite"></p><footer><div>🎧 AT PARTY – BLIND TEST & JEUX</div><p>Alex & Teddy · La musique, les jeux et l'ambiance !</p></footer>
 </main>
-
 <script src="/socket.io/socket.io.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script><script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
 'use strict';
 
 const roomId=(new URLSearchParams(location.search).get('room')||'salle1').toLowerCase();
-if(!['salle1','salle2'].includes(roomId)){
-  document.body.innerHTML='<main><h1>AT PARTY</h1><p>Salle inconnue. Utilise salle1 ou salle2.</p></main>';
-  throw new Error('Salle inconnue');
-}
+if(!['salle1','salle2'].includes(roomId)){document.body.innerHTML='<main><h1>AT PARTY</h1><p>Salle inconnue. Utilise salle1 ou salle2.</p></main>';throw new Error('Salle inconnue')}
 const socket=io({query:{room:roomId}});
-
-let st={
-  teams:[],players:[],guesses:[],round:1,
-  revealed:false,answer:'',lights:true,smoke:false,fog:false,show:false,
-  gameMode:'blindtest',
-  musicName:'',
-  timer:{running:false,duration:60,endsAt:null}
-};
-
-let playerName='';
-let playerTeam='';
-let joined=false;
-let hostAuthenticated=false;
-let timerInterval=null;
-let winTimer=null;
-let noticeTimer=null;
-let audioContext=null;
-let masterVolume=0.8;
-let audioMuted=false;
-let lightsEnabled=true;
-let smokeEnabled=false;
-let fogEnabled=false;
-let showEnabled=false;
-let lastTimerSignature='';
-let guessSentForRound=null;
-let audioObjectUrl=null;
-
-const descriptions={
-  blindtest:'Retrouve le titre ou l’artiste de la musique.',
-  quiz:'Réponds le plus vite possible à la question.',
-  artist:'Écoute la musique et retrouve son interprète.',
-  decade:'Retrouve la décennie de sortie du morceau.',
-  challenge:'Relève le défi proposé par l’animateur.'
-};
-
+const DEFAULT_EFFECTS={projectors:false,strobe:false,lasers:false,leds:false,spots:false,flash:false,rainbow:false,automatic:false};
+const DEFAULT_LIGHT_SETTINGS={color:'pink',intensity:85,speed:50,smokeIntensity:85,fogIntensity:70};
+let st={teams:[],players:[],guesses:[],round:1,revealed:false,answer:'',lights:true,smoke:false,fog:false,show:false,effects:{...DEFAULT_EFFECTS},lightSettings:{...DEFAULT_LIGHT_SETTINGS},gameMode:'blindtest',musicName:'',timer:{running:false,duration:60,endsAt:null}};
+let playerName='',playerTeam='',joined=false,hostAuthenticated=false,timerInterval=null,winTimer=null,noticeTimer=null,audioContext=null,masterVolume=.8,audioMuted=false,lightsEnabled=true,smokeEnabled=false,fogEnabled=false,showEnabled=false,lastTimerSignature='',guessSentForRound=null,audioObjectUrl=null;
+const descriptions={blindtest:'Retrouve le titre ou l’artiste de la musique.',quiz:'Réponds le plus vite possible à la question.',artist:'Écoute la musique et retrouve son interprète.',decade:'Retrouve la décennie de sortie du morceau.',challenge:'Relève le défi proposé par l’animateur.'};
 const $=id=>document.getElementById(id);
 
 /* NAVIGATION */
-function mode(selected){
-  document.body.classList.toggle('screen-mode',selected==='screen');
-  $('entry').classList.toggle('hidden',selected!=='entry');
-  $('host').classList.toggle('hidden',selected!=='host');
-  $('player').classList.toggle('hidden',selected!=='player');
-  $('screen').classList.toggle('hidden',selected!=='screen');
-  $('qrcard').classList.toggle('hidden',selected!=='host');
-
-  if(selected==='host'){
-    $('host-login').classList.toggle('hidden',hostAuthenticated);
-    $('host-controls').classList.toggle('hidden',!hostAuthenticated);
-  }
-  if(selected==='screen'){
-    renderScreen();
-    updateTimer();
-  }
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-
-function scrollToSection(id){
-  $(id).scrollIntoView({behavior:'smooth',block:'start'});
-}
-
-const params=new URLSearchParams(location.search);
-if(params.get('mode')==='player') mode('player');
-else if(params.get('mode')==='host') mode('host');
-else if(params.get('mode')==='screen') mode('screen');
+function mode(selected){document.body.classList.toggle('screen-mode',selected==='screen');$('entry').classList.toggle('hidden',selected!=='entry');$('host').classList.toggle('hidden',selected!=='host');$('player').classList.toggle('hidden',selected!=='player');$('screen').classList.toggle('hidden',selected!=='screen');$('qrcard').classList.toggle('hidden',selected!=='host');if(selected==='host'){$('host-login').classList.toggle('hidden',hostAuthenticated);$('host-controls').classList.toggle('hidden',!hostAuthenticated)}if(selected==='screen'){renderScreen();updateTimer()}window.scrollTo({top:0,behavior:'smooth'})}
+function scrollToSection(id){$(id).scrollIntoView({behavior:'smooth',block:'start'})}
+const params=new URLSearchParams(location.search);if(params.get('mode')==='player')mode('player');else if(params.get('mode')==='host')mode('host');else if(params.get('mode')==='screen')mode('screen');
 
 /* MESSAGES */
-function notice(message){
-  $('notice').textContent=message;
-  if(noticeTimer) clearTimeout(noticeTimer);
-  noticeTimer=setTimeout(()=>$('notice').textContent='',4500);
-}
-
-/* SECURITE HTML */
-function escapeHTML(value){
-  return String(value??'').replace(/[&<>"']/g,char=>({
-    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-  })[char]);
-}
+function notice(message){$('notice').textContent=message;if(noticeTimer)clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('notice').textContent='',4500)}
+function escapeHTML(value){return String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]))}
 
 /* ACCES ANIMATEUR */
-function loginHost(){
-  const pin=$('hostPin').value.trim();
-  if(!pin){
-    $('hostLoginStatus').textContent='Entre ton code animateur.';
-    return;
-  }
-  $('hostLoginStatus').textContent='Vérification du code...';
-  socket.emit('host:login',pin);
-}
-
-function logoutHost(){
-  socket.emit('host:logout');
-  hostAuthenticated=false;
-  $('hostPin').value='';
-  $('host-login').classList.remove('hidden');
-  $('host-controls').classList.add('hidden');
-  $('hostLoginStatus').textContent='Console verrouillée.';
-  notice('Espace animateur verrouillé.');
-}
-
-socket.on('host:auth',result=>{
-  if(result&&result.ok){
-    hostAuthenticated=true;
-    $('host-login').classList.add('hidden');
-    $('host-controls').classList.remove('hidden');
-    $('hostPin').value='';
-    $('hostLoginStatus').textContent='';
-    notice('Espace animateur déverrouillé.');
-  }else{
-    hostAuthenticated=false;
-    $('hostLoginStatus').textContent=result?.message||'Code animateur incorrect.';
-  }
-});
-
-$('hostPin').addEventListener('keydown',event=>{
-  if(event.key==='Enter') loginHost();
-});
+function loginHost(){const pin=$('hostPin').value.trim();if(!pin){$('hostLoginStatus').textContent='Entre ton code animateur.';return}$('hostLoginStatus').textContent='Vérification du code...';socket.emit('host:login',pin)}
+function logoutHost(){socket.emit('host:logout');hostAuthenticated=false;$('hostPin').value='';$('host-login').classList.remove('hidden');$('host-controls').classList.add('hidden');$('hostLoginStatus').textContent='Console verrouillée.';notice('Espace animateur verrouillé.')}
+socket.on('host:auth',result=>{if(result&&result.ok){hostAuthenticated=true;$('host-login').classList.add('hidden');$('host-controls').classList.remove('hidden');$('hostPin').value='';$('hostLoginStatus').textContent='';notice('Espace animateur déverrouillé.')}else{hostAuthenticated=false;$('hostLoginStatus').textContent=result?.message||'Code animateur incorrect.'}});
+$('hostPin').addEventListener('keydown',event=>{if(event.key==='Enter')loginHost()});
 
 /* EQUIPES */
-function addTeam(){
-  if(!hostAuthenticated) return notice('Connecte-toi comme animateur.');
-  const name=$('teamname').value.trim();
-  if(!name) return notice('Entre un nom pour cette équipe.');
-  socket.emit('host:addTeam',name);
-  $('teamname').value='';
-}
-
-function newGame(){
-  if(!hostAuthenticated) return notice('Connecte-toi comme animateur.');
-  if(!confirm('Attention ! Cette action supprime toutes les équipes, les joueurs, les réponses et les scores. Continuer ?')) return;
-
-  socket.emit('host:stopTimer');
-  socket.emit('host:newGame');
-  $('audio').pause();
-  $('audio').currentTime=0;
-  $('answer').value='';
-  $('guess').value='';
-  $('teamname').value='';
-  $('secret').textContent='🔒 Réponse cachée';
-  guessSentForRound=null;
-  joined=false;
-  playerName='';
-  playerTeam='';
-  $('pname').value='';
-  $('pname').disabled=false;
-  $('pteam').disabled=false;
-  $('joinButton').disabled=false;
-  $('sendGuessButton').disabled=false;
-  $('joinstatus').textContent='';
-  $('guessstatus').textContent='';
-  $('playerscore').textContent='Ton équipe : 0 point';
-  stopLocalTimer();
-  applyLights(true);applySmoke(false);applyFog(false);applyShow(false);
-}
+function addTeam(){if(!hostAuthenticated)return notice('Connecte-toi comme animateur.');const name=$('teamname').value.trim();if(!name)return notice('Entre un nom pour cette équipe.');socket.emit('host:addTeam',name);$('teamname').value=''}
+function newGame(){if(!hostAuthenticated)return notice('Connecte-toi comme animateur.');if(!confirm('Attention ! Cette action supprime toutes les équipes, les joueurs, les réponses et les scores. Continuer ?'))return;socket.emit('host:stopTimer');socket.emit('host:newGame');$('audio').pause();$('audio').currentTime=0;$('answer').value='';$('guess').value='';$('teamname').value='';$('secret').textContent='🔒 Réponse cachée';guessSentForRound=null;joined=false;playerName='';playerTeam='';$('pname').value='';$('pname').disabled=false;$('pteam').disabled=false;$('joinButton').disabled=false;$('sendGuessButton').disabled=false;$('joinstatus').textContent='';$('guessstatus').textContent='';$('playerscore').textContent='Ton équipe : 0 point';stopLocalTimer()}
 
 /* JOUEURS */
-function join(){
-  const name=$('pname').value.trim();
-  const team=$('pteam').value;
-  if(!name||!team){
-    $('joinstatus').textContent='Entre ton prénom et choisis une équipe.';
-    return;
-  }
-  unlockSound();
-  playerName=name;
-  playerTeam=team;
-  socket.emit('player:join',{name,team});
-  $('joinButton').disabled=true;
-}
-
-function sendGuess(){
-  if(!joined){
-    $('guessstatus').textContent='Rejoins une équipe avant de répondre.';
-    return;
-  }
-  const answer=$('guess').value.trim();
-  if(!answer) return $('guessstatus').textContent='Écris une réponse.';
-  if(guessSentForRound===st.round){
-    $('guessstatus').textContent='Tu as déjà envoyé ta réponse pour cette manche.';
-    return;
-  }
-  socket.emit('player:guess',answer);
-  $('guess').value='';
-  $('sendGuessButton').disabled=true;
-  $('guessstatus').textContent='Envoi de ta réponse...';
-}
+function join(){const name=$('pname').value.trim(),team=$('pteam').value;if(!name||!team){$('joinstatus').textContent='Entre ton prénom et choisis une équipe.';return}unlockSound();playerName=name;playerTeam=team;socket.emit('player:join',{name,team});$('joinButton').disabled=true}
+function sendGuess(){if(!joined){$('guessstatus').textContent='Rejoins une équipe avant de répondre.';return}const answer=$('guess').value.trim();if(!answer)return $('guessstatus').textContent='Écris une réponse.';if(guessSentForRound===st.round){$('guessstatus').textContent='Tu as déjà envoyé une réponse pour cette manche.';return}socket.emit('player:guess',answer);$('guess').value='';$('sendGuessButton').disabled=true;$('guessstatus').textContent='Envoi de ta réponse...'}
 
 /* REPONSE OFFICIELLE */
-function setAnswer(){
-  if(!hostAuthenticated) return notice('Connecte-toi comme animateur.');
-  const answer=$('answer').value.trim();
-  if(!answer) return notice('Entre la bonne réponse avant de l’enregistrer.');
-  socket.emit('host:setAnswer',answer);
-  $('secret').textContent='🔒 Réponse enregistrée et cachée';
-  notice('Réponse envoyée au serveur.');
-}
-function reveal(){if(hostAuthenticated) socket.emit('host:reveal')}
-function hideAnswer(){if(hostAuthenticated) socket.emit('host:hide')}
+function setAnswer(){if(!hostAuthenticated)return notice('Connecte-toi comme animateur.');const answer=$('answer').value.trim();if(!answer)return notice('Entre la bonne réponse avant de l’enregistrer.');socket.emit('host:setAnswer',answer);$('secret').textContent='🔒 Réponse enregistrée et cachée';notice('Réponse envoyée au serveur.')}
+function reveal(){if(hostAuthenticated)socket.emit('host:reveal')}function hideAnswer(){if(hostAuthenticated)socket.emit('host:hide')}
+function next(){if(!hostAuthenticated)return notice('Connecte-toi comme animateur.');socket.emit('host:stopTimer');socket.emit('host:next');$('audio').pause();$('audio').currentTime=0;$('answer').value='';$('secret').textContent='🔒 Réponse cachée';guessSentForRound=null;$('sendGuessButton').disabled=false;$('guessstatus').textContent='';stopLocalTimer()}
+function changeMode(){if(hostAuthenticated)socket.emit('host:setMode',$('gameMode').value)}
 
-function next(){
-  if(!hostAuthenticated) return notice('Connecte-toi comme animateur.');
-  socket.emit('host:stopTimer');
-  socket.emit('host:next');
-  $('audio').pause();
-  $('audio').currentTime=0;
-  $('answer').value='';
-  $('secret').textContent='🔒 Réponse cachée';
-  guessSentForRound=null;
-  $('sendGuessButton').disabled=false;
-  $('guessstatus').textContent='';
-  stopLocalTimer();
+/* LUMIERES : commandes simples et réglages diffusés par le serveur */
+function applyLights(enabled){lightsEnabled=Boolean(enabled);$('lights').classList.toggle('lights-off',!lightsEnabled);$('lightsToggle').textContent=lightsEnabled?'💡 Lumières : ON':'💡 Lumières : OFF'}
+function applySmoke(enabled){smokeEnabled=Boolean(enabled);$('smoke').classList.toggle('active',smokeEnabled);$('smokeToggle').textContent=smokeEnabled?'🌫️ Fumée : ON':'🌫️ Fumée : OFF'}
+function applyFog(enabled){fogEnabled=Boolean(enabled);$('fog').classList.toggle('active',fogEnabled);$('fogToggle').textContent=fogEnabled?'☁️ Brouillard : ON':'☁️ Brouillard : OFF'}
+function applyShow(enabled){showEnabled=Boolean(enabled);document.body.classList.toggle('show-mode',showEnabled);$('showToggle').textContent=showEnabled?'🔥 SHOW DJ : ON':'🔥 SHOW DJ : OFF'}
+function toggleLights(){if(!hostAuthenticated)return notice('Connecte-toi comme animateur.');socket.emit('host:lights',!lightsEnabled)}
+function toggleSmoke(){if(!hostAuthenticated)return notice('Connecte-toi comme animateur.');socket.emit('host:smoke',!smokeEnabled)}
+function toggleFog(){if(!hostAuthenticated)return notice('Connecte-toi comme animateur.');socket.emit('host:fog',!fogEnabled)}
+function toggleShow(){if(!hostAuthenticated)return notice('Connecte-toi comme animateur.');socket.emit('host:show',!showEnabled)}
+const colorValues={white:'#ffffff',pink:'#ff38cb',red:'#ff3838',orange:'#ff8a28',yellow:'#ffe16b',green:'#42f5ae',blue:'#28dfff',purple:'#a56bff',rainbow:'#ff38cb'};
+function applyLightSettings(settings){const value={...DEFAULT_LIGHT_SETTINGS,...(settings||{})};st.lightSettings=value;const lights=$('lights');lights.style.setProperty('--light-intensity',String(value.intensity/100));lights.style.setProperty('--beam-speed',(13-(value.speed/120)*11.4)+'s');lights.style.setProperty('--light-color',colorValues[value.color]||colorValues.pink);$('smoke').style.setProperty('--smoke-intensity',String(value.smokeIntensity/100));$('fog').style.setProperty('--fog-intensity',String(value.fogIntensity/100));document.body.classList.toggle('rainbow-lights',value.color==='rainbow');
+  const controls={lightColor:value.color,lightIntensity:value.intensity,lightSpeed:value.speed,smokeIntensity:value.smokeIntensity,fogIntensity:value.fogIntensity};for(const [id,val] of Object.entries(controls)){if($(id))$(id).value=String(val)}
+  $('lightIntensityValue').textContent=value.intensity+' %';$('lightSpeedValue').textContent=value.speed+' %';$('smokeIntensityValue').textContent=value.smokeIntensity+' %';$('fogIntensityValue').textContent=value.fogIntensity+' %';
 }
-
-/* MODES */
-function changeMode(){
-  if(hostAuthenticated) socket.emit('host:setMode',$('gameMode').value);
-}
-
-/* LUMIERES */
-function toggleLights(){
-  if(!hostAuthenticated) return notice('Connecte-toi comme animateur.');
-  lightsEnabled=!lightsEnabled;
-  socket.emit('host:lights',lightsEnabled);
-  applyLights(lightsEnabled);
-}
-function applyLights(enabled){
-  lightsEnabled=Boolean(enabled);
-  $('lights').classList.toggle('lights-off',!lightsEnabled);
-}
-function applySmoke(enabled){
-  smokeEnabled=Boolean(enabled);
-  $('smoke').classList.toggle('active',smokeEnabled);
-}
-function applyFog(enabled){
-  fogEnabled=Boolean(enabled);
-  $('fog').classList.toggle('active',fogEnabled);
-}
-function applyShow(enabled){
-  showEnabled=Boolean(enabled);
-  document.body.classList.toggle('show-mode',showEnabled);
-}
-function toggleSmoke(){
-  if(!hostAuthenticated) return notice('Connecte-toi comme animateur.');
-  smokeEnabled=!smokeEnabled;
-  socket.emit('host:smoke',smokeEnabled);
-  applySmoke(smokeEnabled);
-}
-function toggleFog(){
-  if(!hostAuthenticated) return notice('Connecte-toi comme animateur.');
-  fogEnabled=!fogEnabled;
-  socket.emit('host:fog',fogEnabled);
-  applyFog(fogEnabled);
-}
-function toggleShow(){
-  if(!hostAuthenticated) return notice('Connecte-toi comme animateur.');
-  showEnabled=!showEnabled;
-  socket.emit('host:show',showEnabled);
-  applyShow(showEnabled);
-  applyLights(showEnabled);
-  applySmoke(showEnabled);
-  applyFog(showEnabled);
-}
+function changeLightSetting(name,value){if(!hostAuthenticated)return notice('Connecte-toi comme animateur.');const allowed=['color','intensity','speed','smokeIntensity','fogIntensity'];if(!allowed.includes(name))return;const updated={...st.lightSettings,[name]:(name==='color'?value:Number(value))};applyLightSettings(updated);socket.emit('host:lightSettings',updated)}
+const effectLabels={projectors:'🔦 Projecteurs',strobe:'⚡ Stroboscope',lasers:'🔴 Lasers',leds:'💠 LED',spots:'🎯 Spots',flash:'📸 Flash',rainbow:'🌈 Arc-en-ciel',automatic:'🤖 Automatique'};
+function applyEffects(effects){st.effects={...DEFAULT_EFFECTS,...(effects||{})};for(const [name,enabled] of Object.entries(st.effects)){document.body.classList.toggle('effect-'+(name==='rainbow'?'rainbow-lights':name),Boolean(enabled));const button=document.querySelector('[data-effect="'+name+'"]');if(button){button.classList.toggle('active',Boolean(enabled));button.textContent=effectLabels[name]+' : '+(enabled?'ON':'OFF')}}}
+function toggleLightEffect(name){if(!hostAuthenticated)return notice('Connecte-toi comme animateur.');if(!Object.prototype.hasOwnProperty.call(DEFAULT_EFFECTS,name))return;const enabled=!Boolean(st.effects[name]);socket.emit('host:lightEffect',{name,enabled})}
 
 /* SONS ET VOLUME */
-function applyAudioVolume(){
-  const audio=$('audio');
-  if(audio) audio.volume=audioMuted?0:masterVolume;
-  const value=$('volumeValue');
-  if(value) value.textContent='Volume : '+Math.round(masterVolume*100)+' %';
-  const button=$('muteButton');
-  if(button) button.textContent=audioMuted?'🔇 Son coupé':'🔊 Son activé';
-}
+function applyAudioVolume(){const audio=$('audio');if(audio)audio.volume=audioMuted?0:masterVolume;const value=$('volumeValue');if(value)value.textContent='Volume : '+Math.round(masterVolume*100)+' %';const button=$('muteButton');if(button)button.textContent=audioMuted?'🔇 Son coupé':'🔊 Son activé'}
+function setMasterVolume(value){const number=Number(value);masterVolume=Math.max(0,Math.min(1,number/100));if(masterVolume>0)audioMuted=false;applyAudioVolume()}
+function toggleAudioMute(){audioMuted=!audioMuted;applyAudioVolume()}
+function unlockSound(){try{const AudioCtx=window.AudioContext||window.webkitAudioContext;if(!AudioCtx)return;audioContext=audioContext||new AudioCtx();if(audioContext.state==='suspended')audioContext.resume()}catch(error){console.warn('Audio non disponible',error)}}
+function playTone(frequency,start,duration,type='sine',volume=.16){if(!audioContext||audioMuted||masterVolume<=0)return;const oscillator=audioContext.createOscillator(),gain=audioContext.createGain();oscillator.type=type;oscillator.frequency.value=frequency;gain.gain.setValueAtTime(.0001,start);gain.gain.exponentialRampToValueAtTime(Math.max(.001,volume*masterVolume),start+.03);gain.gain.exponentialRampToValueAtTime(.0001,start+duration);oscillator.connect(gain);gain.connect(audioContext.destination);oscillator.start(start);oscillator.stop(start+duration+.02)}
+function playSound(){unlockSound();if(!audioContext)return;[523.25,659.25,783.99,1046.5].forEach((frequency,index)=>playTone(frequency,audioContext.currentTime+index*.12,.24))}
+function playVictorySound(){unlockSound();if(!audioContext)return;[523.25,659.25,783.99,1046.5,1318.5,1567.98].forEach((frequency,index)=>playTone(frequency,audioContext.currentTime+index*.13,.28,'sine',.18))}
+function testAudio(){playSound()}function testVictorySound(){playVictorySound()}
+function playMusic(){const audio=$('audio');if(!audio.src)return notice('Choisis d’abord un morceau.');unlockSound();applyAudioVolume();audio.play().then(()=>$('musicstatus').textContent='▶️ Lecture en cours sur l’appareil animateur.').catch(()=>notice('Le navigateur demande une autorisation de lecture. Clique à nouveau sur Lecture.'))}
+function pauseMusic(){$('audio').pause();$('musicstatus').textContent='⏸️ Musique en pause.'}function stopMusic(){const audio=$('audio');audio.pause();audio.currentTime=0;$('musicstatus').textContent='⏹️ Musique arrêtée.'}
 
-function setMasterVolume(value){
-  const number=Number(value);
-  masterVolume=Math.max(0,Math.min(1,number/100));
-  if(masterVolume>0) audioMuted=false;
-  applyAudioVolume();
-}
-
-function toggleAudioMute(){
-  audioMuted=!audioMuted;
-  applyAudioVolume();
-}
-
-function unlockSound(){
-  try{
-    const AudioCtx=window.AudioContext||window.webkitAudioContext;
-    if(!AudioCtx) return;
-    audioContext=audioContext||new AudioCtx();
-    if(audioContext.state==='suspended') audioContext.resume();
-  }catch(error){console.warn('Audio non disponible',error)}
-}
-
-function playTone(frequency,start,duration,type='sine',volume=.16){
-  if(!audioContext||audioMuted||masterVolume<=0) return;
-  const oscillator=audioContext.createOscillator();
-  const gain=audioContext.createGain();
-  oscillator.type=type;
-  oscillator.frequency.value=frequency;
-  gain.gain.setValueAtTime(.0001,start);
-  gain.gain.exponentialRampToValueAtTime(Math.max(.001,volume*masterVolume),start+.03);
-  gain.gain.exponentialRampToValueAtTime(.0001,start+duration);
-  oscillator.connect(gain);
-  gain.connect(audioContext.destination);
-  oscillator.start(start);
-  oscillator.stop(start+duration+.02);
-}
-
-function playSound(){
-  unlockSound();
-  if(!audioContext) return;
-  [523.25,659.25,783.99,1046.5].forEach((frequency,index)=>{
-    playTone(frequency,audioContext.currentTime+index*.12,.24);
-  });
-}
-
-function playVictorySound(){
-  unlockSound();
-  if(!audioContext) return;
-  [523.25,659.25,783.99,1046.5,1318.5,1567.98].forEach((frequency,index)=>{
-    playTone(frequency,audioContext.currentTime+index*.13,.28,'sine',.18);
-  });
-}
-
-function testAudio(){playSound();}
-function testVictorySound(){playVictorySound();}
-
-function playMusic(){
-  const audio=$('audio');
-  if(!audio.src) return notice('Choisis d’abord un morceau.');
-  unlockSound();
-  applyAudioVolume();
-  audio.play().then(()=>{
-    $('musicstatus').textContent='▶️ Lecture en cours sur l’appareil animateur.';
-  }).catch(()=>notice('Le navigateur demande une autorisation de lecture. Clique à nouveau sur Lecture.'));
-}
-
-function pauseMusic(){
-  $('audio').pause();
-  $('musicstatus').textContent='⏸️ Musique en pause.';
-}
-
-function stopMusic(){
-  const audio=$('audio');
-  audio.pause();
-  audio.currentTime=0;
-  $('musicstatus').textContent='⏹️ Musique arrêtée.';
-}
-
-/* EFFETS DE FETE */
-function partyEffect(){
-  if(!hostAuthenticated) return notice('Connecte-toi comme animateur.');
-  socket.emit('host:party');
-}
-
-function launchConfetti(){
-  const show=$('win-show');
-  const colors=['#ff35d3','#20eaff','#ffe45e','#55ffae','#b65cff','#ff7a28'];
-  for(let i=0;i<45;i++){
-    const piece=document.createElement('span');
-    piece.className='confetti';
-    piece.style.left=Math.random()*100+'%';
-    piece.style.background=colors[Math.floor(Math.random()*colors.length)];
-    piece.style.animationDuration=(2+Math.random()*3)+'s';
-    show.appendChild(piece);
-    setTimeout(()=>piece.remove(),5500);
-  }
-}
-
-function launchPartyFlash(){
-  document.body.classList.remove('party-flash');
-  void document.body.offsetWidth;
-  document.body.classList.add('party-flash');
-  setTimeout(()=>document.body.classList.remove('party-flash'),500);
-}
-
-/* VICTOIRE */function launchVictory(data){
-  $('win-name').textContent='Bravo '+(data.name||'champion')+' !';
-  $('win-show').classList.remove('active');
-  void $('win-show').offsetWidth;
-  $('win-show').classList.add('active');
-  if(winTimer) clearTimeout(winTimer);
-  launchConfetti();
-  playVictorySound();
-  winTimer=setTimeout(()=>$('win-show').classList.remove('active'),7000);
-  if(navigator.vibrate) navigator.vibrate([100,60,100]);
-}
+/* EFFETS DE FETE ET VICTOIRE */
+function partyEffect(){if(!hostAuthenticated)return notice('Connecte-toi comme animateur.');socket.emit('host:party')}
+function launchConfetti(){const show=$('win-show'),colors=['#ff35d3','#20eaff','#ffe45e','#55ffae','#b65cff','#ff7a28'];for(let i=0;i<45;i++){const piece=document.createElement('span');piece.className='confetti';piece.style.left=Math.random()*100+'%';piece.style.background=colors[Math.floor(Math.random()*colors.length)];piece.style.animationDuration=(2+Math.random()*3)+'s';show.appendChild(piece);setTimeout(()=>piece.remove(),5500)}}
+function launchPartyFlash(){document.body.classList.remove('party-flash');void document.body.offsetWidth;document.body.classList.add('party-flash');setTimeout(()=>document.body.classList.remove('party-flash'),500)}
+function launchVictory(data){$('win-name').textContent='Bravo '+(data.name||'champion')+' !';$('win-show').classList.remove('active');void $('win-show').offsetWidth;$('win-show').classList.add('active');if(winTimer)clearTimeout(winTimer);launchConfetti();playVictorySound();winTimer=setTimeout(()=>$('win-show').classList.remove('active'),7000);if(navigator.vibrate)navigator.vibrate([100,60,100])}
 
 /* CHRONOMETRE */
-function startTimer(){
-  if(!hostAuthenticated) return notice('Connecte-toi comme animateur.');
-  const requested=Number($('duration').value);
-  if(!Number.isFinite(requested)||requested<5||requested>600){
-    return notice('Choisis une durée entre 5 et 600 secondes.');
-  }
-  unlockSound();
-  const audio=$('audio');
-  if(audio.src){
-    applyAudioVolume();
-    audio.currentTime=0;
-    audio.play().catch(()=>notice('Le navigateur demande une autorisation de lecture.'));
-  }
-  socket.emit('host:startTimer',requested);
-}
-
-function stopTimer(){
-  if(!hostAuthenticated) return notice('Connecte-toi comme animateur.');
-  socket.emit('host:stopTimer');
-  $('audio').pause();
-}
-
-function stopLocalTimer(){
-  if(timerInterval) clearInterval(timerInterval);
-  timerInterval=null;
-  lastTimerSignature='';
-  renderTimer();
-}
-
-function renderTimer(){
-  const timer=st.timer||{};
-  const remaining=timer.running&&timer.endsAt
-    ?Math.max(0,Math.ceil((timer.endsAt-Date.now())/1000))
-    :Number(timer.duration)||60;
-  const display=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0');
-
-  ['timer','playerTimer'].forEach(id=>{
-    const element=$(id);
-    element.textContent=display;
-    element.classList.toggle('timer-danger',Boolean(timer.running&&remaining<=10));
-  });
-
-  const duration=Math.max(1,Number(timer.duration)||60);
-  const percent=timer.running?Math.max(0,Math.min(100,remaining/duration*100)):100;
-  $('timerbar').style.width=percent+'%';
-  renderScreenTimer();
-}
-
-function updateTimer(){
-  const timer=st.timer||{};
-  const signature=[Boolean(timer.running),timer.endsAt||'',timer.duration||60].join('-');
-  renderTimer();
-  if(signature===lastTimerSignature) return;
-
-  lastTimerSignature=signature;
-  if(timerInterval) clearInterval(timerInterval);
-  timerInterval=null;
-
-  if(timer.running){
-    timerInterval=setInterval(()=>{
-      renderTimer();
-      if(st.timer&&st.timer.endsAt&&Date.now()>=st.timer.endsAt){
-        clearInterval(timerInterval);
-        timerInterval=null;
-        $('audio').pause();
-      }
-    },250);
-  }
-}
+function startTimer(){if(!hostAuthenticated)return notice('Connecte-toi comme animateur.');const requested=Number($('duration').value);if(!Number.isFinite(requested)||requested<5||requested>600)return notice('Choisis une durée entre 5 et 600 secondes.');unlockSound();const audio=$('audio');if(audio.src){applyAudioVolume();audio.currentTime=0;audio.play().catch(()=>notice('Le navigateur demande une autorisation de lecture.'))}socket.emit('host:startTimer',requested)}
+function stopTimer(){if(!hostAuthenticated)return notice('Connecte-toi comme animateur.');socket.emit('host:stopTimer');$('audio').pause()}
+function stopLocalTimer(){if(timerInterval)clearInterval(timerInterval);timerInterval=null;lastTimerSignature='';renderTimer()}
+function renderTimer(){const timer=st.timer||{},remaining=timer.running&&timer.endsAt?Math.max(0,Math.ceil((timer.endsAt-Date.now())/1000)):Number(timer.duration)||60,display=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0');['timer','playerTimer'].forEach(id=>{const element=$(id);element.textContent=display;element.classList.toggle('timer-danger',Boolean(timer.running&&remaining<=10))});const duration=Math.max(1,Number(timer.duration)||60),percent=timer.running?Math.max(0,Math.min(100,remaining/duration*100)):100;$('timerbar').style.width=percent+'%';renderScreenTimer()}
+function updateTimer(){const timer=st.timer||{},signature=[Boolean(timer.running),timer.endsAt||'',timer.duration||60].join('-');renderTimer();if(signature===lastTimerSignature)return;lastTimerSignature=signature;if(timerInterval)clearInterval(timerInterval);timerInterval=null;if(timer.running){timerInterval=setInterval(()=>{renderTimer();if(st.timer&&st.timer.endsAt&&Date.now()>=st.timer.endsAt){clearInterval(timerInterval);timerInterval=null;$('audio').pause()}},250)}}
 
 /* CLASSEMENT */
-function addPoint(teamName,playerId){
-  if(!hostAuthenticated) return notice('Connecte-toi comme animateur.');
-  socket.emit('host:score',{teamName,playerId});
-}
-
-function renderPodium(teams){
-  const sorted=[...teams].sort((a,b)=>Number(b.score||0)-Number(a.score||0));
-  const medals=['🥇','🥈','🥉'];
-  const classes=['first','second','third'];
-  return sorted.slice(0,3).map((team,index)=>`
-    <div class="podium-place ${classes[index]}">
-      <div class="medal">${medals[index]}</div>
-      <b>${escapeHTML(team.name)}</b>
-      <div class="team-score">${Number(team.score)||0} pts</div>
-    </div>
-  `).join('')||'<p class="muted">En attente des équipes...</p>';
-}
-
-function renderRanking(teams){
-  const sorted=[...teams].sort((a,b)=>Number(b.score||0)-Number(a.score||0));
-  return sorted.map((team,index)=>`
-    <div class="ranking-row">
-      <span>${index+1}. ${escapeHTML(team.name)}</span>
-      <strong>${Number(team.score)||0} pts</strong>
-    </div>
-  `).join('')||'<p class="muted">Aucune équipe pour le moment.</p>';
-}
-
-/* AFFICHAGE DES EQUIPES */
-function renderTeams(){
-  const teams=st.teams||[];
-  const players=st.players||[];
-  const guesses=st.guesses||[];
-
-  $('teams').innerHTML=teams.map(team=>{
-    const teamPlayers=players.filter(player=>
-      player.team===team.name||player.team_id===team.id
-    );
-    const teamGuesses=guesses.filter(guess=>
-      (guess.team===team.name||guess.team_id===team.id)&&
-      Number(guess.round)===Number(st.round)
-    );
-    const answersHTML=teamGuesses.map(guess=>`
-      <div class="answer-row">
-        <div class="answer-name">${escapeHTML(guess.name)}</div>
-        <div class="answer-text">${escapeHTML(guess.guess)}</div>
-        <button class="small gold score-button"
-          data-team="${escapeHTML(team.name)}"
-          data-player="${escapeHTML(guess.playerId||guess.player_id||'')}"
-          type="button">+1 POINT</button>
-      </div>
-    `).join('');
-
-    return `
-      <div class="team">
-        <div class="team-name">👥 ${escapeHTML(team.name)}</div>
-        <div class="team-score">${Number(team.score)||0} pts</div>
-        <div>
-          ${teamPlayers.map(player=>`<span class="player-chip">${escapeHTML(player.name)}</span>`).join('')||'<span class="muted">Pas encore de joueurs</span>'}
-        </div>
-        <hr>
-        <b>Réponses de la manche ${Number(st.round)}</b>
-        ${answersHTML||'<p class="muted">Aucune réponse reçue.</p>'}
-      </div>
-    `;
-  }).join('')||'<p class="muted">Crée ta première équipe !</p>';
-}
-
-$('teams').addEventListener('click',event=>{
-  const button=event.target.closest('.score-button');
-  if(!button) return;
-  addPoint(button.dataset.team,button.dataset.player);
-});
+function addPoint(teamName,playerId){if(!hostAuthenticated)return notice('Connecte-toi comme animateur.');socket.emit('host:score',{teamName,playerId})}
+function renderPodium(teams){const sorted=[...teams].sort((a,b)=>Number(b.score||0)-Number(a.score||0)),medals=['🥇','🥈','🥉'],classes=['first','second','third'];return sorted.slice(0,3).map((team,index)=>`<div class="podium-place ${classes[index]}"><div class="medal">${medals[index]}</div><b>${escapeHTML(team.name)}</b><div class="team-score">${Number(team.score)||0} pts</div></div>`).join('')||'<p class="muted">En attente des équipes...</p>'}
+function renderRanking(teams){const sorted=[...teams].sort((a,b)=>Number(b.score||0)-Number(a.score||0));return sorted.map((team,index)=>`<div class="ranking-row"><span>${index+1}. ${escapeHTML(team.name)}</span><strong>${Number(team.score)||0} pts</strong></div>`).join('')||'<p class="muted">Aucune équipe pour le moment.</p>'}
+function renderTeams(){const teams=st.teams||[],players=st.players||[],guesses=st.guesses||[];$('teams').innerHTML=teams.map(team=>{const teamPlayers=players.filter(player=>player.team===team.name||player.team_id===team.id),teamGuesses=guesses.filter(guess=>(guess.team===team.name||guess.team_id===team.id)&&Number(guess.round)===Number(st.round));const answersHTML=teamGuesses.map(guess=>`<div class="answer-row"><div class="answer-name">${escapeHTML(guess.name)}</div><div class="answer-text">${escapeHTML(guess.guess)}</div><button class="small gold score-button" data-team="${escapeHTML(team.name)}" data-player="${escapeHTML(guess.playerId||guess.player_id||'')}" type="button">+1 POINT</button></div>`).join('');return `<div class="team"><div class="team-name">👥 ${escapeHTML(team.name)}</div><div class="team-score">${Number(team.score)||0} pts</div><div>${teamPlayers.map(player=>`<span class="player-chip">${escapeHTML(player.name)}</span>`).join('')||'<span class="muted">Pas encore de joueurs</span>'}</div><hr><b>Réponses de la manche ${Number(st.round)}</b>${answersHTML||'<p class="muted">Aucune réponse reçue.</p>'}</div>`}).join('')||'<p class="muted">Crée ta première équipe !</p>'}
+$('teams').addEventListener('click',event=>{const button=event.target.closest('.score-button');if(!button)return;addPoint(button.dataset.team,button.dataset.player)});
 
 /* GRAND ECRAN */
-function renderScreen(){
-  const teams=[...(st.teams||[])].sort((a,b)=>Number(b.score||0)-Number(a.score||0));
-  $('screenRound').textContent=st.round||1;
-  $('screenTeamsCount').textContent=teams.length;
-
-  $('screenRanking').innerHTML=teams.map((team,index)=>`
-    <div class="screen-rank-row">
-      <span>${index===0?'🥇':index===1?'🥈':index===2?'🥉':(index+1)+'.'} ${escapeHTML(team.name)}</span>
-      <strong>${Number(team.score)||0} PTS</strong>
-    </div>
-  `).join('')||'<p class="muted">En attente des équipes...</p>';
-
-  $('screenMusic').textContent=st.musicName
-    ?'🎵 '+st.musicName
-    :'🎵 En attente du prochain morceau';
-
-  $('screenAnswer').textContent=st.revealed
-    ?'✅ '+(st.answer||'Réponse révélée')
-    :'🔒 Réponse cachée';
-
-  renderScreenTimer();
-}
-
-function renderScreenTimer(){
-  const element=$('screenTimer');
-  if(!element) return;
-  const timer=st.timer||{};
-  const remaining=timer.running&&timer.endsAt
-    ?Math.max(0,Math.ceil((timer.endsAt-Date.now())/1000))
-    :Number(timer.duration)||60;
-  element.textContent=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0');
-  element.classList.toggle('timer-danger',Boolean(timer.running&&remaining<=10));
-}
-
-function toggleScreenFullscreen(){
-  if(!document.fullscreenElement){
-    document.documentElement.requestFullscreen?.().catch(()=>{
-      notice('Plein écran non disponible sur ce navigateur.');
-    });
-  }else{
-    document.exitFullscreen?.();
-  }
-}
+function renderScreen(){const teams=[...(st.teams||[])].sort((a,b)=>Number(b.score||0)-Number(a.score||0));$('screenRound').textContent=st.round||1;$('screenTeamsCount').textContent=teams.length;$('screenRanking').innerHTML=teams.map((team,index)=>`<div class="screen-rank-row"><span>${index===0?'🥇':index===1?'🥈':index===2?'🥉':(index+1)+'.'} ${escapeHTML(team.name)}</span><strong>${Number(team.score)||0} PTS</strong></div>`).join('')||'<p class="muted">En attente des équipes...</p>';$('screenMusic').textContent=st.musicName?'🎵 '+st.musicName:'🎵 En attente du prochain morceau';$('screenAnswer').textContent=st.revealed?'✅ '+(st.answer||'Réponse révélée'):'🔒 Réponse cachée';renderScreenTimer()}
+function renderScreenTimer(){const element=$('screenTimer');if(!element)return;const timer=st.timer||{},remaining=timer.running&&timer.endsAt?Math.max(0,Math.ceil((timer.endsAt-Date.now())/1000)):Number(timer.duration)||60;element.textContent=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0');element.classList.toggle('timer-danger',Boolean(timer.running&&remaining<=10))}
+function toggleScreenFullscreen(){if(!document.fullscreenElement){document.documentElement.requestFullscreen?.().catch(()=>notice('Plein écran non disponible sur ce navigateur.'))}else{document.exitFullscreen?.()}}
 
 /* QR CODE */
-const joinUrl=location.origin+'/?mode=player&room='+encodeURIComponent(roomId);
-$('url').textContent='Lien joueur : '+joinUrl;
-
-try{
-  if(window.QRCode){
-    new QRCode($('qr'),{
-      text:joinUrl,width:150,height:150,
-      correctLevel:QRCode.CorrectLevel.M
-    });
-  }else{$('qr').textContent='QR code indisponible'}
-}catch(error){$('qr').textContent='QR code indisponible'}
+const joinUrl=location.origin+'/?mode=player&room='+encodeURIComponent(roomId);$('url').textContent='Lien joueur : '+joinUrl;
+function copyJoinLink(){if(navigator.clipboard?.writeText){navigator.clipboard.writeText(joinUrl).then(()=>notice('Lien joueur copié.')).catch(()=>notice('Copie impossible sur ce navigateur.'))}else{const helper=document.createElement('textarea');helper.value=joinUrl;document.body.appendChild(helper);helper.select();try{document.execCommand('copy');notice('Lien joueur copié.')}catch(error){notice('Copie impossible.')}helper.remove()}}
+try{if(window.QRCode){new QRCode($('qr'),{text:joinUrl,width:150,height:150,correctLevel:QRCode.CorrectLevel.M})}else{$('qr').textContent='QR code indisponible'}}catch(error){$('qr').textContent='QR code indisponible'}
 
 /* SOCKET.IO */
 socket.on('connect',()=>notice('Connexion au serveur établie.'));
-
-socket.on('disconnect',()=>{
-  hostAuthenticated=false;
-  $('host-login').classList.remove('hidden');
-  $('host-controls').classList.add('hidden');
-  notice('Connexion interrompue. Reconnexion en cours...');
-});
-
+socket.on('disconnect',()=>{hostAuthenticated=false;$('host-login').classList.remove('hidden');$('host-controls').classList.add('hidden');notice('Connexion interrompue. Reconnexion en cours...')});
 socket.on('connect_error',()=>notice('Connexion au serveur impossible.'));
-
-socket.on('notice',message=>{
-  $('joinstatus').textContent=message;
-  $('guessstatus').textContent=message;
-  notice(message);
-
-  if(String(message).startsWith('Bienvenue ')){
-    joined=true;
-    $('joinstatus').textContent=message;
-    $('guessstatus').textContent='';
-    $('pname').disabled=true;
-    $('pteam').disabled=true;
-    $('joinButton').disabled=true;
-  }
-
-  if(String(message).includes('déjà envoyé')){
-    guessSentForRound=st.round;
-    $('sendGuessButton').disabled=true;
-  }
-
-  if(String(message).includes('Réponse envoyée')){
-    guessSentForRound=st.round;
-    $('sendGuessButton').disabled=true;
-    $('guessstatus').textContent=message;
-  }
-
-  if(String(message).toLowerCase().includes('introuvable')||
-     String(message).toLowerCase().includes('erreur')){
-    $('joinButton').disabled=false;
-  }
-});
-
-socket.on('state',data=>{
-  const previousRound=st.round;
-
-  st={
-    ...st,
-    ...data,
-    teams:data.teams||[],
-    players:data.players||[],
-    guesses:data.guesses||[],
-    timer:data.timer||st.timer
-  };
-
-  const currentSelection=playerTeam||$('pteam').value;
-  $('pteam').innerHTML='<option value="">Choisir une équipe</option>'+
-    st.teams.map(team=>`<option value="${escapeHTML(team.name)}">${escapeHTML(team.name)}</option>`).join('');
-
-  if(currentSelection) $('pteam').value=currentSelection;
-
-  if(joined){
-    $('pname').value=playerName;
-    $('pname').disabled=true;
-    $('pteam').disabled=true;
-    $('joinButton').disabled=true;
-  }
-
-  if(previousRound!==st.round){
-    guessSentForRound=null;
-    $('sendGuessButton').disabled=false;
-    $('guessstatus').textContent='';
-  }
-
-  $('roundNumber').textContent=st.round;
-  $('playerRound').textContent=st.round;
-  $('secret').textContent=st.revealed
-    ?'✅ Bonne réponse : '+(st.answer||'')
-    :'🔒 Réponse cachée';
-
-  $('gameMode').value=st.gameMode||'blindtest';
-  $('modeDescription').textContent=descriptions[st.gameMode]||descriptions.blindtest;
-
-  applyLights(st.lights!==false);
-  applySmoke(st.smoke===true);
-  applyFog(st.fog===true);
-  applyShow(st.show===true);
-  updateTimer();
-
-  $('podium').innerHTML=renderPodium(st.teams);
-  $('player-podium').innerHTML=renderPodium(st.teams);
-  $('player-ranking').innerHTML=renderRanking(st.teams);
-
-  const myTeam=st.teams.find(team=>team.name===playerTeam);
-  $('playerscore').textContent=myTeam
-    ?'Ton équipe : '+(Number(myTeam.score)||0)+' point(s)'
-    :'Ton équipe : 0 point';
-
-  renderTeams();
-  renderScreen();
-});
-
-socket.on('player:win',data=>launchVictory(data));
-
-socket.on('party:effect',()=>{
-  launchConfetti();
-  launchPartyFlash();
-  playSound();
-});
-
-socket.on('lights:change',enabled=>applyLights(enabled));
-
-socket.on('timer:started',timer=>{
-  st.timer=timer;
-  updateTimer();
-});
-
-socket.on('timer:stopped',()=>{
-  if(st.timer){
-    st.timer.running=false;
-    st.timer.endsAt=null;
-  }
-  $('audio').pause();
-  stopLocalTimer();
-});
-
-socket.on('timer:finished',()=>{
-  notice('⏰ TEMPS ÉCOULÉ !');
-  playSound();
-  $('audio').pause();
-  if(st.timer){
-    st.timer.running=false;
-    st.timer.endsAt=null;
-    st.timer.duration=0;
-  }
-  stopLocalTimer();
-});
+socket.on('notice',message=>{$('joinstatus').textContent=message;$('guessstatus').textContent=message;notice(message);if(String(message).startsWith('Bienvenue ')){joined=true;$('joinstatus').textContent=message;$('guessstatus').textContent='';$('pname').disabled=true;$('pteam').disabled=true;$('joinButton').disabled=true}if(String(message).includes('déjà envoyé')){guessSentForRound=st.round;$('sendGuessButton').disabled=true}if(String(message).includes('Réponse envoyée')){guessSentForRound=st.round;$('sendGuessButton').disabled=true;$('guessstatus').textContent=message}if(String(message).toLowerCase().includes('introuvable')||String(message).toLowerCase().includes('erreur'))$('joinButton').disabled=false});
+socket.on('state',data=>{const previousRound=st.round;st={...st,...data,teams:data.teams||[],players:data.players||[],guesses:data.guesses||[],timer:data.timer||st.timer,effects:{...DEFAULT_EFFECTS,...(data.effects||st.effects||{})},lightSettings:{...DEFAULT_LIGHT_SETTINGS,...(data.lightSettings||st.lightSettings||{})}};const currentSelection=playerTeam||$('pteam').value;$('pteam').innerHTML='<option value="">Choisir une équipe</option>'+st.teams.map(team=>`<option value="${escapeHTML(team.name)}">${escapeHTML(team.name)}</option>`).join('');if(currentSelection)$('pteam').value=currentSelection;if(joined){$('pname').value=playerName;$('pname').disabled=true;$('pteam').disabled=true;$('joinButton').disabled=true}if(previousRound!==st.round){guessSentForRound=null;$('sendGuessButton').disabled=false;$('guessstatus').textContent=''}$('roundNumber').textContent=st.round;$('playerRound').textContent=st.round;$('secret').textContent=st.revealed?'✅ Bonne réponse : '+(st.answer||''):'🔒 Réponse cachée';$('gameMode').value=st.gameMode||'blindtest';$('modeDescription').textContent=descriptions[st.gameMode]||descriptions.blindtest;applyLights(st.lights!==false);applySmoke(st.smoke===true);applyFog(st.fog===true);applyShow(st.show===true);applyLightSettings(st.lightSettings);applyEffects(st.effects);updateTimer();$('podium').innerHTML=renderPodium(st.teams);$('player-podium').innerHTML=renderPodium(st.teams);$('player-ranking').innerHTML=renderRanking(st.teams);const myTeam=st.teams.find(team=>team.name===playerTeam);$('playerscore').textContent=myTeam?'Ton équipe : '+(Number(myTeam.score)||0)+' point(s)':'Ton équipe : 0 point';renderTeams();renderScreen()});
+socket.on('player:win',data=>launchVictory(data));socket.on('party:effect',()=>{launchConfetti();launchPartyFlash();playSound()});socket.on('lights:change',enabled=>applyLights(enabled));socket.on('smoke:change',enabled=>applySmoke(enabled));
+socket.on('timer:started',timer=>{st.timer=timer;updateTimer()});socket.on('timer:stopped',()=>{if(st.timer){st.timer.running=false;st.timer.endsAt=null}$('audio').pause();stopLocalTimer()});socket.on('timer:finished',()=>{notice('⏰ TEMPS ÉCOULÉ !');playSound();$('audio').pause();if(st.timer){st.timer.running=false;st.timer.endsAt=null;st.timer.duration=0}stopLocalTimer()});
 
 /* MUSIQUE LOCALE */
-$('music').addEventListener('change',event=>{
-  const file=event.target.files&&event.target.files[0];
-  if(!file) return;
+$('music').addEventListener('change',event=>{if(!hostAuthenticated)return notice('Connecte-toi comme animateur avant de charger une musique.');const file=event.target.files&&event.target.files[0];if(!file)return;if(!file.type.startsWith('audio/')){notice('Choisis un fichier audio valide.');event.target.value='';return}$('audio').pause();if(audioObjectUrl){URL.revokeObjectURL(audioObjectUrl);audioObjectUrl=null}audioObjectUrl=URL.createObjectURL(file);$('audio').src=audioObjectUrl;$('audio').load();applyAudioVolume();$('musicstatus').textContent='🎵 Morceau sélectionné : '+file.name+' — clique sur Lecture ou démarre le chrono.';socket.emit('host:music',file.name)});
 
-  if(!file.type.startsWith('audio/')){
-    notice('Choisis un fichier audio valide.');
-    event.target.value='';
-    return;
-  }
-
-  $('audio').pause();
-  if(audioObjectUrl){
-    URL.revokeObjectURL(audioObjectUrl);
-    audioObjectUrl=null;
-  }
-
-  audioObjectUrl=URL.createObjectURL(file);
-  $('audio').src=audioObjectUrl;
-  $('audio').load();
-  applyAudioVolume();
-
-  $('musicstatus').textContent='🎵 Morceau sélectionné : '+file.name+' — clique sur Lecture ou démarre le chrono.';
-  socket.emit('host:music',file.name);
-});
-
-/* INITIALISATION AUDIO */
-applyAudioVolume();
-
-/* NETTOYAGE */
-window.addEventListener('beforeunload',()=>{
-  if(audioObjectUrl) URL.revokeObjectURL(audioObjectUrl);
-  if(timerInterval) clearInterval(timerInterval);
-  if(winTimer) clearTimeout(winTimer);
-});
+/* INITIALISATION */
+applyAudioVolume();applyLightSettings(st.lightSettings);applyEffects(st.effects);
+window.addEventListener('beforeunload',()=>{if(audioObjectUrl)URL.revokeObjectURL(audioObjectUrl);if(timerInterval)clearInterval(timerInterval);if(winTimer)clearTimeout(winTimer)});
 </script>
 </body>
 </html>
